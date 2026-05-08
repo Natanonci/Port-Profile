@@ -1,3 +1,4 @@
+"use client";
 import { motion, AnimatePresence } from 'framer-motion';
 import { PROJECTS } from '../../data/constants';
 import { useCarouselStore } from '../../store/useCarouselStore';
@@ -105,3 +106,4 @@ export default function Projects() {
     </section>
   );
 }
+

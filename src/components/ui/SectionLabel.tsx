@@ -1,3 +1,4 @@
+"use client";
 interface SectionLabelProps {
   text: string;
 }
@@ -8,3 +9,4 @@ interface SectionLabelProps {
 export default function SectionLabel({ text }: SectionLabelProps) {
   return <p className="section-label">{text}</p>;
 }
+

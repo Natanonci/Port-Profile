@@ -1,3 +1,4 @@
+"use client";
 import { TIMELINE } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
@@ -71,3 +72,4 @@ export default function Experience() {
     </section>
   );
 }
+

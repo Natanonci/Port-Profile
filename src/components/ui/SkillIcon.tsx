@@ -1,3 +1,4 @@
+"use client";
 /**
  * SkillIcon — renders real brand SVG icons for each technology.
  * SVGs sourced from SimpleIcons / official brand assets.
@@ -49,3 +50,4 @@ export default function SkillIcon({ icon, color = 'currentColor', size = 18 }: P
       return <span style={{ color, fontSize: size }}>{icon}</span>;
   }
 }
+

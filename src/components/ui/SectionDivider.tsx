@@ -1,3 +1,4 @@
+"use client";
 import { motion } from 'framer-motion';
 
 interface SectionDividerProps {
@@ -40,3 +41,4 @@ export default function SectionDivider({ number, title }: SectionDividerProps) {
     </div>
   );
 }
+

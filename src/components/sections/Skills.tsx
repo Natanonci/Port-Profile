@@ -1,3 +1,4 @@
+"use client";
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '../../data/constants';
@@ -100,3 +101,4 @@ export default function Skills() {
     </section>
   );
 }
+

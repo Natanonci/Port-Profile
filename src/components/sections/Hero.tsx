@@ -1,3 +1,4 @@
+"use client";
 import { PERSONAL } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 import { useCarouselStore } from '../../store/useCarouselStore';
@@ -63,3 +64,4 @@ export default function Hero() {
     </section>
   );
 }
+

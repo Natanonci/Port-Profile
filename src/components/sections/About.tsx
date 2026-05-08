@@ -1,3 +1,4 @@
+"use client";
 import { PERSONAL } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
@@ -61,3 +62,4 @@ export default function About() {
     </section>
   );
 }
+

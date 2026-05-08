@@ -1,17 +1,19 @@
+"use client";
+
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import BackgroundLines from './components/ui/BackgroundLines';
-import Preloader from './components/ui/Preloader';
-import Navbar from './components/sections/Navbar';
-import Hero from './components/sections/Hero';
-import About from './components/sections/About';
-import Skills from './components/sections/Skills';
-import Projects from './components/sections/Projects';
-import Experience from './components/sections/Experience';
-import Contact from './components/sections/Contact';
+import BackgroundLines from '../components/ui/BackgroundLines';
+import Preloader from '../components/ui/Preloader';
+import Navbar from '../components/sections/Navbar';
+import Hero from '../components/sections/Hero';
+import About from '../components/sections/About';
+import Skills from '../components/sections/Skills';
+import Projects from '../components/sections/Projects';
+import Experience from '../components/sections/Experience';
+import Contact from '../components/sections/Contact';
 
-import { useMouseGlow } from './hooks/useAnimations';
-import { useCarouselStore } from './store/useCarouselStore';
+import { useMouseGlow } from '../hooks/useAnimations';
+import { useCarouselStore } from '../store/useCarouselStore';
 
 const slides = [
   <Hero key="hero" />,
@@ -46,7 +48,7 @@ const slideVariants = {
   }),
 };
 
-export default function App() {
+export default function Home() {
   const glowRef = useMouseGlow();
   const { currentIndex, direction, nextSlide, prevSlide, projectIndex, totalProjects, setProjectIndex } = useCarouselStore();
   const isAnimating = useRef(false);
@@ -136,7 +138,7 @@ export default function App() {
 
       {/* Main 3D Carousel Container */}
       <main className="relative z-10 w-full h-full flex items-center justify-center">
-        <AnimatePresence initial={false} custom={direction}>
+        <AnimatePresence initial={true} custom={direction}>
           <motion.div
             key={currentIndex}
             custom={direction}
@@ -152,10 +154,17 @@ export default function App() {
             }}
             className="absolute w-full h-full flex items-center justify-center will-change-transform"
           >
-            {/* Inner scroll container for each slide */}
-            <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
-               {slides[currentIndex]}
-            </div>
+            {/* Global Reveal Animation Wrapper */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px) brightness(2)' }}
+              animate={{ opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' }}
+              className="w-full h-full flex items-center justify-center"
+            >
+              {/* Inner scroll container for each slide */}
+              <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
+                 {slides[currentIndex]}
+              </div>
+            </motion.div>
           </motion.div>
         </AnimatePresence>
       </main>

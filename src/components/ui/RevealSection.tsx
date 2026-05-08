@@ -1,3 +1,4 @@
+"use client";
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { cn } from '../../utils/cn';
@@ -91,3 +92,4 @@ export function RevealItem({ children, className = '' }: { children: ReactNode, 
     </motion.div>
   );
 }
+
