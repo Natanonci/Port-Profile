@@ -6,10 +6,12 @@ import { motion } from 'framer-motion';
  * Neo-Gaming Cyberpunk Preloader — Abyssal Lotus Theme.
  * Updated with continuous background fragmentation and total gravity failure at 100%.
  */
-export default function Preloader() {
+export default function Preloader({ onComplete }: { onComplete?: () => void }) {
   const [progress, setProgress] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isGlitching, setIsGlitching] = useState(false);
+
+  // ... (rest of configuration)
 
   // Grid configuration
   const rows = 10;
@@ -17,14 +19,14 @@ export default function Preloader() {
   const totalBlocks = rows * cols;
 
   // Generate randomized data for each background block
-  const blocksData = useMemo(() => {
-    return Array.from({ length: totalBlocks }).map(() => ({
-      threshold: Math.random() * 100, // Percentage when this block falls
-      rotation: (Math.random() - 0.5) * 90, // Random tumble
-      xOffset: (Math.random() - 0.5) * 60, // Slight horizontal drift
-      fallSpeed: Math.random() * 0.8 + 0.6, // Duration of fall
-    }));
-  }, [totalBlocks]);
+  // const blocksData = useMemo(() => {
+  //   return Array.from({ length: totalBlocks }).map(() => ({
+  //     threshold: Math.random() * 100, // Percentage when this block falls
+  //     rotation: (Math.random() - 0.5) * 90, // Random tumble
+  //     xOffset: (Math.random() - 0.5) * 60, // Slight horizontal drift
+  //     fallSpeed: Math.random() * 0.8 + 0.6, // Duration of fall
+  //   }));
+  // }, [totalBlocks]);
 
   useEffect(() => {
     // Fake glitch interval for center text
@@ -39,7 +41,10 @@ export default function Preloader() {
           clearInterval(timer);
           clearInterval(glitchInterval);
           // Wait for the final fall animation to clear the screen
-          setTimeout(() => setIsLoading(false), 1500); 
+          setTimeout(() => {
+            setIsLoading(false);
+            if (onComplete) onComplete();
+          }, 1500); 
           return 100;
         }
         // Random rapid progression
@@ -59,7 +64,7 @@ export default function Preloader() {
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#030305] overflow-hidden select-none pointer-events-none">
       
-      {/* ── CONTINUOUSLY FRAGMENTING BACKGROUND GRID ── */}
+      {/* ── CONTINUOUSLY FRAGMENTING BACKGROUND GRID ──
       <div className="absolute inset-0 grid grid-cols-15 grid-rows-10 w-full h-full p-1 gap-1">
         {blocksData.map((block, i) => {
           const hasFallen = progress >= block.threshold || progress === 100;
@@ -83,10 +88,10 @@ export default function Preloader() {
             />
           );
         })}
-      </div>
+      </div> */}
 
       {/* ── CENTRAL CONTENT (STABLE UNTIL 100%) ── */}
-      <motion.div 
+      {/* <motion.div 
         className="relative z-10 flex flex-col items-center"
         initial={{ y: 0 }}
         animate={progress >= 100 ? { 
@@ -95,7 +100,7 @@ export default function Preloader() {
           rotate: -5,
           transition: { duration: 1, ease: "easeIn", delay: 0.2 } 
         } : {}}
-      >
+      > */}
         {/* Main Text with glitching shadows */}
         <div className="relative mb-8">
           <motion.h1 
@@ -145,7 +150,7 @@ export default function Preloader() {
             {progress >= 100 ? 'STARTING WORLD...' : 'INITIALIZING'}
           </span>
         </div>
-      </motion.div>
+      
 
       {/* Atmospheric Glitch Overlay (Flashes occasionally) */}
       <motion.div 

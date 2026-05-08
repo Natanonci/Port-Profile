@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import BackgroundLines from '../components/ui/BackgroundLines';
 import Preloader from '../components/ui/Preloader';
@@ -15,8 +15,8 @@ import Contact from '../components/sections/Contact';
 import { useMouseGlow } from '../hooks/useAnimations';
 import { useCarouselStore } from '../store/useCarouselStore';
 
-const slides = [
-  <Hero key="hero" />,
+const getSlides = (isLoaded: boolean) => [
+  <Hero key="hero" show={isLoaded} />,
   <About key="about" />,
   <Skills key="skills" />,
   <Projects key="projects" />,
@@ -49,6 +49,7 @@ const slideVariants = {
 };
 
 export default function Home() {
+  const [isLoaded, setIsLoaded] = useState(false);
   const glowRef = useMouseGlow();
   const { currentIndex, direction, nextSlide, prevSlide, projectIndex, totalProjects, setProjectIndex } = useCarouselStore();
   const isAnimating = useRef(false);
@@ -56,7 +57,6 @@ export default function Home() {
   // Handle Wheel Event for Infinite Carousel
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
-      // Check if we are scrolling inside a scrollable slide
       const scrollContainer = document.querySelector('.slide-scroll-container');
       
       if (scrollContainer) {
@@ -64,23 +64,19 @@ export default function Home() {
         const isAtBottom = Math.ceil(scrollContainer.scrollTop + scrollContainer.clientHeight) >= scrollContainer.scrollHeight;
         const isAtTop = scrollContainer.scrollTop <= 0;
 
-        // If we are not at the boundaries, let the normal vertical scroll happen
         if ((isScrollingDown && !isAtBottom) || (!isScrollingDown && !isAtTop)) {
-          return; // Do not trigger slide change
+          return;
         }
       }
 
-      // Prevent default to stop bouncy overscroll effects when changing slides
       if (e.cancelable) e.preventDefault();
-
       if (isAnimating.current) return;
       
-      const threshold = 40; // Sensitivity
+      const threshold = 40;
       if (Math.abs(e.deltaY) < threshold) return;
 
       isAnimating.current = true;
 
-      // --- Nested Scroll Logic for Projects (Slide Index 3) ---
       if (currentIndex === 3) {
         if (e.deltaY > 0) {
           if (projectIndex < totalProjects - 1) {
@@ -96,7 +92,6 @@ export default function Home() {
           }
         }
       }
-      // --------------------------------------------------------
 
       if (e.deltaY > 0) {
         nextSlide();
@@ -104,7 +99,6 @@ export default function Home() {
         prevSlide();
       }
 
-      // Lock scrolling during animation duration
       setTimeout(() => {
         isAnimating.current = false;
       }, 1200); 
@@ -116,8 +110,16 @@ export default function Home() {
 
   return (
     <div className="relative w-full h-screen overflow-hidden bg-[var(--color-bg-primary)]" style={{ perspective: '1200px' }}>
-      <Preloader />
-      <BackgroundLines />
+      <Preloader onComplete={() => setIsLoaded(true)} />
+      
+      {/* Background Lines reveal */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={isLoaded ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 1, delay: 0.8 }}
+      >
+        <BackgroundLines />
+      </motion.div>
 
       {/* Mouse-following ambient glow */}
       <div
@@ -134,7 +136,14 @@ export default function Home() {
         aria-hidden="true"
       />
 
-      <Navbar />
+      {/* Navbar Reveal - Glide UP */}
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
+        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+      >
+        <Navbar />
+      </motion.div>
 
       {/* Main 3D Carousel Container */}
       <main className="relative z-10 w-full h-full flex items-center justify-center">
@@ -154,15 +163,20 @@ export default function Home() {
             }}
             className="absolute w-full h-full flex items-center justify-center will-change-transform"
           >
-            {/* Global Reveal Animation Wrapper */}
+            {/* Global Staggered Reveal Wrapper */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, filter: 'blur(10px) brightness(2)' }}
-              animate={{ opacity: 1, scale: 1, filter: 'blur(0px) brightness(1)' }}
+              initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
+              animate={isLoaded ? { opacity: 1, x: 0 } : { opacity: 0, x: direction > 0 ? 100 : -100 }}
+              transition={{ 
+                duration: 1.2, 
+                delay: 0.4, 
+                ease: [0.16, 1, 0.3, 1]
+              }}
               className="w-full h-full flex items-center justify-center"
             >
               {/* Inner scroll container for each slide */}
               <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
-                 {slides[currentIndex]}
+                 {getSlides(isLoaded)[currentIndex]}
               </div>
             </motion.div>
           </motion.div>

@@ -9,7 +9,7 @@
 
 **Project**: Premium Personal Portfolio Website
 **Owner**: Natanon Chaipromnaruepai
-**Goal**: A highly interactive, responsive personal portfolio with dark sleek aesthetics, immersive animations, and wireframe-style image placeholders.
+**Goal**: A highly interactive, responsive personal portfolio with dark sleek aesthetics, immersive animations, and liquid-physics UI.
 
 ---
 
@@ -17,9 +17,11 @@
 
 | Layer | Technology |
 |-------|-----------|
-| **Framework** | React 19 + Vite |
+| **Framework** | Next.js 15 (App Router) + React 19 |
 | **Language** | TypeScript (strict mode) |
 | **Styling** | TailwindCSS v4 + Vanilla CSS Custom Properties |
+| **Animations** | Framer Motion (Spring Physics, Layout Animations, Typewriter) |
+| **State** | Zustand (Carousel & Projects state) |
 | **Fonts** | Sora (headings), Inter (body), JetBrains Mono (code/labels) |
 | **Design Theme** | "Midnight Aurora" — obsidian backgrounds, purple-violet gradients, glassmorphism |
 
@@ -30,7 +32,7 @@
 | Feature | Reference | Implementation |
 |---------|-----------|---------------|
 | **Overall UI/Vibe/Animations/Preloader** | [crashunix.nl](https://crashunix.nl/) | Dark sleek mood, numbered sections, text-reveal preloader |
-| **Navbar** | [parthh.in](https://parthh.in/) | Floating pill navbar with sliding glassmorphism indicator |
+| **Navbar** | [parthh.in](https://parthh.in/) | Floating pill navbar with sliding indicator & typewriter effects |
 | **Background** | [udayahireexe.vercel.app](https://udayahireexe.vercel.app/) | Animated vertical running glow lines on both sides |
 
 ---
@@ -39,14 +41,18 @@
 
 ```
 src/
+├── app/                     # Next.js App Router
+│   ├── globals.css          # Design system + all custom CSS
+│   ├── layout.tsx           # Root layout with fonts
+│   └── page.tsx             # Main entry point (3D Carousel logic)
 ├── components/
 │   ├── ui/                  # Reusable UI primitives
 │   │   ├── BackgroundLines.tsx   # Animated vertical lines
 │   │   ├── Preloader.tsx         # Loading screen
-│   │   ├── RevealSection.tsx     # Scroll-reveal wrapper
+│   │   ├── RevealSection.tsx     # Scroll-reveal wrapper (Organic ease)
 │   │   └── SectionLabel.tsx      # Monospaced section label
 │   └── sections/            # Page sections
-│       ├── Navbar.tsx            # Floating pill navigation
+│       ├── Navbar.tsx            # Floating pill navigation (3-group architecture)
 │       ├── Hero.tsx              # Main hero with typing animation
 │       ├── About.tsx             # Bio + stats
 │       ├── Skills.tsx            # Tech stack with filter
@@ -56,10 +62,12 @@ src/
 ├── data/
 │   └── constants.ts         # ALL personal data, skills, projects, timeline
 ├── hooks/
-│   └── useAnimations.ts     # Custom hooks (reveal, activeSection, mouseGlow)
-├── index.css                # Design system + all custom CSS
-├── main.tsx                 # Entry point
-└── App.tsx                  # Root component
+│   ├── useAnimations.ts     # Reveal, activeSection, mouseGlow hooks
+│   └── useSmoothScroll.ts   # Scroll dampening logic
+├── store/
+│   └── useCarouselStore.ts  # Zustand store for global navigation state
+└── utils/
+    └── cn.ts                # Tailwind class merging utility
 ```
 
 ---
@@ -78,23 +86,20 @@ src/
 
 ---
 
-## How You Can Help Me
+## Architecture & UX Principles
 
-1. **Content writing** — Improve hero headline, bio, and project descriptions
-2. **New sections** — Blog, Testimonials, Services pages
-3. **Animations** — GSAP integration, page transitions, parallax effects
-4. **Performance** — Code splitting, lazy loading, image optimization
-5. **Deployment** — Vercel/Netlify setup, custom domain, analytics
-6. **SEO** — Structured data (JSON-LD), sitemap, robots.txt
+1. **Navbar Stability**: Uses 3 independent fixed groups (Logo, Pill, Icons) locked to `top-8` to eliminate Y-axis jitter.
+2. **Typewriter Logic**: Used for branding and active menu items. Active items loop (type -> wait -> delete -> repeat).
+3. **Motion Dampening**: Global reveals use `duration: 1.6` and `cubic-bezier(0.25, 0.1, 0.25, 1)` for a soft, premium feel.
+4. **Pill Physics**: Fixed-width invisible placeholders prevent layout shifting during text typing.
 
 ---
 
 ## Rules for AI Assistants
 
-1. **Never use emoji as icons** — Use SVG icons (Lucide style) only
-2. **Keep the dark theme** — All new elements must respect the Midnight Aurora palette
+1. **Never use emoji as icons** — Use SVG icons only
+2. **Maintain Next.js App Router structure** — Keep components small and focused
 3. **Use the design system** — Use CSS custom properties, not hardcoded colors
-4. **Maintain component structure** — Keep components small and focused
-5. **Data goes in constants.ts** — Never hardcode personal data in components
-6. **Accessibility** — All interactive elements need `cursor-pointer`, focus states, and ARIA labels
-7. **Responsive** — Test at 375px, 768px, 1024px, 1440px
+4. **Data goes in constants.ts** — Never hardcode personal data in components
+5. **Accessibility** — All interactive elements need `cursor-pointer`, focus states, and ARIA labels
+6. **Responsive** — Test at 375px, 768px, 1024px, 1440px

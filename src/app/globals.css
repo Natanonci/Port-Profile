@@ -355,3 +355,41 @@ h1, h2, h3, h4, h5, h6 {
     transform: none;
   }
 }
+
+/* ── Sharp Grid Bug / Glitch Animation ── */
+@keyframes glitch-sharp {
+  0%, 100% { 
+    clip-path: inset(0 0 0 0); 
+    transform: translate(0); 
+    text-shadow: none;
+  }
+  1.5% { 
+    clip-path: inset(10% 0 40% 0); 
+    transform: translate(-3px, -2px);
+    text-shadow: 1px 0 var(--color-accent-primary), -1px 0 var(--color-accent-secondary);
+  }
+  3% { 
+    clip-path: inset(30% 0 20% 0); 
+    transform: translate(3px, 2px);
+    text-shadow: -1px 0 var(--color-accent-primary), 1px 0 var(--color-accent-secondary);
+  }
+  4.5% { 
+    clip-path: inset(15% 0 50% 0); 
+    transform: translate(-2px, 3px);
+    text-shadow: 1px 1px var(--color-accent-primary);
+  }
+  6% { 
+    clip-path: inset(50% 0 10% 0); 
+    transform: translate(2px, -3px);
+    text-shadow: -1px -1px var(--color-accent-secondary);
+  }
+  7.5% { 
+    clip-path: inset(0 0 0 0); 
+    transform: translate(0);
+    text-shadow: none;
+  }
+}
+
+.animate-glitch {
+  animation: glitch-sharp 2s infinite;
+}

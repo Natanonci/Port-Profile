@@ -8,7 +8,7 @@ import { useCarouselStore } from '../../store/useCarouselStore';
  * Perfect centering, no overflow, 100vh fit.
  */
 export default function Projects() {
-  const { projectIndex } = useCarouselStore();
+  const { projectIndex, direction } = useCarouselStore();
 
   return (
     <section id="projects" className="relative w-full h-full flex items-center justify-center px-6 overflow-hidden">
@@ -24,7 +24,7 @@ export default function Projects() {
               <motion.div
                 key={project.id}
                 initial={{ 
-                  y: '100%', 
+                  x: direction > 0 ? '100%' : '-100%', 
                   opacity: 0,
                   scale: 0.9
                 }}
@@ -35,7 +35,7 @@ export default function Projects() {
                   zIndex: 10 - Math.abs(offset),
                 }}
                 exit={{ 
-                  y: '-100%', 
+                  x: direction > 0 ? '-100%' : '100%', 
                   opacity: 0,
                   scale: 0.8
                 }}

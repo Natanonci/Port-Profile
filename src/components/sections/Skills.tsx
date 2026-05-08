@@ -4,11 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 import SkillIcon from '../ui/SkillIcon';
+import { useCarouselStore } from '../../store/useCarouselStore';
 
 /**
  * Skills section — real brand icons, centered layout.
  */
 export default function Skills() {
+  const { direction } = useCarouselStore();
   const [activeCategory, setActiveCategory] = useState<string>('all');
 
   const filteredSkills =
@@ -71,10 +73,10 @@ export default function Skills() {
               {filteredSkills.map((group, gIdx) => (
                 <motion.div
                   key={group.category}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20, scale: 0.98 }}
-                  transition={{ duration: 0.6, delay: gIdx * 0.1, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: direction > 0 ? -100 : 100, scale: 0.98 }}
+                  transition={{ duration: 1.2, delay: gIdx * 0.15, ease: [0.16, 1, 0.3, 1] }}
                   className="flex flex-col items-center"
                 >
                   <p className="text-xs font-bold uppercase tracking-[0.3em] font-mono text-[var(--color-text-muted)] mb-6">
