@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, memo, useMemo } from 'react';
 import { motion, LayoutGroup } from 'framer-motion';
 import { NAV_LINKS } from '../../data/constants';
 import { useCarouselStore } from '../../store/useCarouselStore';
@@ -39,7 +39,7 @@ interface TypewriterProps {
  * Typewriter — Cycles through an array of phrases with typing/deleting animation.
  * Fully unmounts when `isActive` is false for performance.
  */
-function Typewriter({ phrases, isActive }: TypewriterProps) {
+const Typewriter = memo(({ phrases, isActive }: TypewriterProps) => {
   const [text, setText] = useState('');
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -87,7 +87,9 @@ function Typewriter({ phrases, isActive }: TypewriterProps) {
       />
     </span>
   );
-}
+});
+
+Typewriter.displayName = 'Typewriter';
 
 interface NavLinkContentProps {
   label: string;
@@ -100,7 +102,7 @@ interface NavLinkContentProps {
  * Active items loop infinitely; hovered items type once.
  * Uses an invisible placeholder to prevent pill width jitter.
  */
-function NavLinkContent({ label, isHovered, isActive }: NavLinkContentProps) {
+const NavLinkContent = memo(({ label, isHovered, isActive }: NavLinkContentProps) => {
   const [typedText, setTypedText] = useState(label);
   const isTypingActive = isActive || isHovered;
 
@@ -163,17 +165,16 @@ function NavLinkContent({ label, isHovered, isActive }: NavLinkContentProps) {
       </span>
     </span>
   );
-}
+});
+
+NavLinkContent.displayName = 'NavLinkContent';
 
 // ─── Main Navbar Component ───────────────────────────────
 
 /**
  * Navbar — Premium floating navigation inspired by parthh.in.
- *
- * Architecture: Three independent fixed groups (Logo, Nav Pill, Action Icons)
- * all locked to Y-axis `top-8` for jitter-free scroll transitions.
  */
-export default function Navbar() {
+const Navbar = memo(() => {
   const { currentIndex, setSlide } = useCarouselStore();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -185,13 +186,15 @@ export default function Navbar() {
     [setSlide]
   );
 
-  const activeId = NAV_LINKS[currentIndex]?.id || NAV_LINKS[0].id;
+  const handleMouseEnter = useCallback((id: string) => setHoveredId(id), []);
+  const handleMouseLeave = useCallback(() => setHoveredId(null), []);
+
+  const activeId = useMemo(() => NAV_LINKS[currentIndex]?.id || NAV_LINKS[0].id, [currentIndex]);
   const currentIndicatorId = hoveredId || activeId;
   const isPastHero = currentIndex > 0;
 
   return (
     <LayoutGroup>
-      {/* Full-screen invisible overlay — passes pointer-events to children */}
       <nav className="fixed inset-0 pointer-events-none z-[100]" aria-label="Main navigation">
 
         {/* ── LEFT GROUP: Logo + Branding ── */}
@@ -200,7 +203,6 @@ export default function Navbar() {
           transition={SPRING_SMOOTH}
           className="pointer-events-auto fixed left-5 top-8 flex items-center gap-3 origin-left"
         >
-          {/* "N" Logo */}
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); setSlide(0); }}
@@ -219,14 +221,12 @@ export default function Navbar() {
             </svg>
           </a>
 
-          {/* Neon Dot + Typewriter Branding */}
           <motion.div layout className="flex items-center gap-4">
             <div
               className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] shadow-[0_0_10px_2px_rgba(183,0,255,0.8)] shrink-0"
               aria-hidden="true"
             />
 
-            {/* Collapsible text — hides on scroll */}
             <motion.div
               layout
               initial={false}
@@ -261,7 +261,7 @@ export default function Navbar() {
           <div
             className="flex items-center bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 rounded-full shadow-2xl"
             style={{ padding: '8px 12px', gap: '8px' }}
-            onMouseLeave={() => setHoveredId(null)}
+            onMouseLeave={handleMouseLeave}
             role="menubar"
           >
             {NAV_LINKS.map((link, index) => {
@@ -273,7 +273,7 @@ export default function Navbar() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => handleClick(e, index)}
-                  onMouseEnter={() => setHoveredId(link.id)}
+                  onMouseEnter={() => handleMouseEnter(link.id)}
                   whileTap={{ scale: 0.9 }}
                   role="menuitem"
                   aria-current={isActive ? "page" : undefined}
@@ -325,4 +325,7 @@ export default function Navbar() {
       </nav>
     </LayoutGroup>
   );
-}
+});
+
+Navbar.displayName = 'Navbar';
+export default Navbar;

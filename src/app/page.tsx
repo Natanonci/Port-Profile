@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import BackgroundLines from '../components/ui/BackgroundLines';
+
 import Preloader from '../components/ui/Preloader';
 import Navbar from '../components/sections/Navbar';
 import Hero from '../components/sections/Hero';
@@ -12,17 +12,10 @@ import Projects from '../components/sections/Projects';
 import Experience from '../components/sections/Experience';
 import Contact from '../components/sections/Contact';
 
-import { useMouseGlow } from '../hooks/useAnimations';
+
 import { useCarouselStore } from '../store/useCarouselStore';
 
-const getSlides = (isLoaded: boolean) => [
-  <Hero key="hero" show={isLoaded} />,
-  <About key="about" />,
-  <Skills key="skills" />,
-  <Projects key="projects" />,
-  <Experience key="experience" />,
-  <Contact key="contact" />,
-];
+
 
 // 3D Carousel variants
 const slideVariants = {
@@ -50,7 +43,7 @@ const slideVariants = {
 
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
-  const glowRef = useMouseGlow();
+
   const { currentIndex, direction, nextSlide, prevSlide, projectIndex, totalProjects, setProjectIndex } = useCarouselStore();
   const isAnimating = useRef(false);
 
@@ -112,29 +105,7 @@ export default function Home() {
     <div className="relative w-full h-screen overflow-hidden bg-[var(--color-bg-primary)]" style={{ perspective: '1200px' }}>
       <Preloader onComplete={() => setIsLoaded(true)} />
       
-      {/* Background Lines reveal */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={isLoaded ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 1, delay: 0.8 }}
-      >
-        <BackgroundLines />
-      </motion.div>
 
-      {/* Mouse-following ambient glow */}
-      <div
-        ref={glowRef}
-        className="fixed pointer-events-none z-0"
-        style={{
-          width: '300px',
-          height: '300px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, var(--color-accent-glow), transparent 70%)',
-          filter: 'blur(60px)',
-          opacity: 0.5,
-        }}
-        aria-hidden="true"
-      />
 
       {/* Navbar Reveal - Glide UP */}
       <motion.div
@@ -176,7 +147,12 @@ export default function Home() {
             >
               {/* Inner scroll container for each slide */}
               <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
-                 {getSlides(isLoaded)[currentIndex]}
+                 {currentIndex === 0 && <Hero show={isLoaded} />}
+                 {currentIndex === 1 && <About />}
+                 {currentIndex === 2 && <Skills />}
+                 {currentIndex === 3 && <Projects />}
+                 {currentIndex === 4 && <Experience />}
+                 {currentIndex === 5 && <Contact />}
               </div>
             </motion.div>
           </motion.div>

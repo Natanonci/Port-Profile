@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+import CyberDebrisTrail from '../components/ui/CyberDebrisTrail';
+import CustomCursor from '../components/ui/CustomCursor';
+import GlobalMouseTracker from '../components/ui/GlobalMouseTracker';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,6 +30,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="antialiased overflow-hidden">
+        <GlobalMouseTracker />
+        <CustomCursor />
+        <CyberDebrisTrail />
         {children}
       </body>
     </html>

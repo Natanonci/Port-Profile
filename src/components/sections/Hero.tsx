@@ -1,5 +1,6 @@
 "use client";
 
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import { PERSONAL } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
@@ -9,7 +10,7 @@ import { useCarouselStore } from '../../store/useCarouselStore';
  * Hero section — Perfectly centered, spacious, and majestic.
  * Uses staggered RevealItems for a cascading entrance effect.
  */
-export default function Hero({ show }: { show?: boolean }) {
+const Hero = memo(({ show }: { show?: boolean }) => {
   const { nextSlide } = useCarouselStore();
 
   return (
@@ -18,14 +19,7 @@ export default function Hero({ show }: { show?: boolean }) {
       className="relative w-full h-full flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden"
       aria-label="Hero"
     >
-      {/* Centered Background Glow */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={show ? { opacity: 0.2 } : { opacity: 0 }}
-        transition={{ duration: 2, delay: 1 }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[1000px] max-h-[1000px] rounded-full bg-[var(--color-accent-glow)] blur-[150px] -z-10 pointer-events-none"
-        aria-hidden="true"
-      />
+
 
       <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
         <RevealSection stagger trigger={show} className="flex flex-col items-center">
@@ -83,4 +77,7 @@ export default function Hero({ show }: { show?: boolean }) {
       </div>
     </section>
   );
-}
+});
+
+Hero.displayName = 'Hero';
+export default Hero;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, memo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '../../data/constants';
 import SkillIcon from '../ui/SkillIcon';
@@ -73,29 +73,44 @@ SkillItem.displayName = 'SkillItem';
  * Skills Section — ULTRA-SMOOTH MATRIX
  * Optimized with hardware acceleration and simplified animation curves.
  */
-export default function Skills() {
+const Skills = memo(() => {
   const [activeTab, setActiveTab] = useState('All');
 
-  const tabs = ['All', 'Frontend', 'Backend', 'Tools'];
+  const tabs = useMemo(() => ['All', 'Frontend', 'Backend', 'Tools'], []);
 
-  const categoryMap: Record<string, string> = {
+  const categoryMap: Record<string, string> = useMemo(() => ({
     'Frontend': 'frontend',
     'Backend': 'backend',
     'Tools': 'tools',
-  };
+  }), []);
+
+  const handleTabChange = useCallback((tab: string) => {
+    setActiveTab(tab);
+  }, []);
 
   const filteredSkills = useMemo(() => {
     const all = SKILLS.flatMap((cat) => cat.items);
     if (activeTab === 'All') return all;
     const targetCat = categoryMap[activeTab];
     return SKILLS.find((s) => s.category === targetCat)?.items || [];
-  }, [activeTab]);
+  }, [activeTab, categoryMap]);
 
   return (
     <section
       id="skills"
-      className=" relative min-h-screen flex flex-col justify-center items-center w-full px-8 py-20 bg-transparent overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center items-center w-full px-8 py-20 bg-transparent overflow-hidden"
     >
+      {/* Background Grid */}
+      <div 
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `
+            linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px)
+          `,
+          backgroundSize: '40px 40px',
+        }}
+      />
       <div className="relative z-10 w-full max-w-[1000px] mx-auto flex flex-col items-center">
 
         {/* HEADER */}
@@ -116,7 +131,7 @@ export default function Skills() {
           {tabs.map((tab) => (
             <button
               key={tab}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => handleTabChange(tab)}
               className={`relative px-6 py-2 rounded-full text-[12px] tracking-[0.2em] uppercase font-bold transition-all duration-300 cursor-pointer ${
                 activeTab === tab
                   ? 'text-white'
@@ -158,4 +173,7 @@ export default function Skills() {
       </div>
     </section>
   );
-}
+});
+
+Skills.displayName = 'Skills';
+export default Skills;

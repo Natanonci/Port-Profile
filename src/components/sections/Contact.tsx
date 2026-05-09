@@ -1,11 +1,13 @@
 "use client";
+
+import React, { memo } from 'react';
 import { PERSONAL } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
 /**
  * Contact slide — Perfectly centered with Abyssal Lotus theme.
  */
-export default function Contact() {
+const Contact = memo(() => {
   return (
     <footer id="contact" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
@@ -64,5 +66,8 @@ export default function Contact() {
       </div>
     </footer>
   );
-}
+});
+
+Contact.displayName = 'Contact';
+export default Contact;
 

@@ -85,6 +85,8 @@ export interface Project {
   description: string;
   highlights: string[];
   tags: string[];
+  githubFrontend: string;
+  githubBackend: string;
 }
 
 export const PROJECTS: Project[] = [
@@ -101,11 +103,13 @@ export const PROJECTS: Project[] = [
       'Mapbox API integration',
     ],
     tags: ['React.js', 'Socket.io', 'Mapbox', 'TailwindCSS'],
+    githubFrontend: 'https://github.com/phansith222-png/4B1K-frontend.git',
+    githubBackend: 'https://github.com/phansith222-png/4b1k-backend.git',
   },
   {
     id: 'project-2',
     number: '02',
-    title: 'Reservation System',
+    title: 'Personal Project',
     subtitle: 'Store Management Platform',
     description:
       'Designed a scalable RESTful API with Node.js and Prisma ORM, handling 50+ API endpoints for comprehensive store and reservation management.',
@@ -115,6 +119,8 @@ export const PROJECTS: Project[] = [
       'Scalable architecture',
     ],
     tags: ['Node.js', 'Express.js', 'Prisma', 'MySQL'],
+    githubFrontend: 'https://github.com/Natanonci/personal-project-frontend.git',
+    githubBackend: 'https://github.com/Natanonci/personal-project-backend.git',
   },
 ];
 

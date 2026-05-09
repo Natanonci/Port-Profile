@@ -1,16 +1,18 @@
 "use client";
+
+import React, { memo, useMemo } from 'react';
 import { PERSONAL } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
 /**
  * About section — Perfectly centered, majestic.
  */
-export default function About() {
-  const stats = [
+const About = memo(() => {
+  const stats = useMemo(() => [
     { value: '100%', label: 'Responsive' },
     { value: '100+', label: 'Concurrent Users' },
     { value: '50+', label: 'API Endpoints' },
-  ];
+  ], []);
 
   return (
     <section id="about" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
@@ -61,5 +63,8 @@ export default function About() {
       </div>
     </section>
   );
-}
+});
+
+About.displayName = 'About';
+export default About;
 

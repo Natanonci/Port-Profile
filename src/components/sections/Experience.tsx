@@ -1,4 +1,6 @@
 "use client";
+
+import React, { memo } from 'react';
 import { TIMELINE } from '../../data/constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
@@ -6,7 +8,7 @@ import RevealSection, { RevealItem } from '../ui/RevealSection';
  * Experience / Education timeline section.
  * Centered layout.
  */
-export default function Experience() {
+const Experience = memo(() => {
   return (
     <section id="experience" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
@@ -71,5 +73,8 @@ export default function Experience() {
       </div>
     </section>
   );
-}
+});
+
+Experience.displayName = 'Experience';
+export default Experience;
 
