@@ -57,7 +57,7 @@ export default function Hero({ show }: { show?: boolean }) {
               <span className="text-[var(--color-text-primary)] font-semibold">
                 {PERSONAL.name}
               </span>
-              , a creative developer transforming complex problems into elegant, user-centric web
+              , a full-stack developer transforming complex problems into elegant, user-centric web
               applications.
             </p>
           </RevealItem>

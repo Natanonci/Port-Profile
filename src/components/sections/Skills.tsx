@@ -1,106 +1,161 @@
 "use client";
-import { useState } from 'react';
+
+import { useState, useMemo, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SKILLS } from '../../data/constants';
-import RevealSection, { RevealItem } from '../ui/RevealSection';
 import SkillIcon from '../ui/SkillIcon';
-import { useCarouselStore } from '../../store/useCarouselStore';
 
 /**
- * Skills section — real brand icons, centered layout.
+ * HIGH-PERFORMANCE SKILL ITEM
+ * Optimized for maximum smoothness by minimizing heavy layout calculations
+ * and avoiding expensive CSS filters during transitions.
+ */
+const SkillItem = memo(({ skill, index, isAllActive }: { skill: any; index: number; isAllActive: boolean }) => {
+  return (
+    <motion.div
+      key={skill.name}
+      layout="position" 
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ 
+        opacity: 1, 
+        scale: 1,
+        transition: {
+          duration: 0.3,
+          ease: [0.23, 1, 0.32, 1],
+          // Only stagger on initial entry or large transitions
+          delay: isAllActive ? Math.min(index * 0.005, 0.1) : 0
+        }
+      }}
+      exit={{ 
+        opacity: 0, 
+        scale: 0.9,
+        transition: { duration: 0.2, ease: "easeOut" } 
+      }}
+      className="group relative flex flex-col items-center cursor-pointer"
+      style={{ backfaceVisibility: 'hidden', transform: 'translateZ(0)' }}
+    >
+      {/* Icon wrapper — grayscale default, vivid on hover */}
+      <div
+        className="relative w-14 h-14 flex items-center justify-center transition-all duration-300
+          opacity-40 grayscale scale-100 brightness-90
+          group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-110 group-hover:brightness-100"
+        style={{ color: skill.color || '#A1A1AA' }}
+      >
+        {/* Simplified Glow (Lower Blur for performance) */}
+        <div
+          className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-lg -z-10"
+          style={{
+            backgroundColor: skill.color || '#ffffff',
+            transform: 'scale(1.3)',
+            opacity: 0.08
+          }}
+        />
+        <SkillIcon icon={skill.icon} size={32} color={skill.color} />
+      </div>
+
+      {/* Tooltip — Clean reveal */}
+      <span
+        className="absolute -bottom-8 text-[11px] font-bold tracking-[0.2em] uppercase whitespace-nowrap
+          opacity-0 translate-y-1 pointer-events-none
+          group-hover:opacity-100 group-hover:translate-y-0
+          transition-all duration-200 ease-out"
+        style={{ color: skill.color || '#ffffff' }}
+      >
+        {skill.name}
+      </span>
+    </motion.div>
+  );
+});
+
+SkillItem.displayName = 'SkillItem';
+
+/**
+ * Skills Section — ULTRA-SMOOTH MATRIX
+ * Optimized with hardware acceleration and simplified animation curves.
  */
 export default function Skills() {
-  const { direction } = useCarouselStore();
-  const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [activeTab, setActiveTab] = useState('All');
 
-  const filteredSkills =
-    activeCategory === 'all'
-      ? SKILLS
-      : SKILLS.filter((s) => s.category === activeCategory);
+  const tabs = ['All', 'Frontend', 'Backend', 'Tools'];
+
+  const categoryMap: Record<string, string> = {
+    'Frontend': 'frontend',
+    'Backend': 'backend',
+    'Tools': 'tools',
+  };
+
+  const filteredSkills = useMemo(() => {
+    const all = SKILLS.flatMap((cat) => cat.items);
+    if (activeTab === 'All') return all;
+    const targetCat = categoryMap[activeTab];
+    return SKILLS.find((s) => s.category === targetCat)?.items || [];
+  }, [activeTab]);
 
   return (
-    <section id="skills" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
-      <div className="w-full max-w-6xl mx-auto flex flex-col items-center justify-center text-center">
+    <section
+      id="skills"
+      className=" relative min-h-screen flex flex-col justify-center items-center w-full px-8 py-20 bg-transparent overflow-hidden"
+    >
+      <div className="relative z-10 w-full max-w-[1000px] mx-auto flex flex-col items-center">
 
-        <RevealSection stagger className="w-full flex flex-col items-center">
-          <RevealItem>
-            <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-[var(--color-text-muted)] tracking-[0.3em]">02</span>
-              <span className="w-16 h-[1px] bg-[var(--color-border-subtle)]" />
-              <span className="text-sm uppercase tracking-[0.3em] text-[var(--color-text-secondary)] font-bold">
-                Tech Stack
-              </span>
-            </div>
-          </RevealItem>
+        {/* HEADER */}
+        <div className="flex flex-col items-center text-center mb-4">
+          <span className="text-[10px] tracking-[0.6em] text-white uppercase font-black mb-5 block">
+            MY SKILLSET
+          </span>
+          <h2 className="mt-20 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-5xl md:text-7xl font-bold tracking-tight text-white">
+            The Magic{' '}
+            <span className="font-serif italic bg-gradient-to-r from-[#8B5CF6] via-[#D946EF] to-[#F43F5E] bg-clip-text text-transparent px-2">
+              Behind
+            </span>
+          </h2>
+        </div>
 
-          <RevealItem>
-            <h2 className="text-6xl md:text-8xl font-bold tracking-tight leading-[1.1] mb-16">
-              Tools I <span className="gradient-text">Work With</span>.
-            </h2>
-          </RevealItem>
+        {/* FILTER TABS */}
+        <div className="flex flex-wrap justify-center gap-5">
+          {tabs.map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`relative px-6 py-2 rounded-full text-[12px] tracking-[0.2em] uppercase font-bold transition-all duration-300 cursor-pointer ${
+                activeTab === tab
+                  ? 'text-white'
+                  : 'text-gray-100 hover:text-gray-300'
+              }`}
+            >
+              {activeTab === tab && (
+                <motion.span
+                  layoutId="tab-bg"
+                  className="absolute inset-0 rounded-full bg-white/10 border border-white/10"
+                  transition={{ type: 'spring', bounce: 0, duration: 0.4 }}
+                />
+              )}
+              <span className="relative z-10">{tab}</span>
+            </button>
+          ))}
+        </div>
 
-          {/* Category Filter */}
-          <RevealItem>
-            <div className="flex flex-wrap justify-center gap-3 mb-20">
-              {['all', ...SKILLS.map((s) => s.category)].map((cat) => (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className="relative px-6 py-3 rounded-full text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-300 z-10 font-mono"
-                  style={{
-                    color: activeCategory === cat ? '#FFFFFF' : 'var(--color-text-secondary)',
-                  }}
-                >
-                  {activeCategory === cat && (
-                    <motion.div
-                      layoutId="skill-filter-indicator"
-                      className="absolute inset-0 rounded-full -z-10"
-                      style={{ background: 'var(--color-accent-primary)', boxShadow: '0 0 12px var(--color-accent-primary)' }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  {cat === 'all' ? 'All' : SKILLS.find((s) => s.category === cat)?.label}
-                </button>
-              ))}
-            </div>
-          </RevealItem>
-        </RevealSection>
-
-        {/* Skill Pills Grid */}
-        <div className="w-full max-w-5xl">
-          <div className="space-y-12">
-            <AnimatePresence mode="popLayout">
-              {filteredSkills.map((group, gIdx) => (
-                <motion.div
-                  key={group.category}
-                  initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: direction > 0 ? -100 : 100, scale: 0.98 }}
-                  transition={{ duration: 1.2, delay: gIdx * 0.15, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex flex-col items-center"
-                >
-                  <p className="text-xs font-bold uppercase tracking-[0.3em] font-mono text-[var(--color-text-muted)] mb-6">
-                    {group.label}
-                  </p>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill.name}
-                        className="px-5 py-3.5 rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-bg-glass)] text-sm font-semibold text-[var(--color-text-secondary)] hover:text-white hover:border-[var(--color-accent-primary)] transition-all duration-300 flex items-center gap-2.5 cursor-default hover:-translate-y-1 hover:shadow-[0_0_12px_var(--color-accent-primary)]"
-                      >
-                        <SkillIcon icon={skill.icon} color={skill.color} size={16} />
-                        {skill.name}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
+        {/* GRID CONTAINER */}
+        <div className="w-full min-h-[350px] flex items-start justify-center">
+          <motion.div
+            layout
+            className="flex flex-wrap justify-center gap-x-12 gap-y-16 w-full"
+            transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }} // Liquid reflow
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              {filteredSkills.map((skill, index) => (
+                <SkillItem 
+                  key={skill.name} 
+                  skill={skill} 
+                  index={index} 
+                  isAllActive={activeTab === 'All'}
+                />
               ))}
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
 
       </div>
     </section>
   );
 }
-
