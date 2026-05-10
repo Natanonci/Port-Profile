@@ -18,8 +18,21 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Natanon | Creative Full Stack Developer',
-  description: 'Portfolio of Natanon Chaipromnaruepai, a Creative Full Stack Developer building the future with a meticulous eye for detail.',
+  title: 'NCBi.ui',
+  description: 'Creative Full Stack Developer Portfolio building the future with a meticulous eye for detail.',
+  openGraph: {
+    title: 'NCBi.ui',
+    description: 'Creative Full Stack Developer Portfolio building the future with a meticulous eye for detail.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NCBi.ui',
+    description: 'Creative Full Stack Developer Portfolio building the future with a meticulous eye for detail.',
+  },
+  icons: {
+    icon: '/favicon.svg',
+  },
 };
 
 export default function RootLayout({

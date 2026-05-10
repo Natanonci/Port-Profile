@@ -162,9 +162,7 @@ const Skills = memo(() => {
         </div>
       </div>
 
-      <div className="absolute bottom-10 left-10 opacity-10 pointer-events-none select-none">
-         <span className="font-mono text-4xl font-black text-white">N</span>
-      </div>
+      
 
       <style jsx global>{`
         .transform-style-3d { transform-style: preserve-3d; }
