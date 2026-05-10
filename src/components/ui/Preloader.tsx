@@ -1,85 +1,112 @@
 "use client";
 
-import { useState, useEffect, useRef, memo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useRef, memo } from "react";
+import { 
+  motion, 
+  AnimatePresence, 
+  useMotionValue, 
+  useTransform, 
+  animate, 
+  useMotionValueEvent 
+} from "framer-motion";
 import { PERSONAL } from "../../data/constants";
 
-// ─── Minimal Neon Icon Assets ────────────────────────────────────────────────
+// ─── CONFIGURATION & CONSTANTS ────────────────────────────────────────────────
 
-const CodeBracketIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <polyline points="16 18 22 12 16 6" />
-    <polyline points="8 6 2 12 8 18" />
+const CONFIG = {
+  STRINGS: {
+    WELCOME: "WELCOME",
+    TO: "TO",
+    MY: "MY",
+    WORLD: "WORLD",
+    LOADING: "Loading...",
+    COMPLETE: "Complete!",
+    VERSION: "[N] v5.2.0",
+  },
+  COLORS: {
+    CYAN: "#00f2ff",
+    MAGENTA: "#ff00ff",
+    GREEN: "#22c55e",
+    BG_MAIN: "#050508",
+  },
+  TIMING: {
+    LOAD_DURATION: 2.4, // seconds
+    EXIT_DELAY: 600,    // ms after 100%
+    EXIT_DURATION: 0.75,
+  },
+  PHYSICS: {
+    SPRING_GENTLE: { type: "spring" as const, stiffness: 100, damping: 20 },
+    BEZIER_EXIT: [0.76, 0, 0.24, 1] as [number, number, number, number],
+    EASE_OUT: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
+  },
+};
+
+const TERMINAL_VOCAB = [
+  "SYS.INIT_", "LOADING_ASSETS...", "WASD", "GLHF", 
+  "[NULL_POINTER]", "0x00F9", "CONNECTING_TO_SERVER", "<GRID_BUG/>",
+  "ROOT_ACCESS", "AUTH_TOKEN_VALID", "RENDER_BUFFER", "PING_12MS"
+];
+
+// ─── ANIMATION VARIANTS ───────────────────────────────────────────────────────
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const iconVariants = {
+  hidden: { scale: 0.9, opacity: 0 },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: CONFIG.PHYSICS.SPRING_GENTLE,
+  },
+};
+
+const textVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: CONFIG.PHYSICS.EASE_OUT },
+  },
+};
+
+// ─── ICON COMPONENTS ──────────────────────────────────────────────────────────
+
+const CodeBracketIcon = memo(() => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
   </svg>
-);
+));
 
-const UserIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
+const UserIcon = memo(() => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
   </svg>
-);
+));
 
-const GithubIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="22"
-    height="22"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-  >
+const GithubIcon = memo(() => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
   </svg>
-);
+));
 
-const GlobeIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+const GlobeIcon = memo(() => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
   </svg>
-);
+));
 
-// ─── Gamer/Terminal Typography Background ────────────────────────────────────
+// ─── BACKGROUND COMPONENTS ────────────────────────────────────────────────────
 
 const TerminalBackground = memo(() => {
-  const VOCAB = [
-    "SYS.INIT_", "LOADING_ASSETS...", "WASD", "GLHF", 
-    "[NULL_POINTER]", "0x00F9", "CONNECTING_TO_SERVER", "<GRID_BUG/>",
-    "ROOT_ACCESS", "AUTH_TOKEN_VALID", "RENDER_BUFFER", "PING_12MS"
-  ];
-
-  // Create a grid of words
   const rows = 12;
   const cols = 6;
   
@@ -91,21 +118,11 @@ const TerminalBackground = memo(() => {
         animate={{ y: "-20%" }}
         transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
       >
-        {Array.from({ length: rows }).map((_, r) => (
+        {Array.from({ length: rows + 4 }).map((_, r) => (
           <div key={r} className="flex justify-around gap-12 font-mono text-[9px] tracking-[0.4em] uppercase text-white whitespace-nowrap">
             {Array.from({ length: cols }).map((_, c) => (
               <span key={c} className="opacity-40">
-                {VOCAB[(r + c) % VOCAB.length]}
-              </span>
-            ))}
-          </div>
-        ))}
-        {/* Repeat for seamless loop */}
-        {Array.from({ length: 4 }).map((_, r) => (
-          <div key={`loop-${r}`} className="flex justify-around gap-12 font-mono text-[9px] tracking-[0.4em] uppercase text-white whitespace-nowrap">
-            {Array.from({ length: cols }).map((_, c) => (
-              <span key={`loop-c-${c}`} className="opacity-40">
-                {VOCAB[(r + c) % VOCAB.length]}
+                {TERMINAL_VOCAB[(r + c) % TERMINAL_VOCAB.length]}
               </span>
             ))}
           </div>
@@ -114,10 +131,6 @@ const TerminalBackground = memo(() => {
     </div>
   );
 });
-
-TerminalBackground.displayName = "TerminalBackground";
-
-// ─── Subtle Background Particles ──────────────────────────────────────────────
 
 const SubtleBackground = memo(() => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -142,13 +155,12 @@ const SubtleBackground = memo(() => {
     }));
 
     let raf: number;
-    const animate = () => {
+    const animateFrame = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
       
       dots.forEach(d => {
-        d.x += d.vx;
-        d.y += d.vy;
+        d.x += d.vx; d.y += d.vy;
         if (d.x < 0) d.x = canvas.width;
         if (d.x > canvas.width) d.x = 0;
         if (d.y < 0) d.y = canvas.height;
@@ -158,12 +170,12 @@ const SubtleBackground = memo(() => {
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
         ctx.fill();
       });
-      raf = requestAnimationFrame(animate);
+      raf = requestAnimationFrame(animateFrame);
     };
 
     window.addEventListener("resize", resize);
     resize();
-    animate();
+    animateFrame();
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
@@ -173,66 +185,52 @@ const SubtleBackground = memo(() => {
   return <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-30" />;
 });
 
-SubtleBackground.displayName = "SubtleBackground";
-
-// ─── Animation Variants ───────────────────────────────────────────────────────
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
-    },
-  },
-};
-
-const iconVariants = {
-  hidden: { scale: 0.9, opacity: 0 },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: { type: "spring", stiffness: 100, damping: 20 },
-  },
-};
-
-const textVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
-  },
-};
-
-// ─── Preloader Component ──────────────────────────────────────────────────────
+// ─── MAIN PRELOADER ───────────────────────────────────────────────────────────
 
 export default function Preloader({ onComplete }: { onComplete?: () => void }) {
   const [isExiting, setIsExiting] = useState(false);
+  const [isComplete, setIsComplete] = useState(false);
 
-  const DURATION_LOAD = 2.4; 
+  // High Performance 60FPS Counter (Zero React State updates during count)
+  const count = useMotionValue(0);
+  const displayValue = useTransform(count, (v) => `${Math.round(v)}%`);
+  const loadingWidth = useTransform(count, (v) => `${v}%`);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsExiting(true);
-      // Reveal main site immediately as exit starts
-      onComplete?.();
-    }, DURATION_LOAD * 1000);
-    return () => clearTimeout(timer);
-  }, [onComplete]);
+    // Single animation for the entire duration
+    const controls = animate(count, 100, {
+      duration: CONFIG.TIMING.LOAD_DURATION,
+      ease: "easeOut",
+      onComplete: () => {
+        // Trigger status flip
+        setIsComplete(true);
+        
+        // Final Exit sequence
+        setTimeout(() => {
+          setIsExiting(true);
+          onComplete?.();
+        }, CONFIG.TIMING.EXIT_DELAY);
+      },
+    });
+
+    return () => controls.stop();
+  }, [count, onComplete]);
 
   return (
     <AnimatePresence>
       {!isExiting && (
         <motion.div
-          key="preloader-horizontal-exit"
-          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#050508] overflow-hidden select-none pointer-events-none"
+          key="preloader-refactored"
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-hidden select-none pointer-events-none"
+          style={{ background: CONFIG.COLORS.BG_MAIN }}
           initial={{ opacity: 1 }}
           exit={{ x: "-100%" }}
-          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ 
+            duration: CONFIG.TIMING.EXIT_DURATION, 
+            ease: CONFIG.PHYSICS.BEZIER_EXIT 
+          }}
         >
-          {/* Faint Background Layers */}
+          {/* Background Layers */}
           <div 
             className="absolute inset-0 pointer-events-none opacity-[0.03]" 
             style={{ 
@@ -253,10 +251,10 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
             {/* Top Icons */}
             <motion.div className="flex items-center gap-8">
               {[
-                { icon: <CodeBracketIcon />, color: "#00f2ff" },
-                { icon: <UserIcon />, color: "#ff00ff" },
-                { icon: <GithubIcon />, color: "#00f2ff" },
-              ].map((item, i) => (
+                { Icon: CodeBracketIcon, color: CONFIG.COLORS.CYAN },
+                { Icon: UserIcon, color: CONFIG.COLORS.MAGENTA },
+                { Icon: GithubIcon, color: CONFIG.COLORS.CYAN },
+              ].map(({ Icon, color }, i) => (
                 <motion.div
                   key={i}
                   variants={iconVariants}
@@ -264,10 +262,10 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
                   style={{
                     background: "rgba(255,255,255,0.02)",
                     borderColor: "rgba(255,255,255,0.08)",
-                    color: item.color,
+                    color,
                   }}
                 >
-                  {item.icon}
+                  <Icon />
                 </motion.div>
               ))}
             </motion.div>
@@ -275,28 +273,57 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
             {/* Middle Text */}
             <motion.div variants={textVariants} className="text-center">
               <h1 className="text-xl md:text-2xl font-mono tracking-[0.25em] uppercase text-white/90 font-medium">
-                WELCOME <span style={{ color: "#00f2ff" }}>TO</span> MY <span style={{ color: "#ff00ff" }}>WORLD</span>
+                {CONFIG.STRINGS.WELCOME}{" "}
+                <span style={{ color: CONFIG.COLORS.CYAN }}>{CONFIG.STRINGS.TO}</span>{" "}
+                {CONFIG.STRINGS.MY}{" "}
+                <span style={{ color: CONFIG.COLORS.MAGENTA }}>{CONFIG.STRINGS.WORLD}</span>
               </h1>
             </motion.div>
 
-            {/* Loading Line */}
-            <div className="w-56 h-[1.5px] bg-white/5 rounded-full overflow-hidden relative">
-              <motion.div
-                className="h-full"
-                style={{
-                  background: "linear-gradient(90deg, #00f2ff, #ff00ff)",
-                }}
-                initial={{ width: 0 }}
-                animate={{ width: "100%" }}
-                transition={{ duration: DURATION_LOAD, ease: "easeOut" }}
-              />
+            {/* Dynamic Loading Group */}
+            <div className="flex flex-col w-64 gap-3">
+              {/* Loading Bar */}
+              <div className="h-[1.5px] bg-white/5 rounded-full overflow-hidden relative">
+                <motion.div
+                  className="h-full"
+                  style={{
+                    width: loadingWidth,
+                    background: isComplete 
+                      ? CONFIG.COLORS.GREEN 
+                      : `linear-gradient(90deg, ${CONFIG.COLORS.CYAN}, ${CONFIG.COLORS.MAGENTA})`,
+                  }}
+                />
+              </div>
+
+              {/* Status Row */}
+              <div className="flex justify-between items-center font-mono text-[9px] tracking-widest uppercase">
+                {/* Left: Status Text */}
+                <motion.div 
+                  key={isComplete ? "complete" : "loading"}
+                  initial={{ opacity: 0, x: -5 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  className={!isComplete ? "animate-pulse" : "font-bold"}
+                  style={{ color: isComplete ? CONFIG.COLORS.GREEN : "inherit" }}
+                >
+                  {!isComplete ? (
+                    <span className="bg-gradient-to-r from-[#00f2ff] via-[#ff00ff] to-[#00f2ff] bg-[length:200%_auto] animate-[gradient_2s_linear_infinite] bg-clip-text text-transparent">
+                      {CONFIG.STRINGS.LOADING}
+                    </span>
+                  ) : (
+                    CONFIG.STRINGS.COMPLETE
+                  )}
+                </motion.div>
+
+                {/* Right: Percentage Counter */}
+                <motion.span className="text-white/60">
+                  {displayValue}
+                </motion.span>
+              </div>
             </div>
 
             {/* Bottom Link */}
             <motion.div variants={textVariants}>
-              <div
-                className="flex items-center gap-3 px-6 py-2.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase text-white/40 border border-white/5 bg-white/[0.01]"
-              >
+              <div className="flex items-center gap-3 px-6 py-2.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase text-white/40 border border-white/5 bg-white/[0.01]">
                 <GlobeIcon />
                 <span>{PERSONAL.email.toLowerCase()}</span>
               </div>
@@ -305,8 +332,15 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
 
           {/* Minimal N Logo */}
           <div className="absolute bottom-8 left-8 opacity-10 font-mono text-[10px] tracking-widest text-white uppercase">
-            [N] v5.2.0
+            {CONFIG.STRINGS.VERSION}
           </div>
+          
+          <style jsx global>{`
+            @keyframes gradient {
+              0% { background-position: 0% 50%; }
+              100% { background-position: 200% 50%; }
+            }
+          `}</style>
         </motion.div>
       )}
     </AnimatePresence>
