@@ -1,8 +1,7 @@
 "use client";
 
 import React, { memo } from 'react';
-import { motion } from 'framer-motion';
-import { PERSONAL } from '../../data/constants';
+import { PERSONAL } from '../../constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 import { useCarouselStore } from '../../store/useCarouselStore';
 
@@ -19,8 +18,6 @@ const Hero = memo(({ show }: { show?: boolean }) => {
       className="relative w-full h-full flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden"
       aria-label="Hero"
     >
-
-
       <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
         <RevealSection stagger trigger={show} className="flex flex-col items-center">
 

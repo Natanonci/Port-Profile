@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo, useMemo } from 'react';
-import { PERSONAL } from '../../data/constants';
+import { PERSONAL } from '../../constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
 /**
@@ -21,9 +21,9 @@ const About = memo(() => {
         <RevealSection stagger className="flex flex-col items-center">
           <RevealItem>
             <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-[var(--color-text-muted)] tracking-[0.3em]">01</span>
-              <span className="w-16 h-[1px] bg-[var(--color-border-subtle)]" />
-              <span className="text-sm uppercase tracking-[0.3em] text-[var(--color-text-secondary)] font-bold">
+              <span className="text-sm font-mono text-[#55556a] tracking-[0.3em]">01</span>
+              <span className="w-16 h-[1px] bg-white/10" />
+              <span className="text-sm uppercase tracking-[0.3em] text-[#8b8b9e] font-bold">
                 About Me
               </span>
             </div>
@@ -38,17 +38,17 @@ const About = memo(() => {
           </RevealItem>
 
           <RevealItem>
-            <p className="text-xl md:text-2xl text-[var(--color-text-secondary)] leading-relaxed font-light mb-24 max-w-4xl mx-auto">
+            <p className="text-xl md:text-2xl text-[#8b8b9e] leading-relaxed font-light mb-24 max-w-4xl mx-auto">
               {PERSONAL.bio}
             </p>
           </RevealItem>
 
           {/* Stats perfectly centered */}
           <RevealItem>
-            <div className="flex flex-wrap justify-center gap-16 md:gap-32 pt-16 border-t border-[var(--color-border-subtle)] w-full">
+            <div className="flex flex-wrap justify-center gap-16 md:gap-32 pt-16 border-t border-white/10 w-full">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col items-center">
-                  <p className="text-4xl lg:text-6xl font-bold mb-4 text-[var(--color-text-primary)]">
+                  <p className="text-4xl lg:text-6xl font-bold mb-4 text-[#f0f0f5]">
                     {stat.value}
                   </p>
                   <p className="text-xs md:text-sm uppercase tracking-[0.3em] font-mono text-[var(--color-accent-primary)] font-semibold">
@@ -67,4 +67,3 @@ const About = memo(() => {
 
 About.displayName = 'About';
 export default About;
-

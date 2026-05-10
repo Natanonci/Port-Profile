@@ -7,32 +7,29 @@ import {
   useMotionValue, 
   useTransform, 
   animate, 
-  useMotionValueEvent 
 } from "framer-motion";
-import { PERSONAL } from "../../data/constants";
+import { PERSONAL, UI_CONFIG } from "../../constants";
+import { preloaderTextVariants } from "../../animations/variants";
 
 // ─── CONFIGURATION & CONSTANTS ────────────────────────────────────────────────
 
 const CONFIG = {
   STRINGS: {
-    WELCOME: "WELCOME",
-    TO: "TO",
-    MY: "MY",
-    WORLD: "WORLD",
-    LOADING: "Loading...",
-    COMPLETE: "Complete!",
+    ...UI_CONFIG.PRELOADER,
+    WELCOME_FULL: "WELCOME TO MY WORLD",
     VERSION: "[N] v5.2.0",
   },
   COLORS: {
-    CYAN: "#00f2ff",
-    MAGENTA: "#ff00ff",
+    CYAN: "#00FFFF",
+    MAGENTA: "#FF00FF",
     GREEN: "#22c55e",
     BG_MAIN: "#050508",
   },
   TIMING: {
-    LOAD_DURATION: 2.4, // seconds
-    EXIT_DELAY: 600,    // ms after 100%
+    LOAD_DURATION: 3.5, 
+    EXIT_DELAY: 600,    
     EXIT_DURATION: 0.75,
+    TYPING_SPEED: 60,   
   },
   PHYSICS: {
     SPRING_GENTLE: { type: "spring" as const, stiffness: 100, damping: 20 },
@@ -46,6 +43,104 @@ const TERMINAL_VOCAB = [
   "[NULL_POINTER]", "0x00F9", "CONNECTING_TO_SERVER", "<GRID_BUG/>",
   "ROOT_ACCESS", "AUTH_TOKEN_VALID", "RENDER_BUFFER", "PING_12MS"
 ];
+
+// ─── SUB-COMPONENTS ───────────────────────────────────────────────────────────
+
+const TypingTitle = memo(({ isComplete }: { isComplete: boolean }) => {
+  const [displayText, setDisplayText] = useState("");
+  const fullText = CONFIG.STRINGS.WELCOME_FULL;
+
+  useEffect(() => {
+    let current = "";
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < fullText.length) {
+        current += fullText[i];
+        setDisplayText(current);
+        i++;
+      } else {
+        clearInterval(interval);
+      }
+    }, CONFIG.TIMING.TYPING_SPEED);
+    return () => clearInterval(interval);
+  }, [fullText]);
+
+  const renderColoredText = () => {
+    return displayText.split("").map((char, index) => {
+      let color = "#FFFFFF";
+      // " TO MY" segment (indices 7 to 12)
+      if (index >= 7 && index <= 12) color = CONFIG.COLORS.CYAN;
+      // " WORLD" segment (indices 13+)
+      if (index >= 13) color = CONFIG.COLORS.MAGENTA;
+      
+      return (
+        <span key={index} style={{ color }}>
+          {char === " " ? "\u00A0" : char}
+        </span>
+      );
+    });
+  };
+
+  return (
+    <h1 className="text-xl md:text-3xl font-mono tracking-[0.25em] uppercase font-bold flex items-center h-10 whitespace-nowrap">
+      <span className="flex items-center">
+        {renderColoredText()}
+      </span>
+      {!isComplete && (
+        <motion.span
+          animate={{ opacity: [1, 0] }}
+          transition={{ duration: 0.6, repeat: Infinity }}
+          className="ml-1 text-white"
+        >
+          _
+        </motion.span>
+      )}
+    </h1>
+  );
+});
+
+TypingTitle.displayName = 'TypingTitle';
+
+const TypingEmail = memo(({ isComplete }: { isComplete: boolean }) => {
+  const [displayText, setDisplayText] = useState("");
+  const fullText = PERSONAL.email.toUpperCase();
+
+  useEffect(() => {
+    // Immediate typing for email
+    let current = "";
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i < fullText.length) {
+        current += fullText[i];
+        setDisplayText(current);
+        i++;
+      } else {
+        clearInterval(interval);
+      }
+    }, 40);
+    return () => clearInterval(interval);
+  }, [fullText]);
+
+  return (
+    <div className="flex items-center gap-3 px-6 py-2.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase text-white/40 border border-white/5 bg-white/[0.01]">
+      <GlobeIcon />
+      <span className="whitespace-pre">
+        {displayText}
+        {(!isComplete || displayText.length < fullText.length) && (
+          <motion.span
+            animate={{ opacity: [1, 0] }}
+            transition={{ duration: 0.8, repeat: Infinity }}
+            className="ml-0.5 text-white/40"
+          >
+            _
+          </motion.span>
+        )}
+      </span>
+    </div>
+  );
+});
+
+TypingEmail.displayName = 'TypingEmail';
 
 // ─── ANIMATION VARIANTS ───────────────────────────────────────────────────────
 
@@ -66,15 +161,6 @@ const iconVariants = {
     scale: 1,
     opacity: 1,
     transition: CONFIG.PHYSICS.SPRING_GENTLE,
-  },
-};
-
-const textVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: CONFIG.PHYSICS.EASE_OUT },
   },
 };
 
@@ -191,21 +277,16 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
   const [isExiting, setIsExiting] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
 
-  // High Performance 60FPS Counter (Zero React State updates during count)
   const count = useMotionValue(0);
   const displayValue = useTransform(count, (v) => `${Math.round(v)}%`);
   const loadingWidth = useTransform(count, (v) => `${v}%`);
 
   useEffect(() => {
-    // Single animation for the entire duration
     const controls = animate(count, 100, {
       duration: CONFIG.TIMING.LOAD_DURATION,
       ease: "easeOut",
       onComplete: () => {
-        // Trigger status flip
         setIsComplete(true);
-        
-        // Final Exit sequence
         setTimeout(() => {
           setIsExiting(true);
           onComplete?.();
@@ -220,7 +301,7 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
     <AnimatePresence>
       {!isExiting && (
         <motion.div
-          key="preloader-refactored"
+          key="preloader-modular"
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-hidden select-none pointer-events-none"
           style={{ background: CONFIG.COLORS.BG_MAIN }}
           initial={{ opacity: 1 }}
@@ -230,107 +311,52 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
             ease: CONFIG.PHYSICS.BEZIER_EXIT 
           }}
         >
-          {/* Background Layers */}
-          <div 
-            className="absolute inset-0 pointer-events-none opacity-[0.03]" 
-            style={{ 
-              backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)", 
-              backgroundSize: "60px 60px" 
-            }} 
-          />
+          <div className="absolute inset-0 pointer-events-none opacity-[0.03]" 
+               style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
           <TerminalBackground />
           <SubtleBackground />
 
-          {/* ── CONTENT STACK ── */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="relative z-10 flex flex-col items-center gap-14"
-          >
-            {/* Top Icons */}
+          <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative z-10 flex flex-col items-center gap-14">
             <motion.div className="flex items-center gap-8">
               {[
                 { Icon: CodeBracketIcon, color: CONFIG.COLORS.CYAN },
                 { Icon: UserIcon, color: CONFIG.COLORS.MAGENTA },
                 { Icon: GithubIcon, color: CONFIG.COLORS.CYAN },
               ].map(({ Icon, color }, i) => (
-                <motion.div
-                  key={i}
-                  variants={iconVariants}
-                  className="w-14 h-14 flex items-center justify-center rounded-full border"
-                  style={{
-                    background: "rgba(255,255,255,0.02)",
-                    borderColor: "rgba(255,255,255,0.08)",
-                    color,
-                  }}
-                >
+                <motion.div key={i} variants={iconVariants} className="w-14 h-14 flex items-center justify-center rounded-full border"
+                            style={{ background: "rgba(255,255,255,0.02)", borderColor: "rgba(255,255,255,0.08)", color }}>
                   <Icon />
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* Middle Text */}
-            <motion.div variants={textVariants} className="text-center">
-              <h1 className="text-xl md:text-2xl font-mono tracking-[0.25em] uppercase text-white/90 font-medium">
-                {CONFIG.STRINGS.WELCOME}{" "}
-                <span style={{ color: CONFIG.COLORS.CYAN }}>{CONFIG.STRINGS.TO}</span>{" "}
-                {CONFIG.STRINGS.MY}{" "}
-                <span style={{ color: CONFIG.COLORS.MAGENTA }}>{CONFIG.STRINGS.WORLD}</span>
-              </h1>
+            <motion.div variants={preloaderTextVariants} className="text-center">
+              <TypingTitle isComplete={isComplete} />
             </motion.div>
 
-            {/* Dynamic Loading Group */}
             <div className="flex flex-col w-64 gap-3">
-              {/* Loading Bar */}
               <div className="h-[1.5px] bg-white/5 rounded-full overflow-hidden relative">
-                <motion.div
-                  className="h-full"
-                  style={{
-                    width: loadingWidth,
-                    background: isComplete 
-                      ? CONFIG.COLORS.GREEN 
-                      : `linear-gradient(90deg, ${CONFIG.COLORS.CYAN}, ${CONFIG.COLORS.MAGENTA})`,
-                  }}
-                />
+                <motion.div className="h-full" style={{ width: loadingWidth, background: isComplete ? CONFIG.COLORS.GREEN : `linear-gradient(90deg, ${CONFIG.COLORS.CYAN}, ${CONFIG.COLORS.MAGENTA})` }} />
               </div>
 
-              {/* Status Row */}
               <div className="flex justify-between items-center font-mono text-[9px] tracking-widest uppercase">
-                {/* Left: Status Text */}
-                <motion.div 
-                  key={isComplete ? "complete" : "loading"}
-                  initial={{ opacity: 0, x: -5 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  className={!isComplete ? "animate-pulse" : "font-bold"}
-                  style={{ color: isComplete ? CONFIG.COLORS.GREEN : "inherit" }}
-                >
+                <motion.div key={isComplete ? "complete" : "loading"} initial={{ opacity: 0, x: -5 }} animate={{ opacity: 1, x: 0 }}
+                            className={!isComplete ? "animate-pulse" : "font-bold"} style={{ color: isComplete ? CONFIG.COLORS.GREEN : "inherit" }}>
                   {!isComplete ? (
                     <span className="bg-gradient-to-r from-[#00f2ff] via-[#ff00ff] to-[#00f2ff] bg-[length:200%_auto] animate-[gradient_2s_linear_infinite] bg-clip-text text-transparent">
                       {CONFIG.STRINGS.LOADING}
                     </span>
-                  ) : (
-                    CONFIG.STRINGS.COMPLETE
-                  )}
+                  ) : CONFIG.STRINGS.COMPLETE}
                 </motion.div>
-
-                {/* Right: Percentage Counter */}
-                <motion.span className="text-white/60">
-                  {displayValue}
-                </motion.span>
+                <motion.span className="text-white/60">{displayValue}</motion.span>
               </div>
             </div>
 
-            {/* Bottom Link */}
-            <motion.div variants={textVariants}>
-              <div className="flex items-center gap-3 px-6 py-2.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase text-white/40 border border-white/5 bg-white/[0.01]">
-                <GlobeIcon />
-                <span>{PERSONAL.email.toLowerCase()}</span>
-              </div>
+            <motion.div variants={preloaderTextVariants}>
+              <TypingEmail isComplete={isComplete} />
             </motion.div>
           </motion.div>
 
-          {/* Minimal N Logo */}
           <div className="absolute bottom-8 left-8 opacity-10 font-mono text-[10px] tracking-widest text-white uppercase">
             {CONFIG.STRINGS.VERSION}
           </div>

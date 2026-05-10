@@ -2,15 +2,15 @@
 
 import React, { useState, useEffect, useCallback, memo, useMemo } from 'react';
 import { motion, LayoutGroup } from 'framer-motion';
-import { NAV_LINKS } from '../../data/constants';
+import { NAV_LINKS } from '../../constants';
+import { 
+  navbarContainerVariants,
+  TRANSITIONS 
+} from '../../animations/variants';
 import { useCarouselStore } from '../../store/useCarouselStore';
 import { cn } from '../../utils/cn';
 
 // ─── Animation Constants ─────────────────────────────────
-const SPRING_SMOOTH = { type: "spring" as const, stiffness: 300, damping: 30 };
-const SPRING_PILL_SLIDE = { type: "spring" as const, stiffness: 400, damping: 30, mass: 0.8 };
-const SPRING_INDICATOR = { type: "spring" as const, bounce: 0.2, duration: 0.4 };
-
 const TYPEWRITER_PHRASES = ["BUILDING THE FUTURE", "WRITING ELEGANT CODE", "CRAFTING EXPERIENCES", "NCBi. Spaces"];
 
 const CURSOR_ANIMATE = { opacity: [1, 0] };
@@ -35,10 +35,6 @@ interface TypewriterProps {
   isActive: boolean;
 }
 
-/**
- * Typewriter — Cycles through an array of phrases with typing/deleting animation.
- * Fully unmounts when `isActive` is false for performance.
- */
 const Typewriter = memo(({ phrases, isActive }: TypewriterProps) => {
   const [text, setText] = useState('');
   const [phraseIndex, setPhraseIndex] = useState(0);
@@ -97,11 +93,6 @@ interface NavLinkContentProps {
   isActive: boolean;
 }
 
-/**
- * NavLinkContent — Renders link text with a contextual typewriter effect.
- * Active items loop infinitely; hovered items type once.
- * Uses an invisible placeholder to prevent pill width jitter.
- */
 const NavLinkContent = memo(({ label, isHovered, isActive }: NavLinkContentProps) => {
   const [typedText, setTypedText] = useState(label);
   const isTypingActive = isActive || isHovered;
@@ -123,7 +114,6 @@ const NavLinkContent = memo(({ label, isHovered, isActive }: NavLinkContentProps
           i++;
           timeoutId = setTimeout(step, TYPING_SPEED.navType);
         } else if (isActive) {
-          // Only loop when actively selected (not just hovered)
           timeoutId = setTimeout(() => {
             deleting = true;
             step();
@@ -149,10 +139,7 @@ const NavLinkContent = memo(({ label, isHovered, isActive }: NavLinkContentProps
 
   return (
     <span className="relative z-20 flex items-center h-[20px] justify-center">
-      {/* Invisible placeholder preserves pill width during typing */}
       <span className="opacity-0 select-none" aria-hidden="true">{label}</span>
-
-      {/* Visible typed text, centered over placeholder */}
       <span className="absolute left-1/2 -translate-x-1/2 flex items-center whitespace-nowrap">
         {typedText}
         {isTypingActive && (
@@ -171,10 +158,7 @@ NavLinkContent.displayName = 'NavLinkContent';
 
 // ─── Main Navbar Component ───────────────────────────────
 
-/**
- * Navbar — Premium floating navigation inspired by parthh.in.
- */
-const Navbar = memo(() => {
+const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
   const { currentIndex, setSlide } = useCarouselStore();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
@@ -195,21 +179,25 @@ const Navbar = memo(() => {
 
   return (
     <LayoutGroup>
-      <nav className="fixed inset-0 pointer-events-none z-[100]" aria-label="Main navigation">
-
+      <motion.nav 
+        variants={navbarContainerVariants}
+        initial="initial"
+        animate="animate"
+        custom={isLoaded}
+        className="fixed inset-0 pointer-events-none z-[100]" 
+        aria-label="Main navigation"
+      >
         {/* ── LEFT GROUP: Logo + Branding ── */}
         <motion.div
           layout
-          transition={SPRING_SMOOTH}
           className="pointer-events-auto fixed left-5 top-8 flex items-center gap-3 origin-left"
         >
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); setSlide(0); }}
             className="flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer"
-            aria-label="Go to homepage"
           >
-            <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="animate-glitch" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="white" />
               <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="url(#n-logo-gradient)" fillOpacity="0.8" />
               <defs>
@@ -222,11 +210,7 @@ const Navbar = memo(() => {
           </a>
 
           <motion.div layout className="flex items-center gap-4">
-            <div
-              className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] shadow-[0_0_10px_2px_rgba(183,0,255,0.8)] shrink-0"
-              aria-hidden="true"
-            />
-
+            <div className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] shadow-[0_0_10px_2px_rgba(183,0,255,0.8)] shrink-0" />
             <motion.div
               layout
               initial={false}
@@ -235,7 +219,7 @@ const Navbar = memo(() => {
                 opacity: isPastHero ? 0 : 1,
                 marginLeft: isPastHero ? 0 : 12,
               }}
-              transition={SPRING_SMOOTH}
+              transition={TRANSITIONS.SPRING_SOFT}
               className="flex flex-col overflow-hidden whitespace-nowrap"
             >
               <span className="text-[11px] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
@@ -252,7 +236,7 @@ const Navbar = memo(() => {
         <motion.div
           layout
           initial={false}
-          transition={SPRING_PILL_SLIDE}
+          transition={TRANSITIONS.SPRING_PILL_SLIDE || TRANSITIONS.SPRING_SOFT}
           className={cn(
             "pointer-events-auto flex items-center fixed top-8",
             isPastHero ? "left-1/2 -translate-x-1/2" : "right-[120px]"
@@ -276,7 +260,6 @@ const Navbar = memo(() => {
                   onMouseEnter={() => handleMouseEnter(link.id)}
                   whileTap={{ scale: 0.9 }}
                   role="menuitem"
-                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "relative text-[15px] font-medium transition-colors duration-300 z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center",
                     isIndicator ? "text-black" : "text-[#A1A1AA] hover:text-white"
@@ -287,7 +270,7 @@ const Navbar = memo(() => {
                     <motion.div
                       layoutId="activePill"
                       className="absolute inset-0 rounded-full bg-white -z-10 shadow-lg"
-                      transition={SPRING_INDICATOR}
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                     />
                   )}
                   <NavLinkContent
@@ -302,27 +285,19 @@ const Navbar = memo(() => {
         </motion.div>
 
         {/* ── RIGHT GROUP: Permanent Action Icons ── */}
-        <div className="pointer-events-auto fixed right-5 top-8 flex flex-col gap-4 z-50">
-          <button
-            className="w-12 h-12 shrink-0 rounded-full border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-md flex items-center justify-center text-[#A1A1AA] hover:text-white hover:bg-white/10 transition-colors shadow-xl cursor-pointer"
-            aria-label="Toggle theme"
-          >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <motion.div className="pointer-events-auto fixed right-5 top-8 flex flex-col gap-4 z-50">
+          <button className="w-12 h-12 shrink-0 rounded-full border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-md flex items-center justify-center text-[#A1A1AA] hover:text-white hover:bg-white/10 transition-colors shadow-xl cursor-pointer">
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
           </button>
-
-          <button
-            className="w-12 h-12 shrink-0 rounded-full border border-white/10 bg-[#111] flex items-center justify-center text-white hover:bg-white/10 transition-colors shadow-xl cursor-pointer"
-            aria-label="Command palette"
-          >
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <button className="w-12 h-12 shrink-0 rounded-full border border-white/10 bg-[#111] flex items-center justify-center text-white hover:bg-white/10 transition-colors shadow-xl cursor-pointer">
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
             </svg>
           </button>
-        </div>
-
-      </nav>
+        </motion.div>
+      </motion.nav>
     </LayoutGroup>
   );
 });

@@ -6,6 +6,7 @@ export const PERSONAL = {
   bio: `Creative Full Stack Developer with a unique background in Culinary Arts, bringing a chef's meticulous eye for detail and customer satisfaction to UX/UI and Frontend development. Passionate about translating complex logic into beautiful, user-centric web applications where aesthetic design meets seamless functionality.`,
   email: 'Natanon.ci@gmail.com',
   phone: '097-079-1924',
+  website: 'www.natanon.ciqnail.com',
 } as const;
 
 // ─── Navigation Links ──────────────────────────────────
@@ -21,8 +22,8 @@ export const NAV_LINKS = [
 // ─── Skills Data ───────────────────────────────────────
 export interface Skill {
   name: string;
-  icon: string; // SVG path or simple emoji/unicode
-  color?: string; // Brand color for the icon
+  icon: string;
+  color?: string;
 }
 
 export interface SkillCategory {
@@ -75,6 +76,59 @@ export const SKILLS: SkillCategory[] = [
     ],
   },
 ];
+
+export const SKILL_DESCRIPTIONS: Record<string, string> = {
+  'HTML': "The skeleton of the internet. No <div> left behind.",
+  'CSS': "Making things pretty since 1996. Aesthetics matter.",
+  'JavaScript': "The logic of the web. Everything is an object.",
+  'TypeScript': "JavaScript with a seatbelt. Type-safe and solid.",
+  'React.js': "A JavaScript library for building user interfaces.",
+  'Next.js': "The React framework for production. Speed and SEO.",
+  'TailwindCSS': "Utility-first CSS framework for rapid UI development.",
+  'SASS': "CSS but with a brain. Nesting and variables are my love.",
+  'Zustand': "Small, fast, and scalable state-management solution.",
+  'Node.js': "JavaScript runtime for server-side applications.",
+  'Express.js': "Minimal and flexible Node.js web framework.",
+  'Socket.io': "Real-time, bi-directional communication library.",
+  'JWT': "Secure URL-safe tokens for modern authentication.",
+  'Bcrypt': "Because passwords should never be stored in plain text.",
+  'MySQL': "Open-source relational database management system.",
+  'Prisma': "Next-generation ORM for faster database development.",
+  'Git': "Distributed version control for tracking code changes.",
+  'GitHub': "The platform where your code lives and collaborates.",
+  'Docker': "It works on my machine—and now it works everywhere.",
+  'Vercel': "Deploying the future. Faster than a coffee break.",
+  'Postman': "API platform for designing and building APIs.",
+  'Swagger': "Tools for API design, documentation, and consumption.",
+  'Figma': "Collaborative interface design for modern teams.",
+  'React Testing Library': "Testing components with a focus on user behavior.",
+};
+
+export const TOOLTIP_DATA: Record<string, { title: string; color: string; desc: string }> = {
+  'React.js': {
+    title: 'LIB: React',
+    color: '#61DAFB',
+    desc: 'Primary Use: SPAs, SSR (Next.js), Native Mobile. Core Concepts: Components, Virtual DOM, Hooks, Context. Integration: Tailwind, GraphQL, Axios, Docker. Source: JavaScript, Primary usage (FE), Advanced proficiency.',
+  },
+  'Docker': {
+    title: 'TOOL: Docker',
+    color: '#2496ED',
+    desc: 'Concept: Containerization, Images, layers, Registries. Volume management, Microservices orchestration. Expertise: Intermediate.',
+  }
+};
+
+// ─── UI Config ─────────────────────────────────────────
+export const UI_CONFIG = {
+  SKILLS: {
+    TITLE: "SKILLS",
+    HINT: "(hint: hover or press a key)",
+    KEY_DEPTH: 10,
+  },
+  PRELOADER: {
+    LOADING: "Loading...",
+    COMPLETE: "Complete!",
+  }
+} as const;
 
 // ─── Projects Data ─────────────────────────────────────
 export interface Project {

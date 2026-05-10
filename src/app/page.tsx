@@ -14,34 +14,10 @@ import Experience from '../components/sections/Experience';
 import Contact from '../components/sections/Contact';
 
 import { useCarouselStore } from '../store/useCarouselStore';
-
-// 3D Carousel variants
-const slideVariants = {
-  enter: (direction: number) => ({
-    x: direction > 0 ? '100%' : '-100%',
-    rotateY: direction > 0 ? -30 : 30,
-    opacity: 0,
-    scale: 0.85,
-  }),
-  center: {
-    zIndex: 1,
-    x: 0,
-    rotateY: 0,
-    opacity: 1,
-    scale: 1,
-  },
-  exit: (direction: number) => ({
-    zIndex: 0,
-    x: direction < 0 ? '100%' : '-100%',
-    rotateY: direction < 0 ? -30 : 30,
-    opacity: 0,
-    scale: 0.85,
-  }),
-};
+import { slideVariants } from '../animations/variants';
 
 export default function Home() {
   const [isLoaded, setIsLoaded] = useState(false);
-
   const { currentIndex, direction, nextSlide, prevSlide, projectIndex, totalProjects, setProjectIndex } = useCarouselStore();
   const isAnimating = useRef(false);
 
@@ -68,6 +44,7 @@ export default function Home() {
 
       isAnimating.current = true;
 
+      // Handle Project Sub-Carousel
       if (currentIndex === 3) {
         if (e.deltaY > 0) {
           if (projectIndex < totalProjects - 1) {
@@ -107,7 +84,7 @@ export default function Home() {
         background: "radial-gradient(circle at center, #0a0a1a 0%, #030305 100%)"
       }}
     >
-      {/* Restore Cyberpunk Grid for main site */}
+      {/* Background Cyberpunk Grid */}
       <div 
         className="absolute inset-0 pointer-events-none opacity-[0.03]" 
         style={{ 
@@ -116,21 +93,11 @@ export default function Home() {
         }} 
       />
 
-      {/* Global Optimization Helpers */}
       <GlobalMouseTracker />
-
       <Preloader onComplete={() => setIsLoaded(true)} />
-      
-      {/* Navbar Reveal */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-        transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-      >
-        <Navbar />
-      </motion.div>
+      <Navbar isLoaded={isLoaded} />
 
-      {/* Main 3D Carousel Container */}
+      {/* Main 3D Carousel */}
       <main className="relative z-10 w-full h-full flex items-center justify-center">
         <AnimatePresence initial={true} custom={direction}>
           <motion.div
@@ -148,15 +115,10 @@ export default function Home() {
             }}
             className="absolute w-full h-full flex items-center justify-center will-change-transform"
           >
-            {/* Global Staggered Reveal Wrapper */}
             <motion.div
               initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
               animate={isLoaded ? { opacity: 1, x: 0 } : { opacity: 0, x: direction > 0 ? 100 : -100 }}
-              transition={{ 
-                duration: 1.2, 
-                delay: 0.4, 
-                ease: [0.16, 1, 0.3, 1]
-              }}
+              transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="w-full h-full flex items-center justify-center"
             >
               <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
