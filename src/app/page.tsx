@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import Preloader from '../components/ui/Preloader';
+import GlobalMouseTracker from '../components/ui/GlobalMouseTracker';
 import Navbar from '../components/sections/Navbar';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
@@ -12,10 +13,7 @@ import Projects from '../components/sections/Projects';
 import Experience from '../components/sections/Experience';
 import Contact from '../components/sections/Contact';
 
-
 import { useCarouselStore } from '../store/useCarouselStore';
-
-
 
 // 3D Carousel variants
 const slideVariants = {
@@ -102,12 +100,28 @@ export default function Home() {
   }, [currentIndex, projectIndex, totalProjects, nextSlide, prevSlide, setProjectIndex]);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden bg-[var(--color-bg-primary)]" style={{ perspective: '1200px' }}>
+    <div 
+      className="relative w-full h-screen overflow-hidden" 
+      style={{ 
+        perspective: '1200px',
+        background: "radial-gradient(circle at center, #0a0a1a 0%, #030305 100%)"
+      }}
+    >
+      {/* Restore Cyberpunk Grid for main site */}
+      <div 
+        className="absolute inset-0 pointer-events-none opacity-[0.03]" 
+        style={{ 
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)", 
+          backgroundSize: "40px 40px" 
+        }} 
+      />
+
+      {/* Global Optimization Helpers */}
+      <GlobalMouseTracker />
+
       <Preloader onComplete={() => setIsLoaded(true)} />
       
-
-
-      {/* Navbar Reveal - Glide UP */}
+      {/* Navbar Reveal */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={isLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
@@ -145,7 +159,6 @@ export default function Home() {
               }}
               className="w-full h-full flex items-center justify-center"
             >
-              {/* Inner scroll container for each slide */}
               <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
                  {currentIndex === 0 && <Hero show={isLoaded} />}
                  {currentIndex === 1 && <About />}

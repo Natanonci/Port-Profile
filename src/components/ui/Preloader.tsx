@@ -1,163 +1,314 @@
 "use client";
-import { useState, useEffect, useMemo } from 'react';
-import { motion } from 'framer-motion';
 
-/**
- * Neo-Gaming Cyberpunk Preloader — Abyssal Lotus Theme.
- * Updated with continuous background fragmentation and total gravity failure at 100%.
- */
-export default function Preloader({ onComplete }: { onComplete?: () => void }) {
-  const [progress, setProgress] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isGlitching, setIsGlitching] = useState(false);
+import { useState, useEffect, useRef, memo } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { PERSONAL } from "../../data/constants";
 
-  // ... (rest of configuration)
+// ─── Minimal Neon Icon Assets ────────────────────────────────────────────────
 
-  // Grid configuration
-  const rows = 10;
-  const cols = 15;
-  const totalBlocks = rows * cols;
+const CodeBracketIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <polyline points="16 18 22 12 16 6" />
+    <polyline points="8 6 2 12 8 18" />
+  </svg>
+);
 
-  // Generate randomized data for each background block
-  // const blocksData = useMemo(() => {
-  //   return Array.from({ length: totalBlocks }).map(() => ({
-  //     threshold: Math.random() * 100, // Percentage when this block falls
-  //     rotation: (Math.random() - 0.5) * 90, // Random tumble
-  //     xOffset: (Math.random() - 0.5) * 60, // Slight horizontal drift
-  //     fallSpeed: Math.random() * 0.8 + 0.6, // Duration of fall
-  //   }));
-  // }, [totalBlocks]);
+const UserIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+const GithubIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="22"
+    height="22"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
+  </svg>
+);
+
+const GlobeIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="12" r="10" />
+    <line x1="2" y1="12" x2="22" y2="12" />
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+  </svg>
+);
+
+// ─── Gamer/Terminal Typography Background ────────────────────────────────────
+
+const TerminalBackground = memo(() => {
+  const VOCAB = [
+    "SYS.INIT_", "LOADING_ASSETS...", "WASD", "GLHF", 
+    "[NULL_POINTER]", "0x00F9", "CONNECTING_TO_SERVER", "<GRID_BUG/>",
+    "ROOT_ACCESS", "AUTH_TOKEN_VALID", "RENDER_BUFFER", "PING_12MS"
+  ];
+
+  // Create a grid of words
+  const rows = 12;
+  const cols = 6;
+  
+  return (
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-[0.03] select-none">
+      <motion.div 
+        className="flex flex-col gap-12 p-8"
+        initial={{ y: 0 }}
+        animate={{ y: "-20%" }}
+        transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+      >
+        {Array.from({ length: rows }).map((_, r) => (
+          <div key={r} className="flex justify-around gap-12 font-mono text-[9px] tracking-[0.4em] uppercase text-white whitespace-nowrap">
+            {Array.from({ length: cols }).map((_, c) => (
+              <span key={c} className="opacity-40">
+                {VOCAB[(r + c) % VOCAB.length]}
+              </span>
+            ))}
+          </div>
+        ))}
+        {/* Repeat for seamless loop */}
+        {Array.from({ length: 4 }).map((_, r) => (
+          <div key={`loop-${r}`} className="flex justify-around gap-12 font-mono text-[9px] tracking-[0.4em] uppercase text-white whitespace-nowrap">
+            {Array.from({ length: cols }).map((_, c) => (
+              <span key={`loop-c-${c}`} className="opacity-40">
+                {VOCAB[(r + c) % VOCAB.length]}
+              </span>
+            ))}
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+});
+
+TerminalBackground.displayName = "TerminalBackground";
+
+// ─── Subtle Background Particles ──────────────────────────────────────────────
+
+const SubtleBackground = memo(() => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // Fake glitch interval for center text
-    const glitchInterval = setInterval(() => {
-      setIsGlitching(true);
-      setTimeout(() => setIsGlitching(false), 150);
-    }, 900);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-    const timer = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(timer);
-          clearInterval(glitchInterval);
-          // Wait for the final fall animation to clear the screen
-          setTimeout(() => {
-            setIsLoading(false);
-            if (onComplete) onComplete();
-          }, 1500); 
-          return 100;
-        }
-        // Random rapid progression
-        const next = prev + Math.floor(Math.random() * 15) + 1;
-        return Math.min(next, 100);
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+
+    const dots = Array.from({ length: 30 }).map(() => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 0.7 + 0.1,
+      vx: (Math.random() - 0.5) * 0.15,
+      vy: (Math.random() - 0.5) * 0.15,
+    }));
+
+    let raf: number;
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.05)";
+      
+      dots.forEach(d => {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0) d.x = canvas.width;
+        if (d.x > canvas.width) d.x = 0;
+        if (d.y < 0) d.y = canvas.height;
+        if (d.y > canvas.height) d.y = 0;
+        
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
       });
-    }, 150);
+      raf = requestAnimationFrame(animate);
+    };
 
+    window.addEventListener("resize", resize);
+    resize();
+    animate();
     return () => {
-      clearInterval(timer);
-      clearInterval(glitchInterval);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
-  if (!isLoading) return null;
+  return <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-30" />;
+});
+
+SubtleBackground.displayName = "SubtleBackground";
+
+// ─── Animation Variants ───────────────────────────────────────────────────────
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const iconVariants = {
+  hidden: { scale: 0.9, opacity: 0 },
+  visible: {
+    scale: 1,
+    opacity: 1,
+    transition: { type: "spring", stiffness: 100, damping: 20 },
+  },
+};
+
+const textVariants = {
+  hidden: { opacity: 0, y: 10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] },
+  },
+};
+
+// ─── Preloader Component ──────────────────────────────────────────────────────
+
+export default function Preloader({ onComplete }: { onComplete?: () => void }) {
+  const [isExiting, setIsExiting] = useState(false);
+
+  const DURATION_LOAD = 2.4; 
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsExiting(true);
+      // Reveal main site immediately as exit starts
+      onComplete?.();
+    }, DURATION_LOAD * 1000);
+    return () => clearTimeout(timer);
+  }, [onComplete]);
 
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#030305] overflow-hidden select-none pointer-events-none">
-      
-      {/* ── CONTINUOUSLY FRAGMENTING BACKGROUND GRID ──
-      <div className="absolute inset-0 grid grid-cols-15 grid-rows-10 w-full h-full p-1 gap-1">
-        {blocksData.map((block, i) => {
-          const hasFallen = progress >= block.threshold || progress === 100;
-          
-          return (
-            <motion.div
-              key={i}
-              initial={{ opacity: 1, y: 0 }}
-              animate={hasFallen ? { 
-                y: '120vh', 
-                opacity: 0, 
-                rotate: block.rotation,
-                x: block.xOffset,
-                transition: { duration: block.fallSpeed, ease: "easeIn" }
-              } : {
-                // Subtle "Grid Bug" glitching while waiting to fall
-                opacity: isGlitching && Math.random() > 0.8 ? [1, 0.4, 1] : 1,
-                filter: isGlitching && Math.random() > 0.9 ? 'brightness(2) contrast(1.5)' : 'brightness(1)',
-              }}
-              className="bg-[#0A0A12] border border-[rgba(183,0,255,0.05)] rounded-sm"
-            />
-          );
-        })}
-      </div> */}
+    <AnimatePresence>
+      {!isExiting && (
+        <motion.div
+          key="preloader-horizontal-exit"
+          className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-[#050508] overflow-hidden select-none pointer-events-none"
+          initial={{ opacity: 1 }}
+          exit={{ x: "-100%" }}
+          transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
+        >
+          {/* Faint Background Layers */}
+          <div 
+            className="absolute inset-0 pointer-events-none opacity-[0.03]" 
+            style={{ 
+              backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)", 
+              backgroundSize: "60px 60px" 
+            }} 
+          />
+          <TerminalBackground />
+          <SubtleBackground />
 
-      {/* ── CENTRAL CONTENT (STABLE UNTIL 100%) ── */}
-      {/* <motion.div 
-        className="relative z-10 flex flex-col items-center"
-        initial={{ y: 0 }}
-        animate={progress >= 100 ? { 
-          y: '120vh', 
-          opacity: 0, 
-          rotate: -5,
-          transition: { duration: 1, ease: "easeIn", delay: 0.2 } 
-        } : {}}
-      > */}
-        {/* Main Text with glitching shadows */}
-        <div className="relative mb-8">
-          <motion.h1 
-            className={`text-2xl md:text-4xl font-mono font-bold tracking-[0.3em] uppercase text-[#E2E2E8] ${isGlitching ? 'opacity-50 translate-x-1' : ''}`}
-            animate={{ textShadow: isGlitching ? ['0 0 10px #B700FF', '2px 0 0 #0088D1', '-2px 0 0 #B700FF'] : '0 0 20px rgba(183, 0, 255, 0.5)' }}
-            transition={{ duration: 0.1 }}
-          >
-            Welcome to my world
-          </motion.h1>
-          {isGlitching && (
-            <h1 className="absolute top-0 left-0 text-2xl md:text-4xl font-mono font-bold tracking-[0.3em] uppercase text-[#B700FF] -translate-x-1 opacity-70 mix-blend-screen">
-              Welcome to my world
-            </h1>
-          )}
-        </div>
-
-        {/* Dynamic Percentage / Progress Bar Container */}
-        <div className="w-64 md:w-96 h-4 bg-[#0A0A12] relative border border-[rgba(183, 0, 255, 0.3)] p-[2px] overflow-hidden rounded-3xl">
-          <div className="absolute inset-0 opacity-10 pointer-events-none flex gap-[2px]">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <div key={i} className="flex-1 bg-[#B700FF]" />
-            ))}
-          </div>
-
+          {/* ── CONTENT STACK ── */}
           <motion.div
-            className="h-full bg-gradient-to-r from-[#B700FF] to-[#0088D1] relative"
-            style={{ width: `${progress}%` }}
-            initial={{ width: 0 }}
-            animate={{ width: `${progress}%` }}
-            transition={{ ease: "linear", duration: 0.2 }}
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="relative z-10 flex flex-col items-center gap-14"
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-white/20 to-transparent pointer-events-none" />
-            <div 
-              className="absolute right-0 top-0 bottom-0 w-2 bg-white blur-[4px]"
-              style={{ boxShadow: '0 0 15px #B700FF, 0 0 30px #0088D1' }}
-            />
+            {/* Top Icons */}
+            <motion.div className="flex items-center gap-8">
+              {[
+                { icon: <CodeBracketIcon />, color: "#00f2ff" },
+                { icon: <UserIcon />, color: "#ff00ff" },
+                { icon: <GithubIcon />, color: "#00f2ff" },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  variants={iconVariants}
+                  className="w-14 h-14 flex items-center justify-center rounded-full border"
+                  style={{
+                    background: "rgba(255,255,255,0.02)",
+                    borderColor: "rgba(255,255,255,0.08)",
+                    color: item.color,
+                  }}
+                >
+                  {item.icon}
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Middle Text */}
+            <motion.div variants={textVariants} className="text-center">
+              <h1 className="text-xl md:text-2xl font-mono tracking-[0.25em] uppercase text-white/90 font-medium">
+                WELCOME <span style={{ color: "#00f2ff" }}>TO</span> MY <span style={{ color: "#ff00ff" }}>WORLD</span>
+              </h1>
+            </motion.div>
+
+            {/* Loading Line */}
+            <div className="w-56 h-[1.5px] bg-white/5 rounded-full overflow-hidden relative">
+              <motion.div
+                className="h-full"
+                style={{
+                  background: "linear-gradient(90deg, #00f2ff, #ff00ff)",
+                }}
+                initial={{ width: 0 }}
+                animate={{ width: "100%" }}
+                transition={{ duration: DURATION_LOAD, ease: "easeOut" }}
+              />
+            </div>
+
+            {/* Bottom Link */}
+            <motion.div variants={textVariants}>
+              <div
+                className="flex items-center gap-3 px-6 py-2.5 rounded-full font-mono text-[10px] tracking-[0.2em] uppercase text-white/40 border border-white/5 bg-white/[0.01]"
+              >
+                <GlobeIcon />
+                <span>{PERSONAL.email.toLowerCase()}</span>
+              </div>
+            </motion.div>
           </motion.div>
-        </div>
 
-        {/* System Loading Text / Counter */}
-        <div className="mt-4 flex justify-between w-64 md:w-96 text-[#B700FF] font-mono text-[11px] tracking-widest uppercase font-bold">
-          <span className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#B700FF] animate-pulse" />
-            SYS.STATUS // {Math.floor(progress)}%
-          </span>
-          <span className={progress >= 100 ? 'text-[#0088D1]' : 'animate-pulse'}>
-            {progress >= 100 ? 'STARTING WORLD...' : 'INITIALIZING'}
-          </span>
-        </div>
-      
-
-      {/* Atmospheric Glitch Overlay (Flashes occasionally) */}
-      <motion.div 
-        className="absolute inset-0 bg-[#B700FF] opacity-0 pointer-events-none z-50"
-        animate={{ opacity: isGlitching ? [0, 0.05, 0] : 0 }}
-        transition={{ duration: 0.1 }}
-      />
-    </div>
+          {/* Minimal N Logo */}
+          <div className="absolute bottom-8 left-8 opacity-10 font-mono text-[10px] tracking-widest text-white uppercase">
+            [N] v5.2.0
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
