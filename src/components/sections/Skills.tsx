@@ -24,8 +24,8 @@ const Keycap = memo(({ skill, isActive, onHover }: {
   isActive: boolean; 
   onHover: (hovering: boolean) => void 
 }) => {
-  const brandColor = skill.color || '#A1A1AA';
-  const darkerColor = brandColor === '#FFFFFF' ? '#333333' : `${brandColor}cc`;
+  const brandColor = skill.color || 'var(--color-text-muted)';
+  const darkerColor = brandColor === '#FFFFFF' ? 'var(--color-bg-tertiary)' : `${brandColor}cc`;
   const randomDelay = useMemo(() => Math.random() * 0.8, []);
 
   return (
@@ -53,20 +53,19 @@ const Keycap = memo(({ skill, isActive, onHover }: {
         className="relative w-14 h-14 md:w-16 md:h-16 rounded-xl cursor-pointer outline-none"
         style={{ transformStyle: 'preserve-3d' }}
       >
-        <div className="absolute inset-4 rounded opacity-20" style={{ backgroundColor: '#ff4444', transform: 'translateZ(-6px)' }} />
+        <div className="absolute inset-4 rounded opacity-20" style={{ backgroundColor: 'var(--color-accent-gold)', transform: 'translateZ(-6px)' }} />
         <div className={cn("absolute inset-0 blur-2xl transition-opacity duration-500", isActive ? "opacity-60" : "opacity-0")}
              style={{ background: `radial-gradient(circle at center, ${brandColor}, transparent 70%)`, transform: 'translateZ(-15px)' }} />
-        <div className="absolute inset-0 rounded-xl border-b-[4px] border-r-[4px] border-black/40"
+        <div className="absolute inset-0 rounded-xl border-b-[4px] border-r-[4px] border-black/20"
              style={{
-               backgroundColor: brandColor,
-               filter: 'brightness(0.6)',
+               backgroundColor: 'var(--bg-secondary)',
                transform: `translateZ(-${UI_CONFIG.SKILLS.KEY_DEPTH}px)`,
-               boxShadow: isActive ? 'none' : `-1px 1px 0 ${darkerColor}, -2px 2px 0 ${darkerColor}, -3px 3px 0 ${darkerColor}, -4px 4px 15px rgba(0,0,0,0.5)`,
+               boxShadow: isActive ? 'none' : `var(--color-shadow-gold)`,
              }} />
-        <div className="absolute inset-0 rounded-xl flex items-center justify-center border-t border-l border-white/20"
-             style={{ backgroundColor: brandColor, backgroundImage: `radial-gradient(circle at center, rgba(0,0,0,0) 0%, rgba(0,0,0,0.2) 100%)` }}>
+        <div className="absolute inset-0 rounded-xl flex items-center justify-center border border-border-subtle"
+             style={{ backgroundColor: 'var(--bg-card)' }}>
           <div className="scale-75 md:scale-90 flex items-center justify-center">
-            <SkillIcon icon={skill.icon} size={28} color={brandColor === '#FFFFFF' ? '#000' : '#fff'} />
+            <SkillIcon icon={skill.icon} size={28} color={brandColor} />
           </div>
         </div>
       </motion.button>
@@ -94,10 +93,10 @@ const DisplayHeader = memo(({ hoveredSkill }: { hoveredSkill: any }) => (
           exit="exit"
           className="flex flex-col items-center"
         >
-          <h3 className="text-6xl md:text-8xl font-black italic tracking-tighter mb-4" style={{ color: hoveredSkill.color || '#fff' }}>
+          <h3 className="text-6xl md:text-8xl font-black italic tracking-tighter mb-4 text-text-primary">
             {hoveredSkill.name}
           </h3>
-          <p className="text-xl md:text-2xl font-medium text-white/50 italic font-serif max-w-2xl">
+          <p className="text-xl md:text-2xl font-medium text-text-muted italic font-serif max-w-2xl">
             {SKILL_DESCRIPTIONS[hoveredSkill.name] || "Technical infrastructure engineering."}
           </p>
         </motion.div>
@@ -110,10 +109,10 @@ const DisplayHeader = memo(({ hoveredSkill }: { hoveredSkill: any }) => (
           exit="exit"
           className="flex flex-col items-center"
         >
-          <h2 className="text-7xl md:text-9xl font-black tracking-[0.5em] text-white/90 uppercase font-mono leading-none">
+          <h2 className="text-7xl md:text-9xl font-black tracking-[0.5em] text-text-primary/90 uppercase font-mono leading-none">
             {UI_CONFIG.SKILLS.TITLE}
           </h2>
-          <p className="mt-8 text-white/20 font-mono text-xs tracking-[0.4em] uppercase animate-pulse">
+          <p className="mt-8 text-text-muted font-mono text-xs tracking-[0.4em] uppercase animate-pulse">
             {UI_CONFIG.SKILLS.HINT}
           </p>
         </motion.div>
@@ -133,9 +132,9 @@ const Skills = memo(() => {
 
   return (
     <section id="skills" className="relative min-h-screen w-full flex flex-col items-center justify-center bg-transparent py-24 px-6 overflow-hidden">
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.03]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000_100%)]" />
-        <div className="flex flex-col gap-8 p-10 font-mono text-[9px] text-cyan-500 overflow-hidden">
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.05]">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,var(--color-bg-primary)_100%)]" />
+        <div className="flex flex-col gap-8 p-10 font-mono text-[9px] text-accent-gold overflow-hidden">
            {bgLines.map((_, i) => (
              <div key={i} className="whitespace-nowrap animate-pulse" style={{ animationDelay: `${i * 0.2}s`, opacity: 0.5 }}>
                {`SYS_DEBUG: 0x${(i*512).toString(16)} | RENDER_KEYBOARD_ISOMETRIC | STATUS: [ACTIVE] | USER: ${SKILLS[0].category}`}
@@ -152,7 +151,7 @@ const Skills = memo(() => {
           style={{ transform: 'rotateX(55deg) rotateZ(-22deg)', transformStyle: 'preserve-3d', perspective: '2000px' }}
           onMouseLeave={() => setHovered(null)}
         >
-          <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-12 max-w-[900px] p-8 md:p-16 bg-white/[0.01] rounded-[3.5rem] border border-white/5 shadow-2xl backdrop-blur-3xl"
+          <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-12 max-w-[900px] p-8 md:p-16 bg-bg-card rounded-[3.5rem] border border-border-subtle shadow-2xl backdrop-blur-3xl"
                style={{ transformStyle: 'preserve-3d' }}>
             {allSkills.map((skill) => (
               <Keycap key={skill.name} skill={skill} isActive={hovered?.name === skill.name} onHover={(h) => setHovered(h ? skill : null)} />

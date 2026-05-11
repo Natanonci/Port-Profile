@@ -10,47 +10,87 @@ a, button, [role="button"], input, select, textarea, .nav-link {
 }
 
 /* ═══════════════════════════════════════════════════════
-   DESIGN SYSTEM — "Midnight Aurora"
-   Dark sleek portfolio with crashunix-inspired aesthetics
+   DESIGN SYSTEM — "Gold-Sunset" (Luxury Gaming)
+   Dual-theme system with high-fidelity transitions
    ═══════════════════════════════════════════════════════ */
 
+:root {
+  /* ☀️ LIGHT MODE (Prestige White) */
+  --bg-primary: #F8F9FA;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F1F3F5;
+  --surface: rgba(255, 255, 255, 0.8);
+  
+  --text-primary: #1A1A1A;
+  --text-secondary: #374151;
+  --text-muted: #6B7280;
+  
+  --accent-gold: #D4AF37; /* Rich Gold */
+  --accent-orange: #FF7F50; /* Warm Sunset Orange */
+  --accent-glow: rgba(212, 175, 55, 0.15);
+  
+  --gradient-start: #D4AF37;
+  --gradient-mid: #FF8C00;
+  --gradient-end: #FF8C00;
+  
+  --border-subtle: rgba(212, 175, 55, 0.1);
+  --border-hover: rgba(212, 175, 55, 0.3);
+  
+  --shadow-gold: 0 10px 30px -10px rgba(212, 175, 55, 0.4);
+}
+
+.dark {
+  /* 🌙 DARK MODE (Gaming Noir) */
+  --bg-primary: #050505;
+  --bg-secondary: #0A0A0A;
+  --bg-tertiary: #141414;
+  --surface: rgba(0, 0, 0, 0.5);
+  
+  --text-primary: #FFFFFF;
+  --text-secondary: #A1A1AA;
+  --text-muted: #52525B;
+  
+  --accent-gold: #FFD700; /* Metallic Gold */
+  --accent-orange: #FF8C00; /* Electric Orange */
+  --accent-glow: rgba(255, 215, 0, 0.2);
+  
+  --gradient-start: #FFD700;
+  --gradient-mid: #FF8C00;
+  --gradient-end: #FF8C00;
+  
+  --border-subtle: rgba(255, 215, 0, 0.05);
+  --border-hover: rgba(255, 215, 0, 0.2);
+  
+  --shadow-gold: 0 10px 40px -15px rgba(255, 215, 0, 0.5);
+}
+
 @theme {
-  /* ── Color Palette (Abyssal Lotus) ── */
-  --color-bg-primary: #030305;
-  --color-bg-secondary: #0A0A12;
-  --color-bg-tertiary: #12121A;
-  --color-bg-card: rgba(10, 10, 18, 0.8);
-  --color-bg-glass: rgba(18, 18, 26, 0.6);
+  /* ── Color Palette ── */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-tertiary: var(--bg-tertiary);
+  --color-bg-card: var(--surface);
+  --color-bg-glass: var(--surface);
 
-  --color-text-primary: #E2E2E8;
-  --color-text-secondary: #737385;
-  --color-text-muted: rgba(115, 115, 133, 0.6);
-  --color-text-accent: #B700FF;
-
-  --color-accent-primary: #B700FF;
-  --color-accent-secondary: #0088D1;
-  --color-accent-glow: rgba(183, 0, 255, 0.2);
-  --color-accent-gradient-start: #B700FF;
-  --color-accent-gradient-end: #0088D1;
-
-  --color-border-subtle: #1A1A26;
-  --color-border-hover: rgba(183, 0, 255, 0.4);
-
-  --color-line: #1A1A26;
-  --color-line-glow: rgba(183, 0, 255, 0.15);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-orange: var(--accent-orange);
+  --color-accent-glow: var(--accent-glow);
+  
+  --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
+  --color-shadow-gold: var(--shadow-gold);
 
   /* ── Typography ── */
-  --font-heading: 'Inter', sans-serif;
+  --font-heading: 'Sora', 'Inter', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* ── Spacing ── */
-  --spacing-section: 8rem;
-  --spacing-content: 2rem;
-
   /* ── Transitions ── */
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 /* ── Custom Neon Glow Utilities ── */
@@ -58,12 +98,12 @@ a, button, [role="button"], input, select, textarea, .nav-link {
   box-shadow: 0 0 15px var(--color-accent-glow), 0 0 30px var(--color-accent-glow);
 }
 .neon-glow-hover {
-  transition: all 0.3s ease;
+  transition: all 0.3s var(--ease-smooth);
 }
 .neon-glow-hover:hover {
-  box-shadow: 0 0 10px var(--color-accent-primary), 0 0 20px var(--color-accent-secondary);
-  border-color: var(--color-accent-primary);
-  text-shadow: 0 0 8px var(--color-text-primary);
+  box-shadow: 0 0 15px var(--color-accent-gold), 0 0 30px var(--color-accent-orange);
+  border-color: var(--color-accent-gold);
+  text-shadow: 0 0 8px var(--color-accent-gold);
 }
 
 /* ── Custom Utilities ── */
@@ -85,17 +125,23 @@ a, button, [role="button"], input, select, textarea, .nav-link {
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-accent-primary) var(--color-bg-primary);
+  scrollbar-color: var(--color-accent-gold) var(--color-bg-primary);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  }
 }
 
 body {
   font-family: var(--font-body);
-  background: var(--color-bg-primary);
-  color: var(--color-text-primary);
   line-height: 1.7;
   letter-spacing: -0.01em;
   overflow: hidden;
-  cursor: none; /* Hide default cursor */
+  cursor: none; 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -107,7 +153,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::selection {
-  background: var(--color-accent-primary);
+  background: var(--color-accent-gold);
   color: var(--color-bg-primary);
 }
 
@@ -120,7 +166,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent-primary);
+  background: var(--color-accent-gold);
   border-radius: 3px;
 }
 
@@ -181,9 +227,19 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* ── Gradient Text ── */
+/* ── Gradient Utilities ── */
+.bg-sunset {
+  background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-mid) 50%, var(--gradient-end) 100%);
+  background-size: 200% auto;
+  transition: background-position 0.5s var(--ease-smooth);
+}
+
+.bg-sunset:hover {
+  background-position: right center;
+}
+
 .gradient-text {
-  background: linear-gradient(135deg, var(--color-accent-gradient-start), var(--color-accent-gradient-end));
+  background: linear-gradient(135deg, var(--accent-gold), var(--accent-orange));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -198,7 +254,7 @@ h1, h2, h3, h4, h5, h6 {
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
-  background: rgba(10, 10, 15, 0.5);
+  background: var(--color-bg-glass);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-border-subtle);

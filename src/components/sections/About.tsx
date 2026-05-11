@@ -21,16 +21,16 @@ const About = memo(() => {
         <RevealSection stagger className="flex flex-col items-center">
           <RevealItem>
             <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-[#55556a] tracking-[0.3em]">01</span>
-              <span className="w-16 h-[1px] bg-white/10" />
-              <span className="text-sm uppercase tracking-[0.3em] text-[#8b8b9e] font-bold">
+              <span className="text-sm font-mono text-text-muted tracking-[0.3em]">01</span>
+              <span className="w-16 h-[1px] bg-border-subtle" />
+              <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold">
                 About Me
               </span>
             </div>
           </RevealItem>
 
           <RevealItem>
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-16">
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-16 text-text-primary">
               Where <span className="gradient-text">Culinary Art</span>
               <br />
               Meets Code.
@@ -38,20 +38,20 @@ const About = memo(() => {
           </RevealItem>
 
           <RevealItem>
-            <p className="text-xl md:text-2xl text-[#8b8b9e] leading-relaxed font-light mb-24 max-w-4xl mx-auto">
+            <p className="text-xl md:text-2xl text-text-secondary leading-relaxed font-light mb-24 max-w-4xl mx-auto">
               {PERSONAL.bio}
             </p>
           </RevealItem>
 
           {/* Stats perfectly centered */}
           <RevealItem>
-            <div className="flex flex-wrap justify-center gap-16 md:gap-32 pt-16 border-t border-white/10 w-full">
+            <div className="flex flex-wrap justify-center gap-16 md:gap-32 pt-16 border-t border-border-subtle w-full">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col items-center">
-                  <p className="text-4xl lg:text-6xl font-bold mb-4 text-[#f0f0f5]">
+                  <p className="text-4xl lg:text-6xl font-bold mb-4 text-text-primary">
                     {stat.value}
                   </p>
-                  <p className="text-xs md:text-sm uppercase tracking-[0.3em] font-mono text-[var(--color-accent-primary)] font-semibold">
+                  <p className="text-xs md:text-sm uppercase tracking-[0.3em] font-mono text-accent-gold font-semibold">
                     {stat.label}
                   </p>
                 </div>

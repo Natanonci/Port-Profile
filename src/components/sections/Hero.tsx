@@ -15,20 +15,20 @@ const Hero = memo(({ show }: { show?: boolean }) => {
   return (
     <section
       id="home"
-      className="relative w-full h-full flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden"
+      className="relative w-full h-full flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden bg-transparent"
       aria-label="Hero"
     >
-      <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center">
+      <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center relative z-10">
         <RevealSection stagger trigger={show} className="flex flex-col items-center">
 
           {/* Title Badge */}
           <RevealItem>
             <div className="inline-flex items-center gap-4 mb-12">
-              <span className="w-12 h-[1px] bg-[var(--color-accent-primary)]" aria-hidden="true" />
-              <p className="text-sm font-mono text-[var(--color-accent-primary)] tracking-[0.3em] uppercase font-bold">
+              <span className="w-12 h-[1px] bg-accent-gold" aria-hidden="true" />
+              <p className="text-sm font-mono text-accent-gold tracking-[0.3em] uppercase font-bold">
                 {PERSONAL.title}
               </p>
-              <span className="w-12 h-[1px] bg-[var(--color-accent-primary)]" aria-hidden="true" />
+              <span className="w-12 h-[1px] bg-accent-gold" aria-hidden="true" />
             </div>
           </RevealItem>
 
@@ -43,9 +43,9 @@ const Hero = memo(({ show }: { show?: boolean }) => {
 
           {/* Subheading */}
           <RevealItem>
-            <p className="text-xl md:text-3xl text-[var(--color-text-secondary)] font-light max-w-3xl mb-20 leading-relaxed">
+            <p className="text-xl md:text-3xl text-text-secondary font-light max-w-3xl mb-20 leading-relaxed">
               I&apos;m{' '}
-              <span className="text-[var(--color-text-primary)] font-semibold">
+              <span className="text-text-primary font-semibold">
                 {PERSONAL.name}
               </span>
               , a full-stack developer transforming complex problems into elegant, user-centric web
@@ -58,13 +58,13 @@ const Hero = memo(({ show }: { show?: boolean }) => {
             <div className="flex flex-wrap justify-center items-center gap-8">
               <button
                 onClick={nextSlide}
-                className="px-10 py-5 bg-[var(--color-accent-primary)] text-white rounded-full font-bold transition-transform hover:scale-105 active:scale-95 text-lg neon-glow-hover shadow-[0_0_15px_var(--color-accent-primary)] cursor-pointer"
+                className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-white font-bold transition-all hover:scale-105 active:scale-95 text-xl shadow-shadow-gold cursor-pointer"
               >
                 Explore Work
               </button>
               <a
                 href={`mailto:${PERSONAL.email}`}
-                className="px-10 py-5 border border-[var(--color-border-subtle)] rounded-full font-bold text-[var(--color-text-primary)] transition-all hover:border-[var(--color-accent-secondary)] hover:bg-[var(--color-bg-glass)] text-lg neon-glow-hover"
+                className="px-12 py-6 border border-border-subtle rounded-full font-bold text-text-primary transition-all hover:border-accent-gold hover:bg-bg-glass text-xl"
               >
                 Let&apos;s Talk
               </a>

@@ -10,6 +10,8 @@ import {
 } from "framer-motion";
 import { PERSONAL, UI_CONFIG } from "../../constants";
 import { preloaderTextVariants } from "../../animations/variants";
+import { useThemeStore } from "../../store/useThemeStore";
+import { ANIMATION_CONFIG } from "../../config/theme";
 
 // ─── CONFIGURATION & CONSTANTS ────────────────────────────────────────────────
 
@@ -28,12 +30,12 @@ const CONFIG = {
   TIMING: {
     LOAD_DURATION: 3.5, 
     EXIT_DELAY: 600,    
-    EXIT_DURATION: 0.75,
+    EXIT_DURATION: 0.8,
     TYPING_SPEED: 60,   
   },
   PHYSICS: {
     SPRING_GENTLE: { type: "spring" as const, stiffness: 100, damping: 20 },
-    BEZIER_EXIT: [0.76, 0, 0.24, 1] as [number, number, number, number],
+    BEZIER_EXIT: [0.87, 0, 0.13, 1] as [number, number, number, number],
     EASE_OUT: [0.25, 0.1, 0.25, 1] as [number, number, number, number],
   },
 };
@@ -273,8 +275,8 @@ const SubtleBackground = memo(() => {
 
 // ─── MAIN PRELOADER ───────────────────────────────────────────────────────────
 
-export default function Preloader({ onComplete }: { onComplete?: () => void }) {
-  const [isExiting, setIsExiting] = useState(false);
+export default function Preloader() {
+  const { hasPreloaded, setHasPreloaded } = useThemeStore();
   const [isComplete, setIsComplete] = useState(false);
 
   const count = useMotionValue(0);
@@ -282,24 +284,25 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
   const loadingWidth = useTransform(count, (v) => `${v}%`);
 
   useEffect(() => {
+    if (hasPreloaded) return;
+
     const controls = animate(count, 100, {
-      duration: CONFIG.TIMING.LOAD_DURATION,
+      duration: ANIMATION_CONFIG.PRELOADER.LOAD_DURATION,
       ease: "easeOut",
       onComplete: () => {
         setIsComplete(true);
         setTimeout(() => {
-          setIsExiting(true);
-          onComplete?.();
-        }, CONFIG.TIMING.EXIT_DELAY);
+          setHasPreloaded(true);
+        }, ANIMATION_CONFIG.PRELOADER.EXIT_DELAY);
       },
     });
 
     return () => controls.stop();
-  }, [count, onComplete]);
+  }, [count, hasPreloaded, setHasPreloaded]);
 
   return (
     <AnimatePresence>
-      {!isExiting && (
+      {!hasPreloaded && (
         <motion.div
           key="preloader-modular"
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-hidden select-none pointer-events-none"
@@ -307,8 +310,8 @@ export default function Preloader({ onComplete }: { onComplete?: () => void }) {
           initial={{ opacity: 1 }}
           exit={{ x: "-100%" }}
           transition={{ 
-            duration: CONFIG.TIMING.EXIT_DURATION, 
-            ease: CONFIG.PHYSICS.BEZIER_EXIT 
+            duration: ANIMATION_CONFIG.PRELOADER.EXIT_DURATION, 
+            ease: ANIMATION_CONFIG.PRELOADER.EXIT_EASE
           }}
         >
           <div className="absolute inset-0 pointer-events-none opacity-[0.03]" 

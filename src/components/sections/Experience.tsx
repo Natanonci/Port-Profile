@@ -15,16 +15,16 @@ const Experience = memo(() => {
         <RevealSection stagger className="w-full flex flex-col items-center">
           <RevealItem>
             <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-[#55556a] tracking-[0.3em]">04</span>
-              <span className="w-16 h-[1px] bg-white/10" />
-              <span className="text-sm uppercase tracking-[0.3em] text-[#8b8b9e] font-bold">
+              <span className="text-sm font-mono text-text-muted tracking-[0.3em]">04</span>
+              <span className="w-16 h-[1px] bg-border-subtle" />
+              <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold">
                 Workflow
               </span>
             </div>
           </RevealItem>
 
           <RevealItem>
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-24">
+            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-24 text-text-primary">
               Experience & <br />
               <span className="gradient-text">Education</span>.
             </h2>
@@ -33,18 +33,18 @@ const Experience = memo(() => {
           <div className="w-full space-y-16 text-left">
             {TIMELINE.map((item) => (
               <RevealItem key={item.id}>
-                <div className="flex flex-col md:flex-row gap-8 md:gap-16 border-t border-white/10 pt-12 group hover:border-[var(--color-accent-primary)] transition-colors duration-500">
+                <div className="flex flex-col md:flex-row gap-8 md:gap-16 border-t border-border-subtle pt-12 group hover:border-accent-gold transition-colors duration-500">
                   
                   <div className="w-full md:w-1/3 shrink-0 flex flex-col justify-between">
-                    <span className="text-sm font-mono tracking-widest uppercase text-[#55556a] group-hover:text-[#8b8b9e] transition-colors duration-500 mb-4">
+                    <span className="text-sm font-mono tracking-widest uppercase text-text-muted group-hover:text-text-secondary transition-colors duration-500 mb-4">
                       {item.period}
                     </span>
                     <span
                       className="inline-flex self-start px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-500"
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        background: item.type === 'experience' ? 'rgba(167, 139, 250, 0.1)' : 'rgba(255,255,255,0.05)',
-                        color: item.type === 'experience' ? 'var(--color-accent-primary)' : '#8b8b9e',
+                        background: item.type === 'experience' ? 'var(--color-accent-glow)' : 'var(--color-bg-tertiary)',
+                        color: item.type === 'experience' ? 'var(--color-accent-gold)' : 'var(--color-text-muted)',
                       }}
                     >
                       {item.type}
@@ -52,13 +52,13 @@ const Experience = memo(() => {
                   </div>
 
                   <div className="w-full md:w-2/3">
-                    <h3 className="text-3xl lg:text-4xl font-bold tracking-tight mb-4 text-white">
+                    <h3 className="text-3xl lg:text-4xl font-bold tracking-tight mb-4 text-text-primary">
                       {item.title}
                     </h3>
-                    <p className="text-lg text-[var(--color-accent-primary)] font-semibold mb-6 font-mono tracking-wider uppercase text-sm">
+                    <p className="text-lg text-accent-gold font-semibold mb-6 font-mono tracking-wider uppercase text-sm">
                       {item.organization}
                     </p>
-                    <p className="text-lg text-[#8b8b9e] leading-relaxed font-light">
+                    <p className="text-lg text-text-secondary leading-relaxed font-light">
                       {item.description}
                     </p>
                   </div>

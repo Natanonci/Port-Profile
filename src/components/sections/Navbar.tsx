@@ -1,163 +1,23 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, memo, useMemo } from 'react';
+import React, { useState, useCallback, memo, useMemo } from 'react';
 import { motion, LayoutGroup } from 'framer-motion';
 import { NAV_LINKS } from '../../constants';
-import { 
-  navbarContainerVariants,
-  TRANSITIONS 
-} from '../../animations/variants';
+import { navbarContainerVariants, TRANSITIONS } from '../../animations/variants';
 import { useCarouselStore } from '../../store/useCarouselStore';
 import { cn } from '../../utils/cn';
+import ThemeToggle from '../ui/ThemeToggle';
+import { Typewriter } from '../ui/navbar/Typewriter';
+import { NavLinkContent } from '../ui/navbar/NavLinkContent';
+import { ANIMATION_CONFIG, THEME_COLORS } from '../../config/theme';
 
-// ─── Animation Constants ─────────────────────────────────
 const TYPEWRITER_PHRASES = ["BUILDING THE FUTURE", "WRITING ELEGANT CODE", "CRAFTING EXPERIENCES", "NCBi. Spaces"];
 
-const CURSOR_ANIMATE = { opacity: [1, 0] };
-const CURSOR_TRANSITION = { duration: 0.8, repeat: Infinity };
-
-// ─── Typewriter Speed Config (ms) ────────────────────────
-const TYPING_SPEED = {
-  headerType: 60,
-  headerDelete: 30,
-  headerPause: 2500,
-  headerDeletePause: 400,
-  navType: 120,
-  navDelete: 60,
-  navPause: 3000,
-  navDeletePause: 800,
-} as const;
-
-// ─── Sub-Components ──────────────────────────────────────
-
-interface TypewriterProps {
-  phrases: string[];
-  isActive: boolean;
-}
-
-const Typewriter = memo(({ phrases, isActive }: TypewriterProps) => {
-  const [text, setText] = useState('');
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    if (!isActive) return;
-
-    const currentPhrase = phrases[phraseIndex];
-    let timeoutId: ReturnType<typeof setTimeout>;
-
-    if (isDeleting) {
-      if (text.length > 0) {
-        timeoutId = setTimeout(
-          () => setText(currentPhrase.substring(0, text.length - 1)),
-          TYPING_SPEED.headerDelete
-        );
-      } else {
-        setIsDeleting(false);
-        setPhraseIndex((prev) => (prev + 1) % phrases.length);
-        timeoutId = setTimeout(() => {}, TYPING_SPEED.headerDeletePause);
-      }
-    } else {
-      if (text.length < currentPhrase.length) {
-        timeoutId = setTimeout(
-          () => setText(currentPhrase.substring(0, text.length + 1)),
-          TYPING_SPEED.headerType
-        );
-      } else {
-        timeoutId = setTimeout(() => setIsDeleting(true), TYPING_SPEED.headerPause);
-      }
-    }
-
-    return () => clearTimeout(timeoutId);
-  }, [text, isDeleting, phraseIndex, phrases, isActive]);
-
-  if (!isActive) return null;
-
-  return (
-    <span className="inline-flex items-center">
-      {text}
-      <motion.span
-        animate={CURSOR_ANIMATE}
-        transition={CURSOR_TRANSITION}
-        className="w-[2px] h-[10px] bg-[var(--color-accent-primary)] ml-[2px]"
-      />
-    </span>
-  );
-});
-
-Typewriter.displayName = 'Typewriter';
-
-interface NavLinkContentProps {
-  label: string;
-  isHovered: boolean;
-  isActive: boolean;
-}
-
-const NavLinkContent = memo(({ label, isHovered, isActive }: NavLinkContentProps) => {
-  const [typedText, setTypedText] = useState(label);
-  const isTypingActive = isActive || isHovered;
-
-  useEffect(() => {
-    if (!isTypingActive) {
-      setTypedText(label);
-      return;
-    }
-
-    let i = 0;
-    let deleting = false;
-    let timeoutId: ReturnType<typeof setTimeout>;
-
-    const step = () => {
-      if (!deleting) {
-        if (i < label.length) {
-          setTypedText(label.substring(0, i + 1));
-          i++;
-          timeoutId = setTimeout(step, TYPING_SPEED.navType);
-        } else if (isActive) {
-          timeoutId = setTimeout(() => {
-            deleting = true;
-            step();
-          }, TYPING_SPEED.navPause);
-        }
-      } else {
-        if (i > 0) {
-          setTypedText(label.substring(0, i - 1));
-          i--;
-          timeoutId = setTimeout(step, TYPING_SPEED.navDelete);
-        } else {
-          deleting = false;
-          timeoutId = setTimeout(step, TYPING_SPEED.navDeletePause);
-        }
-      }
-    };
-
-    setTypedText('');
-    step();
-
-    return () => clearTimeout(timeoutId);
-  }, [isTypingActive, isActive, label]);
-
-  return (
-    <span className="relative z-20 flex items-center h-[20px] justify-center">
-      <span className="opacity-0 select-none" aria-hidden="true">{label}</span>
-      <span className="absolute left-1/2 -translate-x-1/2 flex items-center whitespace-nowrap">
-        {typedText}
-        {isTypingActive && (
-          <motion.span
-            animate={CURSOR_ANIMATE}
-            transition={CURSOR_TRANSITION}
-            className={cn("w-[2px] h-[14px] ml-[2px]", isActive ? "bg-black" : "bg-white")}
-          />
-        )}
-      </span>
-    </span>
-  );
-});
-
-NavLinkContent.displayName = 'NavLinkContent';
-
-// ─── Main Navbar Component ───────────────────────────────
-
+/**
+ * Navbar — Optimized Navigation Hub.
+ * Features decelerated scroll-triggered layout transitions and 
+ * GPU-accelerated theme state synchronization.
+ */
 const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
   const { currentIndex, setSlide } = useCarouselStore();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -184,33 +44,37 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
         initial="initial"
         animate="animate"
         custom={isLoaded}
-        className="fixed inset-0 pointer-events-none z-[100]" 
+        className="fixed inset-0 pointer-events-none z-[100] will-change-transform" 
         aria-label="Main navigation"
       >
         {/* ── LEFT GROUP: Logo + Branding ── */}
         <motion.div
           layout
-          className="pointer-events-auto fixed left-5 top-8 flex items-center gap-3 origin-left"
+          transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
+          className="pointer-events-auto fixed left-5 top-8 flex items-center gap-3 origin-left will-change-transform"
         >
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); setSlide(0); }}
-            className="flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer"
+            className="flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer group"
           >
-            <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="white" />
-              <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="url(#n-logo-gradient)" fillOpacity="0.8" />
-              <defs>
-                <linearGradient id="n-logo-gradient" x1="20" y1="20" x2="80" y2="80" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="var(--color-accent-primary)" />
-                  <stop offset="1" stopColor="var(--color-accent-secondary)" />
-                </linearGradient>
-              </defs>
-            </svg>
+            <div className="relative">
+              <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative z-10">
+                <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="white" className="dark:fill-white fill-black transition-colors duration-500" />
+                <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="url(#navbar-logo-grad)" fillOpacity="0.9" />
+                <defs>
+                  <linearGradient id="navbar-logo-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stopColor={THEME_COLORS.GOLD} />
+                    <stop offset="1" stopColor={THEME_COLORS.ORANGE} />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div className="absolute inset-0 bg-accent-gold/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            </div>
           </a>
 
-          <motion.div layout className="flex items-center gap-4">
-            <div className="w-2 h-2 rounded-full bg-[var(--color-accent-primary)] shadow-[0_0_10px_2px_rgba(183,0,255,0.8)] shrink-0" />
+          <motion.div layout transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION} className="flex items-center gap-4">
+            <div className="w-2 h-2 rounded-full bg-accent-gold shadow-[0_0_10px_2px_var(--color-accent-glow)] shrink-0" />
             <motion.div
               layout
               initial={false}
@@ -219,13 +83,13 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                 opacity: isPastHero ? 0 : 1,
                 marginLeft: isPastHero ? 0 : 12,
               }}
-              transition={TRANSITIONS.SPRING_SOFT}
+              transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
               className="flex flex-col overflow-hidden whitespace-nowrap"
             >
               <span className="text-[11px] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
                 FULL-STACK DEVELOPER
               </span>
-              <span className="text-[10px] font-bold tracking-widest text-[var(--color-accent-primary)] uppercase leading-tight font-mono h-[14px]">
+              <span className="text-[10px] font-bold tracking-widest uppercase leading-tight font-mono h-[14px]">
                 <Typewriter phrases={TYPEWRITER_PHRASES} isActive={!isPastHero} />
               </span>
             </motion.div>
@@ -236,14 +100,14 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
         <motion.div
           layout
           initial={false}
-          transition={TRANSITIONS.SPRING_PILL_SLIDE || TRANSITIONS.SPRING_SOFT}
+          transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
           className={cn(
-            "pointer-events-auto flex items-center fixed top-8",
+            "pointer-events-auto flex items-center fixed top-8 will-change-transform",
             isPastHero ? "left-1/2 -translate-x-1/2" : "right-[120px]"
           )}
         >
           <div
-            className="flex items-center bg-[#0a0a0a]/80 backdrop-blur-md border border-white/10 rounded-full shadow-2xl"
+            className="flex items-center bg-bg-card/80 backdrop-blur-md border border-border-subtle rounded-full shadow-2xl will-change-[background-color,border-color]"
             style={{ padding: '8px 12px', gap: '8px' }}
             onMouseLeave={handleMouseLeave}
             role="menubar"
@@ -258,19 +122,19 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                   href={link.href}
                   onClick={(e) => handleClick(e, index)}
                   onMouseEnter={() => handleMouseEnter(link.id)}
-                  whileTap={{ scale: 0.9 }}
+                  whileTap={{ scale: ANIMATION_CONFIG.NAVBAR.CLICK_SCALE }}
                   role="menuitem"
                   className={cn(
-                    "relative text-[15px] font-medium transition-colors duration-300 z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center",
-                    isIndicator ? "text-black" : "text-[#A1A1AA] hover:text-white"
+                    "relative text-[15px] font-medium transition-colors duration-300 z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform",
+                    isIndicator ? "text-bg-primary" : "text-text-secondary hover:text-text-primary"
                   )}
                   style={{ padding: '10px 24px' }}
                 >
                   {isIndicator && (
                     <motion.div
                       layoutId="activePill"
-                      className="absolute inset-0 rounded-full bg-white -z-10 shadow-lg"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+                      className="absolute inset-0 rounded-full bg-text-primary -z-10 shadow-shadow-gold"
+                      transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
                     />
                   )}
                   <NavLinkContent
@@ -286,12 +150,8 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
 
         {/* ── RIGHT GROUP: Permanent Action Icons ── */}
         <motion.div className="pointer-events-auto fixed right-5 top-8 flex flex-col gap-4 z-50">
-          <button className="w-12 h-12 shrink-0 rounded-full border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-md flex items-center justify-center text-[#A1A1AA] hover:text-white hover:bg-white/10 transition-colors shadow-xl cursor-pointer">
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
-          </button>
-          <button className="w-12 h-12 shrink-0 rounded-full border border-white/10 bg-[#111] flex items-center justify-center text-white hover:bg-white/10 transition-colors shadow-xl cursor-pointer">
+          <ThemeToggle />
+          <button className="w-12 h-12 shrink-0 rounded-full border border-border-subtle bg-bg-card flex items-center justify-center text-text-primary hover:bg-bg-tertiary transition-colors shadow-xl cursor-pointer will-change-transform">
             <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
             </svg>

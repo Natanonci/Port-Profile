@@ -4,6 +4,8 @@ import './globals.css';
 import CyberDebrisTrail from '../components/ui/CyberDebrisTrail';
 import CustomCursor from '../components/ui/CustomCursor';
 import GlobalMouseTracker from '../components/ui/GlobalMouseTracker';
+import LiquidRippleOverlay from '../components/ui/LiquidRippleOverlay';
+import Preloader from '../components/ui/Preloader';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -41,12 +43,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="antialiased overflow-hidden">
-        <GlobalMouseTracker />
-        <CustomCursor />
-        <CyberDebrisTrail />
-        {children}
+    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <body className="antialiased overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <LiquidRippleOverlay>
+          <Preloader />
+          <GlobalMouseTracker />
+          <CustomCursor />
+          <CyberDebrisTrail />
+          {children}
+        </LiquidRippleOverlay>
       </body>
     </html>
   );

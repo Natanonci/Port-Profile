@@ -5,7 +5,7 @@ import { PERSONAL } from '../../constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 
 /**
- * Contact slide — Perfectly centered with Abyssal Lotus theme.
+ * Contact slide — Perfectly centered with Gold-Sunset theme.
  */
 const Contact = memo(() => {
   return (
@@ -15,16 +15,16 @@ const Contact = memo(() => {
         <RevealSection stagger className="w-full flex flex-col items-center">
           <RevealItem>
             <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-[#55556a] tracking-[0.3em]">05</span>
-              <span className="w-16 h-[1px] bg-white/10" />
-              <span className="text-sm uppercase tracking-[0.3em] text-[#8b8b9e] font-bold">
+              <span className="text-sm font-mono text-text-muted tracking-[0.3em]">05</span>
+              <span className="w-16 h-[1px] bg-border-subtle" />
+              <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold">
                 Connect
               </span>
             </div>
           </RevealItem>
 
           <RevealItem>
-            <h2 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[1.05] mb-12 text-[#f0f0f5]">
+            <h2 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[1.05] mb-12 text-text-primary">
               Let's <span className="gradient-text italic pr-2">Build</span>
               <br />
               Together.
@@ -32,7 +32,7 @@ const Contact = memo(() => {
           </RevealItem>
 
           <RevealItem>
-            <p className="text-xl md:text-2xl text-[#8b8b9e] font-light max-w-2xl mx-auto leading-relaxed mb-20">
+            <p className="text-xl md:text-2xl text-text-secondary font-light max-w-2xl mx-auto leading-relaxed mb-20">
               I'm always open to new opportunities, collaborations, and interesting projects.
             </p>
           </RevealItem>
@@ -40,7 +40,7 @@ const Contact = memo(() => {
           <RevealItem>
             <a
               href={`mailto:${PERSONAL.email}`}
-              className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-[#f0f0f5] text-[#0a0a0f] font-bold transition-all hover:scale-105 active:scale-95 text-xl neon-glow-hover"
+              className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-white font-bold transition-all hover:scale-105 active:scale-95 text-xl neon-glow-hover shadow-shadow-gold"
             >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -51,11 +51,11 @@ const Contact = memo(() => {
           </RevealItem>
 
           <RevealItem>
-            <div className="flex flex-wrap justify-center items-center gap-12 mt-24 pt-12 border-t border-white/10 w-full text-[#55556a] font-mono text-sm uppercase tracking-widest">
-              <a href={`mailto:${PERSONAL.email}`} className="hover:text-[#f0f0f5] transition-colors duration-300">
+            <div className="flex flex-wrap justify-center items-center gap-12 mt-24 pt-12 border-t border-border-subtle w-full text-text-muted font-mono text-sm uppercase tracking-widest">
+              <a href={`mailto:${PERSONAL.email}`} className="hover:text-text-primary transition-colors duration-300">
                 {PERSONAL.email}
               </a>
-              <a href={`tel:${PERSONAL.phone.replace(/-/g, '')}`} className="hover:text-[#f0f0f5] transition-colors duration-300">
+              <a href={`tel:${PERSONAL.phone.replace(/-/g, '')}`} className="hover:text-text-primary transition-colors duration-300">
                 {PERSONAL.phone}
               </a>
               <span>&copy; {new Date().getFullYear()} {PERSONAL.name}</span>

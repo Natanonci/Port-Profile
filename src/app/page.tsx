@@ -14,10 +14,11 @@ import Experience from '../components/sections/Experience';
 import Contact from '../components/sections/Contact';
 
 import { useCarouselStore } from '../store/useCarouselStore';
+import { useThemeStore } from '../store/useThemeStore';
 import { slideVariants } from '../animations/variants';
 
 export default function Home() {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const { hasPreloaded } = useThemeStore();
   const { currentIndex, direction, nextSlide, prevSlide, projectIndex, totalProjects, setProjectIndex } = useCarouselStore();
   const isAnimating = useRef(false);
 
@@ -77,25 +78,19 @@ export default function Home() {
   }, [currentIndex, projectIndex, totalProjects, nextSlide, prevSlide, setProjectIndex]);
 
   return (
-    <div 
-      className="relative w-full h-screen overflow-hidden" 
-      style={{ 
-        perspective: '1200px',
-        background: "radial-gradient(circle at center, #0a0a1a 0%, #030305 100%)"
-      }}
-    >
-      {/* Background Cyberpunk Grid */}
+    <div className="relative w-full h-screen overflow-hidden bg-transparent" style={{ perspective: '1200px' }}>
+      
+      {/* Background Cyberpunk Grid — Adaptive to Theme */}
       <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.03]" 
+        className="absolute inset-0 pointer-events-none opacity-[0.05] dark:opacity-[0.03] transition-opacity duration-700 -z-10" 
         style={{ 
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.2) 1px, transparent 1px)", 
+          backgroundImage: "radial-gradient(var(--text-primary) 1px, transparent 1px)", 
           backgroundSize: "40px 40px" 
         }} 
       />
 
       <GlobalMouseTracker />
-      <Preloader onComplete={() => setIsLoaded(true)} />
-      <Navbar isLoaded={isLoaded} />
+      <Navbar isLoaded={hasPreloaded} />
 
       {/* Main 3D Carousel */}
       <main className="relative z-10 w-full h-full flex items-center justify-center">
@@ -117,12 +112,12 @@ export default function Home() {
           >
             <motion.div
               initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
-              animate={isLoaded ? { opacity: 1, x: 0 } : { opacity: 0, x: direction > 0 ? 100 : -100 }}
+              animate={hasPreloaded ? { opacity: 1, x: 0 } : { opacity: 0, x: direction > 0 ? 100 : -100 }}
               transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="w-full h-full flex items-center justify-center"
             >
               <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
-                 {currentIndex === 0 && <Hero show={isLoaded} />}
+                 {currentIndex === 0 && <Hero show={hasPreloaded} />}
                  {currentIndex === 1 && <About />}
                  {currentIndex === 2 && <Skills />}
                  {currentIndex === 3 && <Projects />}
