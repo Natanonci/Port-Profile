@@ -1,68 +1,33 @@
 "use client";
 
-import React, { memo } from 'react';
-import { PERSONAL } from '../../constants';
-import RevealSection, { RevealItem } from '../ui/RevealSection';
+import React, { memo } from "react";
+import { FileExplorer } from "./contact/FileExplorer";
+import { CodeWorkspace } from "./contact/CodeWorkspace";
+import { AiAssistant } from "./contact/AiAssistant";
 
 /**
- * Contact slide — Perfectly centered with Gold-Sunset theme.
+ * Contact — High-Performance Orchestrator.
+ * Modular architecture with zero-lag interaction and rigid box centering.
  */
 const Contact = memo(() => {
   return (
-    <footer id="contact" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
-      <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
-        
-        <RevealSection stagger className="w-full flex flex-col items-center">
-          <RevealItem>
-            <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-text-muted tracking-[0.3em]">05</span>
-              <span className="w-16 h-[1px] bg-border-subtle" />
-              <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold">
-                Connect
-              </span>
-            </div>
-          </RevealItem>
+    <footer 
+      id="contact" 
+      className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center pt-8 pb-8 bg-transparent overflow-hidden px-6 lg:px-10 transition-colors duration-300"
+    >
+      {/* ── RIGID BOX CONTAINER ── */}
+      <div 
+        className="flex flex-row items-start justify-between w-full max-w-[95vw] h-[600px] lg:h-[700px] gap-12 relative"
+        style={{ willChange: 'transform', transform: 'translateZ(0)' }}
+      >
+        {/* ── LEFT PANE: Explorer ── */}
+        <FileExplorer />
 
-          <RevealItem>
-            <h2 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tight leading-[1.05] mb-12 text-text-primary">
-              Let's <span className="gradient-text italic pr-2">Build</span>
-              <br />
-              Together.
-            </h2>
-          </RevealItem>
+        {/* ── CENTER PANE: Workspace ── */}
+        <CodeWorkspace />
 
-          <RevealItem>
-            <p className="text-xl md:text-2xl text-text-secondary font-light max-w-2xl mx-auto leading-relaxed mb-20">
-              I'm always open to new opportunities, collaborations, and interesting projects.
-            </p>
-          </RevealItem>
-
-          <RevealItem>
-            <a
-              href={`mailto:${PERSONAL.email}`}
-              className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-white font-bold transition-all hover:scale-105 active:scale-95 text-xl neon-glow-hover shadow-shadow-gold"
-            >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-              Say Hello
-            </a>
-          </RevealItem>
-
-          <RevealItem>
-            <div className="flex flex-wrap justify-center items-center gap-12 mt-24 pt-12 border-t border-border-subtle w-full text-text-muted font-mono text-sm uppercase tracking-widest">
-              <a href={`mailto:${PERSONAL.email}`} className="hover:text-text-primary transition-colors duration-300">
-                {PERSONAL.email}
-              </a>
-              <a href={`tel:${PERSONAL.phone.replace(/-/g, '')}`} className="hover:text-text-primary transition-colors duration-300">
-                {PERSONAL.phone}
-              </a>
-              <span>&copy; {new Date().getFullYear()} {PERSONAL.name}</span>
-            </div>
-          </RevealItem>
-        </RevealSection>
-
+        {/* ── RIGHT PANE: AI Assistant ── */}
+        <AiAssistant />
       </div>
     </footer>
   );
