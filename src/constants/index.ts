@@ -46,6 +46,7 @@ export const SKILLS: SkillCategory[] = [
       { name: 'TailwindCSS', icon: 'tailwind', color: '#06B6D4' },
       { name: 'SASS', icon: 'sass', color: '#CC6699' },
       { name: 'Zustand', icon: 'zustand', color: '#A78BFA' },
+      { name: 'Framer Motion', icon: 'motion', color: '#FF0080' },
     ],
   },
   {
@@ -76,6 +77,22 @@ export const SKILLS: SkillCategory[] = [
     ],
   },
 ];
+
+export const PROFICIENCIES = [
+  { name: 'Frontend Architecture', level: 95 },
+  { name: 'Backend Scalability', level: 85 },
+  { name: 'UX/UI Engineering', level: 90 },
+  { name: 'Real-time Systems', level: 80 },
+] as const;
+
+export const LIBS = [
+  { name: 'React', color: '#61DAFB', icon: 'react' },
+  { name: 'Next.js', color: '#FFFFFF', icon: 'nextjs' },
+  { name: 'Tailwind CSS', color: '#06B6D4', icon: 'tailwind' },
+  { name: 'Framer Motion', color: '#FF0080', icon: 'motion' },
+  { name: 'Zustand', color: '#443E38', icon: 'zustand' },
+  { name: 'Prisma', color: '#2D3748', icon: 'prisma' },
+] as const;
 
 export const SKILL_DESCRIPTIONS: Record<string, string> = {
   'HTML': "The skeleton of the internet. No <div> left behind.",

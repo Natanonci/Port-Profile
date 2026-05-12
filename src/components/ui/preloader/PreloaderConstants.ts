@@ -1,0 +1,26 @@
+export const PRELOADER_CONFIG = {
+  COLORS: {
+    GOLD_GRADIENT: "bg-gradient-to-r from-[#FFD700] to-[#FF8C00]",
+    GOLD_GRADIENT_TEXT: "bg-gradient-to-r from-[#FFD700] to-[#FF8C00] bg-clip-text text-transparent",
+    GOLD_PRIMARY: "#FFD700",
+    GOLD_SECONDARY: "#FF8C00",
+    GREEN: "#22c55e",
+    BG_MAIN: "#050505",
+  },
+  TIMING: {
+    LOAD_DURATION: 3.5,
+    EXIT_DELAY: 600,
+    EXIT_DURATION: 0.8,
+    TYPING_SPEED_TITLE: 60,
+    TYPING_SPEED_EMAIL: 40,
+  },
+  PHYSICS: {
+    SPRING_GENTLE: { type: "spring" as const, stiffness: 100, damping: 20 },
+    BEZIER_EXIT: [0.87, 0, 0.13, 1] as [number, number, number, number],
+  },
+  TERMINAL_VOCAB: [
+    "SYS.INIT_", "LOADING_ASSETS...", "WASD", "GLHF", 
+    "[NULL_POINTER]", "0x00F9", "CONNECTING_TO_SERVER", "<GRID_BUG/>",
+    "ROOT_ACCESS", "AUTH_TOKEN_VALID", "RENDER_BUFFER", "PING_12MS"
+  ]
+} as const;
