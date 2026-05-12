@@ -30,7 +30,7 @@ export const ANIMATION_CONFIG = {
   
   // Navbar Settings
   NAVBAR: {
-    SCROLL_TRANSITION: { type: "spring" as const, stiffness: 80, damping: 20 },
+    SCROLL_TRANSITION: { duration: 1.2, ease: [0.43, 0.13, 0.23, 0.96] },
     CLICK_SCALE: 0.95,
     HOVER_DURATION: 0.3,
   },

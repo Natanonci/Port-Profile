@@ -19,7 +19,7 @@ interface CarouselState {
 export const useCarouselStore = create<CarouselState>((set) => ({
   currentIndex: 0,
   direction: 1,
-  totalSlides: 6, // Hero, About, Skills, Projects, Experience, Contact
+  totalSlides: 5, // Hero, About, Skills, Projects, Contact
   
   projectIndex: 0,
   totalProjects: 2, // 2 projects in constants.ts

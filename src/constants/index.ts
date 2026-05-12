@@ -15,7 +15,6 @@ export const NAV_LINKS = [
   { id: 'about', label: 'About', href: '#about' },
   { id: 'skills', label: 'Skills', href: '#skills' },
   { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'experience', label: 'Journey', href: '#experience' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ] as const;
 
@@ -195,33 +194,5 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-// ─── Experience / Education Data ───────────────────────
-export interface TimelineItem {
-  id: string;
-  type: 'education' | 'experience';
-  title: string;
-  organization: string;
-  description: string;
-  period: string;
-}
-
-export const TIMELINE: TimelineItem[] = [
-  {
-    id: 'exp-1',
-    type: 'experience',
-    title: 'Fullstack Developer',
-    organization: 'CodeCamp #22',
-    description:
-      'Intensive MERN Stack bootcamp covering React, Node.js, Express, MongoDB, TypeScript, and modern deployment workflows.',
-    period: '2024',
-  },
-  {
-    id: 'edu-1',
-    type: 'education',
-    title: 'Bachelor of Culinary Arts',
-    organization: 'Dusit Thani College',
-    description:
-      'Specialized in culinary arts, developing a meticulous eye for detail, time management, and customer-centric thinking that now powers my approach to UX/UI development.',
-    period: '2019 — 2023',
-  },
-];
+// ─── Experience Data ──────────────────────────────────
+// [Journey Section Removed Permanently]

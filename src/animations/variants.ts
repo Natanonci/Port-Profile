@@ -57,26 +57,28 @@ export const preloaderTextVariants: Variants = {
   exit: { opacity: 0, y: -10, transition: { duration: 0.4 } }
 };
 
-// ─── 3D Carousel Variants ───────────────────────────────
+// ─── Cinematic Full-Screen Transitions ──────────────────
 export const slideVariants: Variants = {
   enter: (direction: number) => ({
     x: direction > 0 ? '100%' : '-100%',
-    rotateY: direction > 0 ? -30 : 30,
     opacity: 0,
-    scale: 0.85,
   }),
   center: {
-    zIndex: 1,
     x: 0,
-    rotateY: 0,
     opacity: 1,
-    scale: 1,
+    transition: {
+      x: { duration: 1.2, ease: [0.43, 0.13, 0.23, 0.96] },
+      opacity: { duration: 1.0, ease: "linear" },
+    }
   },
   exit: (direction: number) => ({
-    zIndex: 0,
     x: direction < 0 ? '100%' : '-100%',
-    rotateY: direction < 0 ? -30 : 30,
     opacity: 0,
-    scale: 0.85,
+    transition: {
+      x: { duration: 1.2, ease: [0.43, 0.13, 0.23, 0.96] },
+      opacity: { duration: 1.0, ease: "linear" },
+    }
   }),
 };
+
+

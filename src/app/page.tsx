@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import Preloader from '../components/ui/Preloader';
 import GlobalMouseTracker from '../components/ui/GlobalMouseTracker';
 import Navbar from '../components/sections/Navbar';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
 import Skills from '../components/sections/Skills';
 import Projects from '../components/sections/Projects';
-import Experience from '../components/sections/Experience';
 import Contact from '../components/sections/Contact';
 
 import { useCarouselStore } from '../store/useCarouselStore';
@@ -92,9 +90,9 @@ export default function Home() {
       <GlobalMouseTracker />
       <Navbar isLoaded={hasPreloaded} />
 
-      {/* Main 3D Carousel */}
-      <main className="relative z-10 w-full h-full flex items-center justify-center">
-        <AnimatePresence initial={true} custom={direction}>
+      {/* Main Orchestrator with Seamless Full-Screen Transitions */}
+      <main className="relative z-10 w-full h-full flex items-center justify-center overflow-x-hidden">
+        <AnimatePresence mode="popLayout" initial={false} custom={direction}>
           <motion.div
             key={currentIndex}
             custom={direction}
@@ -102,29 +100,16 @@ export default function Home() {
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{
-              x: { type: "spring", stiffness: 200, damping: 25 },
-              opacity: { duration: 0.4 },
-              rotateY: { duration: 0.8, ease: "easeOut" },
-              scale: { duration: 0.8, ease: "easeOut" }
-            }}
-            className="absolute w-full h-full flex items-center justify-center will-change-transform"
+            style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
+            className="absolute w-full h-full flex items-center justify-center overflow-hidden"
           >
-            <motion.div
-              initial={{ opacity: 0, x: direction > 0 ? 100 : -100 }}
-              animate={hasPreloaded ? { opacity: 1, x: 0 } : { opacity: 0, x: direction > 0 ? 100 : -100 }}
-              transition={{ duration: 1.2, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full h-full flex items-center justify-center"
-            >
-              <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
-                 {currentIndex === 0 && <Hero show={hasPreloaded} />}
-                 {currentIndex === 1 && <About />}
-                 {currentIndex === 2 && <Skills />}
-                 {currentIndex === 3 && <Projects />}
-                 {currentIndex === 4 && <Experience />}
-                 {currentIndex === 5 && <Contact />}
-              </div>
-            </motion.div>
+            <div className="slide-scroll-container w-full h-full overflow-y-auto overflow-x-hidden custom-scrollbar flex items-center">
+               {currentIndex === 0 && <Hero show={hasPreloaded} />}
+               {currentIndex === 1 && <About />}
+               {currentIndex === 2 && <Skills />}
+               {currentIndex === 3 && <Projects />}
+               {currentIndex === 4 && <Contact />}
+            </div>
           </motion.div>
         </AnimatePresence>
       </main>
