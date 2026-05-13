@@ -72,43 +72,55 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
           <motion.div 
             layout 
             initial={false}
-            animate={{
-              scaleX: isPastHero ? 0 : 1,
-              opacity: isPastHero ? 0 : 1,
-              x: isPastHero ? -10 : 0,
-            }}
-            transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION} 
-            className="flex items-center gap-4 shrink-0 origin-left overflow-hidden whitespace-nowrap"
+            className="flex items-center gap-4 shrink-0 overflow-hidden whitespace-nowrap transform-gpu"
             style={{ willChange: 'transform, opacity' }}
           >
             <div className="w-2 h-2 rounded-full bg-accent-gold shadow-[0_0_10px_2px_var(--color-accent-glow)] shrink-0" />
-            <div className="flex flex-col">
+            
+            <motion.div
+              initial={false}
+              animate={{ 
+                width: isPastHero ? 0 : "auto",
+                opacity: isPastHero ? 0 : 1,
+                x: isPastHero ? -10 : 0
+              }}
+              transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
+              className="flex flex-col overflow-hidden origin-left"
+            >
               <span className="text-[min(11px,0.8vw)] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
                 FULL-STACK DEVELOPER
               </span>
               <span className="text-[min(10px,0.75vw)] font-bold tracking-widest uppercase leading-tight font-mono h-[14px]">
                 <Typewriter phrases={TYPEWRITER_PHRASES} isActive={!isPastHero} />
               </span>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
 
         {/* ── ZONE 2: DYNAMIC MENU (GLIDE FROM RIGHT TO CENTER) ── */}
         <div className={cn(
-          "absolute inset-y-0 left-0 h-full flex items-center transition-all duration-1000",
+          "absolute inset-y-0 left-0 h-full flex items-center transition-colors duration-300",
           isPastHero 
             ? "w-full justify-center" 
             : "w-[calc(100%-80px)] lg:w-[calc(100%-120px)] justify-end pr-2 md:pr-4 lg:pr-6"
         )}>
           <motion.div
-            layout
+            layout="position"
             initial={false}
-            transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
-            className="pointer-events-auto flex items-center will-change-transform"
+            transition={{ 
+              layout: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 1.0 } 
+            }}
+            className="pointer-events-auto flex items-center transform-gpu"
+            style={{ 
+              WebkitTransform: 'translateZ(0)', 
+              transform: 'translateZ(0)',
+              backfaceVisibility: 'hidden', 
+              WebkitFontSmoothing: 'antialiased'
+            }}
           >
             <div
-              className="flex items-center bg-bg-card/80 backdrop-blur-md border border-border-subtle rounded-full shadow-2xl will-change-[transform,opacity,background-color,border-color]"
-              style={{ padding: '8px 12px', gap: '8px', transform: 'translateZ(0)' }}
+              className="flex items-center bg-bg-card/80 backdrop-blur-md border border-border-subtle rounded-full shadow-2xl"
+              style={{ padding: '8px 12px', gap: '8px' }}
               onMouseLeave={handleMouseLeave}
               role="menubar"
             >
