@@ -43,7 +43,7 @@ const ProjectCard = memo(({ project, offset, direction }: { project: Project; of
             {project.number}
           </span>
           <span className="w-16 h-[1px] bg-border-subtle" />
-          <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold">
+          <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold font-mono">
             {project.subtitle}
           </span>
         </div>

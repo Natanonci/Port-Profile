@@ -63,7 +63,7 @@ const Hero = memo(({ show }: { show?: boolean }) => {
               </a>
               <a
                 href="#projects"
-                className="px-12 py-6 border border-border-subtle rounded-full font-bold text-text-primary hover:border-accent-gold hover:bg-bg-glass text-xl"
+                className="px-12 py-6 border border-border-subtle rounded-full font-bold text-text-primary hover:border-accent-gold hover:bg-bg-glass text-xl font-mono"
               >
                 {UI_CONFIG.HERO.WORK_LABEL}
               </a>

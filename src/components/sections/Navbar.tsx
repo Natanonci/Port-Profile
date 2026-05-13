@@ -136,7 +136,7 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                     whileTap={{ scale: ANIMATION_CONFIG.NAVBAR.CLICK_SCALE }}
                     role="menuitem"
                     className={cn(
-                      "relative text-[min(15px,1.2vw)] font-medium z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform",
+                      "relative text-[min(14px,1.1vw)] font-bold z-10 rounded-full cursor-pointer tracking-wider whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform font-mono uppercase",
                       isIndicator ? "text-bg-primary" : "text-text-secondary hover:text-text-primary"
                     )}
                     style={{ padding: '0.8vw 1.8vw' }}

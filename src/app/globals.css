@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-
-/* ═══════════════════════════════════════════════════════
-   DESIGN SYSTEM — "Gold-Sunset" (Luxury Gaming)
-   Dual-theme system with high-fidelity transitions
-   ═══════════════════════════════════════════════════════ */
-
 :root {
   /* ─── BASE TOKENS (Light Mode) ─── */
   --color-accent: #2563EB;      /* Royal Blue */
@@ -114,9 +108,9 @@
   --color-shadow-gold: var(--shadow-gold);
 
   /* ── Typography & Ease ── */
-  --font-heading: 'Sora', 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: var(--font-primary);
+  --font-body: var(--font-primary);
+  --font-mono: var(--font-mono);
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
@@ -158,24 +152,26 @@ html {
 @layer base {
   body {
     background-color: var(--color-bg-main);
-    color: var(--color-text-primary);
+    color: var(--color-text-secondary);
+    font-family: var(--font-primary);
+    line-height: 1.6;
     transition: var(--theme-transition);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-}
 
-body {
-  font-family: var(--font-body);
-  line-height: 1.7;
-  letter-spacing: -0.01em;
-  overflow: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-text-primary);
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5em;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  pre, code {
+    font-family: var(--font-mono);
+    font-variant-ligatures: contextual;
+  }
 }
 
 ::selection {

@@ -1,17 +1,18 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import LiquidRippleOverlay from '../components/ui/LiquidRippleOverlay';
 import Preloader from '../components/ui/Preloader';
 
 const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['400', '500', '700'],
+  variable: '--font-primary',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
+  weight: ['400', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -41,7 +42,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-      <body className="antialiased overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
+      <body className="antialiased overflow-hidden bg-[var(--color-bg-main)] text-[var(--color-text-secondary)]">
         <Preloader />
         {children}
       </body>
