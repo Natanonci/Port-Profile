@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-import GlobalMouseTracker from '../components/ui/GlobalMouseTracker';
 import Navbar from '../components/sections/Navbar';
 import Hero from '../components/sections/Hero';
 import About from '../components/sections/About';
@@ -87,7 +86,6 @@ export default function Home() {
         }} 
       />
 
-      <GlobalMouseTracker />
       <Navbar isLoaded={hasPreloaded} />
 
       {/* Main Orchestrator with Seamless Full-Screen Transitions */}

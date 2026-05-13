@@ -17,8 +17,8 @@ export const SKILLS_CONFIG = {
     KEY_DEPTH: 10,
   },
   ANIMATION: {
-    SPRING_SNAPPY: { type: "spring" as const, stiffness: 400, damping: 25 },
-    SPRING_MECHANICAL: { type: "spring" as const, stiffness: 260, damping: 20 },
+    SPRING_SNAPPY: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 0.8 },
+    SPRING_MECHANICAL: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 1.0 },
     TRANSITION_EASE: "easeOut",
     DURATION_FAST: 0.1,
     DURATION_SLOW: 0.55,

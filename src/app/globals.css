@@ -1,13 +1,5 @@
 @import "tailwindcss";
 
-/* ── Global Interaction Override ── */
-* {
-  cursor: none !important;
-}
-
-a, button, [role="button"], input, select, textarea, .nav-link {
-  cursor: none !important;
-}
 
 /* ═══════════════════════════════════════════════════════
    DESIGN SYSTEM — "Gold-Sunset" (Luxury Gaming)
@@ -141,7 +133,6 @@ body {
   line-height: 1.7;
   letter-spacing: -0.01em;
   overflow: hidden;
-  cursor: none; 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

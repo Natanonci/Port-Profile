@@ -61,7 +61,7 @@ export const AiAssistant = memo(() => {
       initial={{ x: 50, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-      className="hidden lg:flex flex-col w-72 h-fit bg-transparent border-none shadow-none p-0 select-none transition-colors duration-300"
+      className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent border-none shadow-none p-0 select-none transition-colors duration-300"
     >
       <div className="flex items-center gap-3 mb-10 transition-colors duration-300">
         <div className="w-9 h-9 rounded-lg bg-accent-gold/10 flex items-center justify-center text-accent-gold border border-accent-gold/20 font-bold text-xl font-heading">
@@ -86,6 +86,7 @@ export const AiAssistant = memo(() => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, y: -10 }}
+              style={{ willChange: 'transform, opacity' }}
               className="flex flex-col gap-8"
             >
               {messages.map((msg, i) => (

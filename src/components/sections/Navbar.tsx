@@ -38,25 +38,21 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
   const isPastHero = currentIndex > 0;
 
   return (
-    <LayoutGroup>
+    <LayoutGroup id="navbar-pill-group">
       <motion.nav 
         variants={navbarContainerVariants}
         initial="initial"
         animate="animate"
         custom={isLoaded}
-        className="fixed inset-0 pointer-events-none z-[100] will-change-transform" 
+        className="fixed top-0 left-0 w-full h-28 z-[100] pointer-events-none"
         aria-label="Main navigation"
       >
-        {/* ── LEFT GROUP: Logo + Branding ── */}
-        <motion.div
-          layout
-          transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
-          className="pointer-events-auto fixed left-5 top-8 flex items-center gap-3 origin-left will-change-transform"
-        >
+        {/* ── ZONE 1: LOCKED LOGO (FAR LEFT) ── */}
+        <div className="absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 pointer-events-auto flex items-center gap-3">
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); setSlide(0); }}
-            className="flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer group"
+            className="flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer group shrink-0"
           >
             <div className="relative">
               <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative z-10">
@@ -73,90 +69,91 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
             </div>
           </a>
 
-          <motion.div layout transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION} className="flex items-center gap-4">
+          <motion.div 
+            layout 
+            initial={false}
+            animate={{
+              scaleX: isPastHero ? 0 : 1,
+              opacity: isPastHero ? 0 : 1,
+              x: isPastHero ? -10 : 0,
+            }}
+            transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION} 
+            className="flex items-center gap-4 shrink-0 origin-left overflow-hidden whitespace-nowrap"
+            style={{ willChange: 'transform, opacity' }}
+          >
             <div className="w-2 h-2 rounded-full bg-accent-gold shadow-[0_0_10px_2px_var(--color-accent-glow)] shrink-0" />
-            <motion.div
-              layout
-              initial={false}
-              animate={{
-                width: isPastHero ? 0 : "auto",
-                opacity: isPastHero ? 0 : 1,
-                marginLeft: isPastHero ? 0 : 12,
-              }}
-              transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
-              className="flex flex-col overflow-hidden whitespace-nowrap"
-            >
-              <span className="text-[11px] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
+            <div className="flex flex-col">
+              <span className="text-[min(11px,0.8vw)] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
                 FULL-STACK DEVELOPER
               </span>
-              <span className="text-[10px] font-bold tracking-widest uppercase leading-tight font-mono h-[14px]">
+              <span className="text-[min(10px,0.75vw)] font-bold tracking-widest uppercase leading-tight font-mono h-[14px]">
                 <Typewriter phrases={TYPEWRITER_PHRASES} isActive={!isPastHero} />
               </span>
-            </motion.div>
+            </div>
           </motion.div>
-        </motion.div>
+        </div>
 
-        {/* ── CENTER GROUP: Navigation Pill ── */}
-        <motion.div
-          layout
-          initial={false}
-          transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
-          className={cn(
-            "pointer-events-auto flex items-center fixed top-8 will-change-transform",
-            isPastHero ? "left-1/2 -translate-x-1/2" : "right-[120px]"
-          )}
-        >
-          <div
-            className="flex items-center bg-bg-card/80 backdrop-blur-md border border-border-subtle rounded-full shadow-2xl will-change-[background-color,border-color]"
-            style={{ padding: '8px 12px', gap: '8px' }}
-            onMouseLeave={handleMouseLeave}
-            role="menubar"
+        {/* ── ZONE 2: DYNAMIC MENU (GLIDE FROM RIGHT TO CENTER) ── */}
+        <div className={cn(
+          "absolute inset-y-0 left-0 h-full flex items-center transition-all duration-1000",
+          isPastHero 
+            ? "w-full justify-center" 
+            : "w-[calc(100%-80px)] lg:w-[calc(100%-120px)] justify-end pr-2 md:pr-4 lg:pr-6"
+        )}>
+          <motion.div
+            layout
+            initial={false}
+            transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
+            className="pointer-events-auto flex items-center will-change-transform"
           >
-            {NAV_LINKS.map((link, index) => {
-              const isIndicator = currentIndicatorId === link.id;
-              const isActive = activeId === link.id;
+            <div
+              className="flex items-center bg-bg-card/80 backdrop-blur-md border border-border-subtle rounded-full shadow-2xl will-change-[transform,opacity,background-color,border-color]"
+              style={{ padding: '8px 12px', gap: '8px', transform: 'translateZ(0)' }}
+              onMouseLeave={handleMouseLeave}
+              role="menubar"
+            >
+              {NAV_LINKS.map((link, index) => {
+                const isIndicator = currentIndicatorId === link.id;
+                const isActive = activeId === link.id;
 
-              return (
-                <motion.a
-                  key={link.id}
-                  href={link.href}
-                  onClick={(e) => handleClick(e, index)}
-                  onMouseEnter={() => handleMouseEnter(link.id)}
-                  whileTap={{ scale: ANIMATION_CONFIG.NAVBAR.CLICK_SCALE }}
-                  role="menuitem"
-                  className={cn(
-                    "relative text-[15px] font-medium transition-colors duration-300 z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform",
-                    isIndicator ? "text-bg-primary" : "text-text-secondary hover:text-text-primary"
-                  )}
-                  style={{ padding: '10px 24px' }}
-                >
-                  {isIndicator && (
-                    <motion.div
-                      layoutId="activePill"
-                      className="absolute inset-0 rounded-full bg-text-primary -z-10 shadow-shadow-gold"
-                      transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
+                return (
+                  <motion.a
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleClick(e, index)}
+                    onMouseEnter={() => handleMouseEnter(link.id)}
+                    whileTap={{ scale: ANIMATION_CONFIG.NAVBAR.CLICK_SCALE }}
+                    role="menuitem"
+                    className={cn(
+                      "relative text-[min(15px,1.2vw)] font-medium transition-colors duration-300 z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform",
+                      isIndicator ? "text-bg-primary" : "text-text-secondary hover:text-text-primary"
+                    )}
+                    style={{ padding: '0.8vw 1.8vw' }}
+                  >
+                    {isIndicator && (
+                      <motion.div
+                        layoutId="activePill"
+                        className="absolute inset-0 rounded-full bg-text-primary -z-10 shadow-shadow-gold"
+                        transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
+                        style={{ willChange: 'transform, opacity' }}
+                      />
+                    )}
+                    <NavLinkContent
+                      label={link.label}
+                      isHovered={hoveredId === link.id}
+                      isActive={isActive}
                     />
-                  )}
-                  <NavLinkContent
-                    label={link.label}
-                    isHovered={hoveredId === link.id}
-                    isActive={isActive}
-                  />
-                </motion.a>
-              );
-            })}
-          </div>
-        </motion.div>
+                  </motion.a>
+                );
+              })}
+            </div>
+          </motion.div>
+        </div>
 
-        {/* ── RIGHT GROUP: Permanent Action Icons ── */}
-        <motion.div className="pointer-events-auto fixed right-5 top-8 flex flex-col gap-4 z-50">
+        {/* ── ZONE 3: LOCKED THEME TOGGLE (FAR RIGHT) ── */}
+        <div className="absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 pointer-events-auto flex items-center z-[110]">
           <ThemeToggle />
-          <button className="w-12 h-12 shrink-0 rounded-full border border-border-subtle bg-bg-card flex items-center justify-center text-text-primary hover:bg-bg-tertiary transition-colors shadow-xl cursor-pointer will-change-transform">
-            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z" />
-            </svg>
-          </button>
-        </motion.div>
+        </div>
       </motion.nav>
     </LayoutGroup>
   );

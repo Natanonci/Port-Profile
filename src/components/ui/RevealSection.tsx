@@ -1,5 +1,6 @@
 "use client";
 
+import React, { memo } from 'react';
 import { motion } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { cn } from '../../utils/cn';
@@ -57,7 +58,7 @@ interface RevealItemProps {
  *   <div>Content</div>
  * </RevealSection>
  */
-export default function RevealSection({
+const RevealSection = memo(({
   children,
   className = '',
   delay = 0,
@@ -65,7 +66,7 @@ export default function RevealSection({
   xOffset = 100,
   stagger = false,
   trigger,
-}: RevealSectionProps) {
+}: RevealSectionProps) => {
   const { direction } = useCarouselStore();
 
   const containerVariants = {
@@ -91,6 +92,7 @@ export default function RevealSection({
         initial="hidden"
         {...animationProps}
         className={cn(className)}
+        style={{ willChange: 'opacity' }}
       >
         {children}
       </motion.div>
@@ -125,11 +127,14 @@ export default function RevealSection({
         },
       }}
       className={cn(className)}
+      style={{ willChange: 'transform, opacity' }}
     >
       {children}
     </motion.div>
   );
-}
+});
+
+export default RevealSection;
 
 // ─── RevealItem ──────────────────────────────────────────
 
@@ -137,12 +142,12 @@ export default function RevealSection({
  * Child component for staggered reveals.
  * Must be used inside `<RevealSection stagger>`.
  */
-export function RevealItem({
+export const RevealItem = memo(({
   children,
   className = '',
   xOffset = 100,
   yOffset = 0,
-}: RevealItemProps) {
+}: RevealItemProps) => {
   const { direction } = useCarouselStore();
 
   const itemVariants = {
@@ -165,8 +170,15 @@ export function RevealItem({
   };
 
   return (
-    <motion.div variants={itemVariants} className={className}>
+    <motion.div 
+      variants={itemVariants} 
+      className={className}
+      style={{ willChange: 'transform, opacity' }}
+    >
       {children}
     </motion.div>
   );
-}
+});
+
+RevealSection.displayName = 'RevealSection';
+RevealItem.displayName = 'RevealItem';

@@ -91,7 +91,7 @@ export const CodeWorkspace = memo(() => {
   return (
     <div className="flex-1 flex flex-col gap-8 relative z-10" style={{ transform: 'translateZ(0)' }}>
       {/* Code Area */}
-      <div className="font-mono text-[13px] leading-snug tracking-tight text-left select-none">
+      <div className="font-mono text-[min(11px,0.75vw)] leading-tight tracking-tight text-left select-none">
         <TypewriterCode 
           tokens={CODE_SNIPPET} 
           onComplete={() => setIsTypingComplete(true)} 
@@ -105,7 +105,7 @@ export const CodeWorkspace = memo(() => {
       <motion.div 
         initial={{ opacity: 0 }}
         animate={isTypingComplete ? { opacity: 0.3 } : { opacity: 0 }}
-        className="absolute -bottom-28 left-1/2 -translate-x-1/2 font-mono text-[10px] tracking-[0.8em] uppercase text-text-primary whitespace-nowrap font-bold"
+        className="absolute -bottom-28 left-1/2 -translate-x-1/2 font-mono text-[min(10px,0.7vw)] tracking-[0.8em] uppercase text-text-primary whitespace-nowrap font-bold"
       >
         &copy; {new Date().getFullYear()} Natanon Chaipromnaruepai
       </motion.div>
@@ -167,7 +167,7 @@ const TerminalBlock = memo(({ isVisible }: { isVisible: boolean }) => {
         </div>
       </div>
 
-      <div className="font-mono text-[13px] text-text-primary">
+      <div className="font-mono text-[min(11px,0.7vw)] leading-tight text-text-primary">
         <AnimatePresence>
           {isVisible && (
             <div className="flex flex-col gap-3">

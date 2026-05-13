@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, memo } from "react";
 import { 
   motion, 
   AnimatePresence, 
@@ -52,7 +52,7 @@ const iconAnimationVariants = {
  * Follows Principle React patterns: Separation of Concerns & Modular Component Architecture.
  * Maintains 100% Visual Parity with existing high-fidelity design.
  */
-export default function Preloader() {
+const Preloader = memo(() => {
   const { hasPreloaded, setHasPreloaded } = useThemeStore();
   const [isComplete, setIsComplete] = useState(false);
 
@@ -88,7 +88,10 @@ export default function Preloader() {
           aria-valuemin={0}
           aria-valuemax={100}
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center overflow-hidden select-none pointer-events-none"
-          style={{ background: PRELOADER_CONFIG.COLORS.BG_MAIN }}
+          style={{ 
+            background: PRELOADER_CONFIG.COLORS.BG_MAIN,
+            willChange: 'transform, opacity'
+          }}
           initial={{ opacity: 1 }}
           exit={{ x: "-100%" }}
           transition={{ 
@@ -111,6 +114,7 @@ export default function Preloader() {
             initial="hidden" 
             animate="visible" 
             className="relative z-10 flex flex-col items-center gap-14"
+            style={{ willChange: 'opacity' }}
           >
             {/* Branding Icons */}
             <PreloaderIconGroup variants={iconAnimationVariants} />
@@ -153,4 +157,7 @@ export default function Preloader() {
       )}
     </AnimatePresence>
   );
-}
+});
+
+Preloader.displayName = 'Preloader';
+export default Preloader;

@@ -31,7 +31,7 @@ export const FileExplorer = memo(() => {
       initial={{ x: -50, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-      className="hidden lg:flex flex-col w-72 h-fit bg-transparent select-none font-mono text-sm transition-colors duration-300"
+      className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent select-none font-mono text-[min(12px,0.8vw)] transition-colors duration-300"
     >
       <div className="flex items-center gap-2 mb-8 px-2 transition-colors duration-300">
         <span className="font-bold bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] bg-clip-text text-transparent tracking-tight">
@@ -76,10 +76,11 @@ const TreeNode = memo(({ node, openFolders, depth }: { node: FileNode, openFolde
       <AnimatePresence>
         {isFolder && isOpen && node.children && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            style={{ willChange: 'height, opacity' }}
+            initial={{ opacity: 0, scaleY: 0, originY: 0 }}
+            animate={{ opacity: 1, scaleY: 1, originY: 0 }}
+            exit={{ opacity: 0, scaleY: 0, originY: 0 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+            style={{ willChange: 'transform, opacity' }}
             className="overflow-hidden"
           >
             {node.children.map(child => (

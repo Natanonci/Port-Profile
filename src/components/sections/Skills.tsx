@@ -29,7 +29,7 @@ const Skills = memo(() => {
       <LibraryWatermark hovered={hoveredSkill} />
 
       {/* ── Content Layer ── */}
-      <div className="relative z-10 w-full max-w-[1200px] mx-auto flex flex-col items-center">
+      <div className="relative z-10 w-full max-w-[85vw] mx-auto flex flex-col items-center">
         
         {/* Status indicator for active/hovered skills */}
         <DisplayHeader hoveredSkill={hoveredSkill} />

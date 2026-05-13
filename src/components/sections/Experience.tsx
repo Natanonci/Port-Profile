@@ -10,7 +10,7 @@ import RevealSection, { RevealItem } from '../ui/RevealSection';
 const Experience = memo(() => {
   return (
     <section id="experience" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
-      <div className="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+      <div className="w-full max-w-[80vw] mx-auto flex flex-col items-center justify-center text-center">
         
         <RevealSection stagger className="w-full flex flex-col items-center">
           <RevealItem>
@@ -24,7 +24,7 @@ const Experience = memo(() => {
           </RevealItem>
 
           <RevealItem>
-            <h2 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-24 text-text-primary">
+            <h2 className="text-[clamp(2.5rem,7vw,7rem)] font-bold tracking-tight leading-[1.1] mb-[8vh] text-text-primary">
               Experience & <br />
               <span className="gradient-text">Education</span>.
             </h2>
@@ -52,13 +52,13 @@ const Experience = memo(() => {
                   </div>
 
                   <div className="w-full md:w-2/3">
-                    <h3 className="text-3xl lg:text-4xl font-bold tracking-tight mb-4 text-text-primary">
+                    <h3 className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold tracking-tight mb-[1vh] text-text-primary">
                       {item.title}
                     </h3>
-                    <p className="text-lg text-accent-gold font-semibold mb-6 font-mono tracking-wider uppercase text-sm">
+                    <p className="text-[min(14px,1vw)] text-accent-gold font-semibold mb-[2vh] font-mono tracking-wider uppercase">
                       {item.organization}
                     </p>
-                    <p className="text-lg text-text-secondary leading-relaxed font-light">
+                    <p className="text-[clamp(0.9rem,1.4vw,1.2rem)] text-text-secondary leading-relaxed font-light">
                       {item.description}
                     </p>
                   </div>

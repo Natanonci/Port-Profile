@@ -13,11 +13,11 @@ const Contact = memo(() => {
   return (
     <footer 
       id="contact" 
-      className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center pt-8 pb-8 bg-transparent overflow-hidden px-6 lg:px-10 transition-colors duration-300"
+      className="relative w-full min-h-screen flex items-start justify-center pt-36 pb-20 bg-transparent overflow-hidden px-6 lg:px-10 transition-colors duration-300"
     >
       {/* ── RIGID BOX CONTAINER ── */}
       <div 
-        className="flex flex-row items-start justify-between w-full max-w-[95vw] h-[600px] lg:h-[700px] gap-12 relative"
+        className="flex flex-row items-start justify-between w-full max-w-[92vw] h-[650px] gap-[4vw] lg:gap-[6vw] relative"
         style={{ willChange: 'transform', transform: 'translateZ(0)' }}
       >
         {/* ── LEFT PANE: Explorer ── */}

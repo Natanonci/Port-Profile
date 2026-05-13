@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import CyberDebrisTrail from '../components/ui/CyberDebrisTrail';
-import CustomCursor from '../components/ui/CustomCursor';
-import GlobalMouseTracker from '../components/ui/GlobalMouseTracker';
 import LiquidRippleOverlay from '../components/ui/LiquidRippleOverlay';
 import Preloader from '../components/ui/Preloader';
 
@@ -47,9 +44,6 @@ export default function RootLayout({
       <body className="antialiased overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <LiquidRippleOverlay>
           <Preloader />
-          <GlobalMouseTracker />
-          <CustomCursor />
-          <CyberDebrisTrail />
           {children}
         </LiquidRippleOverlay>
       </body>

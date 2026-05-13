@@ -18,23 +18,23 @@ const Hero = memo(({ show }: { show?: boolean }) => {
       className="relative w-full h-full flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden bg-transparent"
       aria-label="Hero"
     >
-      <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center relative z-10">
+      <div className="w-full max-w-[85vw] mx-auto flex flex-col items-center justify-center text-center relative z-10">
         <RevealSection stagger trigger={show} className="flex flex-col items-center">
 
           {/* Title Badge */}
           <RevealItem>
-            <div className="inline-flex items-center gap-4 mb-12">
-              <span className="w-12 h-[1px] bg-accent-gold" aria-hidden="true" />
-              <p className="text-sm font-mono text-accent-gold tracking-[0.3em] uppercase font-bold">
+            <div className="inline-flex items-center gap-[1.5vw] mb-[4vh]">
+              <span className="w-[4vw] max-w-[48px] h-[1px] bg-accent-gold" aria-hidden="true" />
+              <p className="text-[min(14px,1vw)] font-mono text-accent-gold tracking-[0.3em] uppercase font-bold">
                 {PERSONAL.title}
               </p>
-              <span className="w-12 h-[1px] bg-accent-gold" aria-hidden="true" />
+              <span className="w-[4vw] max-w-[48px] h-[1px] bg-accent-gold" aria-hidden="true" />
             </div>
           </RevealItem>
 
           {/* Main Heading */}
           <RevealItem>
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[1.05] mb-12">
+            <h1 className="text-[clamp(2.5rem,8vw,8rem)] font-bold tracking-tighter leading-[1.05] mb-[4vh]">
               Building <span className="gradient-text">digital</span>
               <br />
               <span className="italic font-light">experiences.</span>
@@ -43,7 +43,7 @@ const Hero = memo(({ show }: { show?: boolean }) => {
 
           {/* Subheading */}
           <RevealItem>
-            <p className="text-xl md:text-3xl text-text-secondary font-light max-w-3xl mb-20 leading-relaxed">
+            <p className="text-[clamp(1rem,2vw,1.8rem)] text-text-secondary font-light max-w-[65vw] mb-[6vh] leading-relaxed">
               I&apos;m{' '}
               <span className="text-text-primary font-semibold">
                 {PERSONAL.name}

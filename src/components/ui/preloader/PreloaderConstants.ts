@@ -15,7 +15,7 @@ export const PRELOADER_CONFIG = {
     TYPING_SPEED_EMAIL: 40,
   },
   PHYSICS: {
-    SPRING_GENTLE: { type: "spring" as const, stiffness: 100, damping: 20 },
+    SPRING_GENTLE: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 1.0 },
     BEZIER_EXIT: [0.87, 0, 0.13, 1] as [number, number, number, number],
   },
   TERMINAL_VOCAB: [

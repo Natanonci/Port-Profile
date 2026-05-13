@@ -28,10 +28,12 @@ const ProjectCard = memo(({ project, offset, direction }: { project: any; offset
         opacity: 0,
         scale: 0.8
       }}
-      transition={TRANSITIONS.SPRING_MECHANICAL}
-      className="absolute w-full h-full bg-bg-secondary border border-border-subtle rounded-3xl p-8 md:p-12 flex flex-col md:flex-row gap-8 md:gap-12 overflow-hidden"
+      transition={{ type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 1.0 }}
+      className="absolute w-full h-full bg-bg-secondary border border-border-subtle rounded-[2vw] p-[3vw] md:p-[4vw] flex flex-col md:flex-row gap-[4vw] md:gap-[6vw] overflow-hidden"
       style={{
         boxShadow: offset === 0 ? 'var(--color-shadow-gold)' : 'none',
+        willChange: 'transform, opacity',
+        transform: 'translateZ(0)'
       }}
     >
       {/* Left Column: Content */}
@@ -46,11 +48,11 @@ const ProjectCard = memo(({ project, offset, direction }: { project: any; offset
           </span>
         </div>
         
-        <h3 className="text-3xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-6 leading-[1.1] text-text-primary">
+        <h3 className="text-[clamp(1.5rem,5vw,5rem)] font-bold tracking-tighter mb-[2vh] leading-[1.1] text-text-primary">
           {project.title}
         </h3>
         
-        <p className="text-text-secondary text-sm md:text-base leading-relaxed mb-8 max-w-lg font-light">
+        <p className="text-text-secondary text-[clamp(0.8rem,1.2vw,1.1rem)] leading-relaxed mb-[3vh] max-w-[35vw] font-light">
           {project.description}
         </p>
         
@@ -98,7 +100,7 @@ const Projects = memo(() => {
 
   return (
     <section id="projects" className="relative w-full h-full flex items-center justify-center px-6 overflow-hidden">
-      <div className="relative w-full max-w-5xl h-[75vh] max-h-[700px] flex items-center justify-center perspective-[1000px] top-10">
+      <div className="relative w-full max-w-[85vw] h-[70vh] max-h-[850px] flex items-center justify-center perspective-[1000px] top-[2vh]">
         <AnimatePresence initial={false}>
           {PROJECTS.map((project, idx) => {
             const offset = idx - projectIndex;
