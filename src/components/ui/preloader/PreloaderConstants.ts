@@ -1,11 +1,11 @@
 export const PRELOADER_CONFIG = {
   COLORS: {
-    GOLD_GRADIENT: "bg-gradient-to-r from-[#FFD700] to-[#FF8C00]",
-    GOLD_GRADIENT_TEXT: "bg-gradient-to-r from-[#FFD700] to-[#FF8C00] bg-clip-text text-transparent",
-    GOLD_PRIMARY: "#FFD700",
-    GOLD_SECONDARY: "#FF8C00",
+    GOLD_GRADIENT: "bg-gradient-to-r from-accent to-cta",
+    GOLD_GRADIENT_TEXT: "bg-gradient-to-r from-accent to-cta bg-clip-text text-transparent",
+    GOLD_PRIMARY: "var(--color-accent)",
+    GOLD_SECONDARY: "var(--color-cta)",
     GREEN: "#22c55e",
-    BG_MAIN: "#050505",
+    BG_MAIN: "var(--color-bg-main)",
   },
   TIMING: {
     LOAD_DURATION: 3.5,

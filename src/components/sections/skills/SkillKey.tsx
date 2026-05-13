@@ -48,7 +48,7 @@ export const SkillKey = memo(({ skill, isActive, onHover }: SkillKeyProps) => {
         style={{ transformStyle: 'preserve-3d', transform: 'translateZ(0)' }}
       >
         <div className="absolute inset-4 rounded opacity-20" style={{ backgroundColor: 'var(--color-accent-gold)', transform: 'translateZ(-6px)' }} />
-        <div className={cn("absolute inset-0 blur-2xl transition-opacity duration-500", isActive ? "opacity-60" : "opacity-0")}
+        <div className={cn("absolute inset-0 blur-2xl", isActive ? "opacity-60" : "opacity-0")}
              style={{ background: `radial-gradient(circle at center, ${brandColor}, transparent 70%)`, transform: 'translateZ(-15px)' }} />
         <div className="absolute inset-0 rounded-xl border-b-[4px] border-r-[4px] border-black/20"
              style={{

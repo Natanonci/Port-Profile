@@ -135,10 +135,33 @@ export const TOOLTIP_DATA: Record<string, { title: string; color: string; desc: 
 
 // ─── UI Config ─────────────────────────────────────────
 export const UI_CONFIG = {
+  NAVBAR: {
+    TYPEWRITER_PHRASES: ["BUILDING THE FUTURE", "WRITING ELEGANT CODE", "CRAFTING EXPERIENCES", "NCBi. Spaces"],
+    LOGO_LABEL: "NCBi. Home",
+    THEME_LABEL: "Toggle Theme",
+  },
+  HERO: {
+    HEADING_TOP: "Building ",
+    HEADING_ACCENT: "digital",
+    HEADING_SUB: "experiences.",
+    SUBHEADING: "full-stack developer transforming complex problems into elegant, user-centric web applications.",
+    HIRE_LABEL: "HIRE ME",
+    WORK_LABEL: "VIEW WORK",
+  },
   SKILLS: {
     TITLE: "SKILLS",
     HINT: "(hint: hover or press a key)",
     KEY_DEPTH: 10,
+  },
+  PROJECTS: {
+    INTERFACE_LABEL: "Interface",
+    VIEW_GITHUB: "GitHub",
+    VIEW_LIVE: "Live",
+  },
+  CONTACT: {
+    STATUS_LABEL: "Active System",
+    QUERY_HINT: "Query system...",
+    ATTRIBUTION_PREFIX: "\u00a9",
   },
   PRELOADER: {
     LOADING: "Loading...",
@@ -195,4 +218,130 @@ export const PROJECTS: Project[] = [
 ];
 
 // ─── Experience Data ──────────────────────────────────
-// [Journey Section Removed Permanently]
+export interface TimelineItem {
+  id: string;
+  period: string;
+  title: string;
+  organization: string;
+  description: string;
+  type: 'experience' | 'education';
+}
+
+export const TIMELINE: TimelineItem[] = [
+  {
+    id: 'exp-1',
+    period: '2023 - Present',
+    title: 'Full Stack Developer',
+    organization: 'Freelance / Personal Projects',
+    description: 'Developing high-performance web applications using React, Next.js, and Node.js. Focus on scalable architecture and premium UI/UX.',
+    type: 'experience'
+  },
+  {
+    id: 'exp-2',
+    period: '2022 - 2023',
+    title: 'Frontend Developer Trainee',
+    organization: 'Tech Academy',
+    description: 'Mastered modern frontend technologies including React, TypeScript, and TailwindCSS. Built several responsive web applications.',
+    type: 'experience'
+  },
+  {
+    id: 'edu-1',
+    period: '2019 - 2022',
+    title: 'Culinary Arts Degree',
+    organization: 'Culinary Institute',
+    description: 'Learned the importance of precision, timing, and customer satisfaction—skills now translated into meticulous code and UI design.',
+    type: 'education'
+  }
+];
+
+// ─── Contact & IDE Data ────────────────────────────────
+export interface FileNode {
+  name: string;
+  type: 'file' | 'folder';
+  children?: FileNode[];
+  isHighlighted?: boolean;
+}
+
+export interface ChatMessage {
+  role: 'user' | 'ai';
+  text: string;
+}
+
+export const CONTACT_DATA = {
+  branding: {
+    name: "NCBi.",
+    aiName: "NCBi. Ai",
+    terminalPrompt: "NCBi@sql",
+    terminalPath: "/d/Code/ncbi",
+    gitBranch: "((861eef6...))"
+  },
+  
+  fileTree: [
+    { name: '.next', type: 'folder' },
+    { name: 'node_modules', type: 'folder' },
+    { 
+      name: 'src', 
+      type: 'folder',
+      children: [
+        { name: 'app', type: 'folder' },
+        { 
+          name: 'components', 
+          type: 'folder',
+          children: [
+            { name: 'ui', type: 'folder' },
+            { name: 'sections', type: 'folder' },
+            { name: 'contact.tsx', type: 'file', isHighlighted: true },
+          ]
+        },
+        { name: 'constants', type: 'folder' },
+      ]
+    },
+    { name: 'package.json', type: 'file' },
+    { name: 'tailwind.config.ts', type: 'file' },
+  ] as FileNode[],
+
+  chatTopics: [
+    [
+      { role: 'user', text: "Who is Natanon?" },
+      { role: 'ai', text: "A Full-Stack Developer bridging robust engineering with pixel-perfect design." },
+    ],
+    [
+      { role: 'user', text: "What is his tech stack?" },
+      { role: 'ai', text: "React, Next.js, Redux, Node.js, and Tailwind CSS." },
+    ],
+    [
+      { role: 'user', text: "How does he work?" },
+      { role: 'ai', text: "Highly collaborative, focusing on clean code, scalable architecture, and performant interfaces." },
+    ],
+  ] as ChatMessage[][],
+
+  terminal: {
+    command: "npm install mail phone github linkedin",
+    links: [
+      {
+        type: 'email',
+        href: `mailto:${PERSONAL.email}`,
+        label: PERSONAL.email,
+        icon: 'mail'
+      },
+      {
+        type: 'phone',
+        href: "tel:+66970791924",
+        label: "+66 97 079 1924",
+        icon: 'phone'
+      },
+      {
+        type: 'github',
+        href: "https://github.com/Natanonci",
+        label: "github.com/Natanonci",
+        icon: 'github'
+      },
+      {
+        type: 'linkedin',
+        href: "https://linkedin.com/in/natanon-chaipromnaruepai-832042408/",
+        label: "linkedin.com/in/Natanon",
+        icon: 'linkedin'
+      }
+    ]
+  }
+} as const;

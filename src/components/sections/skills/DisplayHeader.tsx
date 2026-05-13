@@ -31,7 +31,7 @@ export const DisplayHeader = memo(({ hoveredSkill }: DisplayHeaderProps) => (
           className="flex flex-col items-center"
         >
           <h3 
-            className="text-6xl md:text-8xl font-black italic tracking-tighter mb-4 uppercase transition-colors duration-500"
+            className="text-6xl md:text-8xl font-black italic tracking-tighter mb-4 uppercase"
             style={{ color: hoveredSkill.color || 'var(--text-primary)' }}
           >
             {hoveredSkill.name}

@@ -79,7 +79,7 @@ export default function Home() {
       
       {/* Background Cyberpunk Grid — Adaptive to Theme */}
       <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.05] dark:opacity-[0.03] transition-opacity duration-700 -z-10" 
+        className="absolute inset-0 pointer-events-none opacity-[0.05] dark:opacity-[0.03] -z-10" 
         style={{ 
           backgroundImage: "radial-gradient(var(--text-primary) 1px, transparent 1px)", 
           backgroundSize: "40px 40px" 

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo } from 'react';
-import { PERSONAL } from '../../constants';
+import { PERSONAL, UI_CONFIG } from '../../constants';
 import RevealSection, { RevealItem } from '../ui/RevealSection';
 import { useCarouselStore } from '../../store/useCarouselStore';
 
@@ -18,7 +18,7 @@ const Hero = memo(({ show }: { show?: boolean }) => {
       className="relative w-full h-full flex items-center justify-center px-6 md:px-12 lg:px-24 overflow-hidden bg-transparent"
       aria-label="Hero"
     >
-      <div className="w-full max-w-[85vw] mx-auto flex flex-col items-center justify-center text-center relative z-10">
+      <div className="w-full max-w-[85vw] mx-auto flex flex-col items-center justify-center text-center relative z-10 transform-gpu">
         <RevealSection stagger trigger={show} className="flex flex-col items-center">
 
           {/* Title Badge */}
@@ -35,9 +35,9 @@ const Hero = memo(({ show }: { show?: boolean }) => {
           {/* Main Heading */}
           <RevealItem>
             <h1 className="text-[clamp(2.5rem,8vw,8rem)] font-bold tracking-tighter leading-[1.05] mb-[4vh]">
-              Building <span className="gradient-text">digital</span>
+              {UI_CONFIG.HERO.HEADING_TOP} <span className="gradient-text">{UI_CONFIG.HERO.HEADING_ACCENT}</span>
               <br />
-              <span className="italic font-light">experiences.</span>
+              <span className="italic font-light">{UI_CONFIG.HERO.HEADING_SUB}</span>
             </h1>
           </RevealItem>
 
@@ -48,25 +48,24 @@ const Hero = memo(({ show }: { show?: boolean }) => {
               <span className="text-text-primary font-semibold">
                 {PERSONAL.name}
               </span>
-              , a full-stack developer transforming complex problems into elegant, user-centric web
-              applications.
+              , a {UI_CONFIG.HERO.SUBHEADING}
             </p>
           </RevealItem>
 
           {/* CTA Buttons */}
           <RevealItem>
             <div className="flex flex-wrap justify-center items-center gap-8">
-              <button
-                onClick={nextSlide}
-                className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-white font-bold transition-all hover:scale-105 active:scale-95 text-xl shadow-shadow-gold cursor-pointer"
-              >
-                Explore Work
-              </button>
               <a
-                href={`mailto:${PERSONAL.email}`}
-                className="px-12 py-6 border border-border-subtle rounded-full font-bold text-text-primary transition-all hover:border-accent-gold hover:bg-bg-glass text-xl"
+                href="#contact"
+                className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-white font-bold hover:scale-105 active:scale-95 text-xl shadow-shadow-gold cursor-pointer"
               >
-                Let&apos;s Talk
+                {UI_CONFIG.HERO.HIRE_LABEL}
+              </a>
+              <a
+                href="#projects"
+                className="px-12 py-6 border border-border-subtle rounded-full font-bold text-text-primary hover:border-accent-gold hover:bg-bg-glass text-xl"
+              >
+                {UI_CONFIG.HERO.WORK_LABEL}
               </a>
             </div>
           </RevealItem>

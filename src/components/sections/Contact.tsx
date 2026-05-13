@@ -13,7 +13,7 @@ const Contact = memo(() => {
   return (
     <footer 
       id="contact" 
-      className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center pt-20 pb-10 bg-transparent overflow-hidden px-6 lg:px-10 transition-colors duration-300"
+      className="relative w-full min-h-[calc(100vh-80px)] flex items-center justify-center pt-20 pb-10 bg-transparent overflow-hidden px-6 lg:px-10"
     >
       {/* ── RIGID BOX CONTAINER ── */}
       <div 

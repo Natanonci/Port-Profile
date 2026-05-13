@@ -10,7 +10,7 @@ import RevealSection, { RevealItem } from '../ui/RevealSection';
 const Experience = memo(() => {
   return (
     <section id="experience" className="relative w-full h-full flex flex-col items-center justify-center px-6 md:px-12 lg:px-24">
-      <div className="w-full max-w-[80vw] mx-auto flex flex-col items-center justify-center text-center">
+      <div className="w-full max-w-[80vw] mx-auto flex flex-col items-center justify-center text-center transform-gpu">
         
         <RevealSection stagger className="w-full flex flex-col items-center">
           <RevealItem>
@@ -33,14 +33,14 @@ const Experience = memo(() => {
           <div className="w-full space-y-16 text-left">
             {TIMELINE.map((item) => (
               <RevealItem key={item.id}>
-                <div className="flex flex-col md:flex-row gap-8 md:gap-16 border-t border-border-subtle pt-12 group hover:border-accent-gold transition-colors duration-500">
+                <div className="flex flex-col md:flex-row gap-8 md:gap-16 border-t border-border-subtle pt-12 group hover:border-accent-gold">
                   
                   <div className="w-full md:w-1/3 shrink-0 flex flex-col justify-between">
-                    <span className="text-sm font-mono tracking-widest uppercase text-text-muted group-hover:text-text-secondary transition-colors duration-500 mb-4">
+                    <span className="text-sm font-mono tracking-widest uppercase text-text-muted group-hover:text-text-secondary mb-4">
                       {item.period}
                     </span>
                     <span
-                      className="inline-flex self-start px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] transition-colors duration-500"
+                      className="inline-flex self-start px-4 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em]"
                       style={{
                         fontFamily: 'var(--font-mono)',
                         background: item.type === 'experience' ? 'var(--color-accent-glow)' : 'var(--color-bg-tertiary)',

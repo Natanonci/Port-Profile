@@ -42,10 +42,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className="antialiased overflow-hidden bg-[var(--bg-primary)] text-[var(--text-primary)]">
-        <LiquidRippleOverlay>
-          <Preloader />
-          {children}
-        </LiquidRippleOverlay>
+        <Preloader />
+        {children}
       </body>
     </html>
   );

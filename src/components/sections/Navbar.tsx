@@ -2,7 +2,6 @@
 
 import React, { useState, useCallback, memo, useMemo } from 'react';
 import { motion, LayoutGroup } from 'framer-motion';
-import { NAV_LINKS } from '../../constants';
 import { navbarContainerVariants, TRANSITIONS } from '../../animations/variants';
 import { useCarouselStore } from '../../store/useCarouselStore';
 import { cn } from '../../utils/cn';
@@ -10,8 +9,7 @@ import ThemeToggle from '../ui/ThemeToggle';
 import { Typewriter } from '../ui/navbar/Typewriter';
 import { NavLinkContent } from '../ui/navbar/NavLinkContent';
 import { ANIMATION_CONFIG, THEME_COLORS } from '../../config/theme';
-
-const TYPEWRITER_PHRASES = ["BUILDING THE FUTURE", "WRITING ELEGANT CODE", "CRAFTING EXPERIENCES", "NCBi. Spaces"];
+import { NAV_LINKS, UI_CONFIG, PERSONAL } from '../../constants';
 
 /**
  * Navbar — Optimized Navigation Hub.
@@ -48,15 +46,16 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
         aria-label="Main navigation"
       >
         {/* ── ZONE 1: LOCKED LOGO (FAR LEFT) ── */}
-        <div className="absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 pointer-events-auto flex items-center gap-3">
+        <div className="absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 pointer-events-auto flex items-center gap-3 transform-gpu">
           <a
             href="#home"
             onClick={(e) => { e.preventDefault(); setSlide(0); }}
-            className="flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer group shrink-0"
+            className="flex items-center justify-center hover:opacity-80 cursor-pointer group shrink-0"
+            aria-label={UI_CONFIG.NAVBAR.LOGO_LABEL}
           >
             <div className="relative">
               <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="relative z-10">
-                <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="white" className="dark:fill-white fill-black transition-colors duration-500" />
+                <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" className="fill-text-primary" />
                 <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="url(#navbar-logo-grad)" fillOpacity="0.9" />
                 <defs>
                   <linearGradient id="navbar-logo-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
@@ -65,7 +64,7 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                   </linearGradient>
                 </defs>
               </svg>
-              <div className="absolute inset-0 bg-accent-gold/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute inset-0 bg-accent/20 blur-xl rounded-full opacity-0 group-hover:opacity-100" />
             </div>
           </a>
 
@@ -88,10 +87,10 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
               className="flex flex-col overflow-hidden origin-left"
             >
               <span className="text-[min(11px,0.8vw)] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
-                FULL-STACK DEVELOPER
+                {PERSONAL.title}
               </span>
               <span className="text-[min(10px,0.75vw)] font-bold tracking-widest uppercase leading-tight font-mono h-[14px]">
-                <Typewriter phrases={TYPEWRITER_PHRASES} isActive={!isPastHero} />
+                <Typewriter phrases={UI_CONFIG.NAVBAR.TYPEWRITER_PHRASES} isActive={!isPastHero} />
               </span>
             </motion.div>
           </motion.div>
@@ -99,7 +98,7 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
 
         {/* ── ZONE 2: DYNAMIC MENU (GLIDE FROM RIGHT TO CENTER) ── */}
         <div className={cn(
-          "absolute inset-y-0 left-0 h-full flex items-center transition-colors duration-300",
+          "absolute inset-y-0 left-0 h-full flex items-center",
           isPastHero 
             ? "w-full justify-center" 
             : "w-[calc(100%-80px)] lg:w-[calc(100%-120px)] justify-end pr-2 md:pr-4 lg:pr-6"
@@ -137,7 +136,7 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                     whileTap={{ scale: ANIMATION_CONFIG.NAVBAR.CLICK_SCALE }}
                     role="menuitem"
                     className={cn(
-                      "relative text-[min(15px,1.2vw)] font-medium transition-colors duration-300 z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform",
+                      "relative text-[min(15px,1.2vw)] font-medium z-10 rounded-full cursor-pointer tracking-wide whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform",
                       isIndicator ? "text-bg-primary" : "text-text-secondary hover:text-text-primary"
                     )}
                     style={{ padding: '0.8vw 1.8vw' }}

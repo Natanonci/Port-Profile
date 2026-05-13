@@ -4,12 +4,12 @@
  */
 
 export const THEME_COLORS = {
-  GOLD: "#FFD700",
-  ORANGE: "#FF8C00",
-  DARK_BG: "#050505",
-  LIGHT_BG: "#F8F9FA",
-  ACCENT_GLOW: "rgba(255, 215, 0, 0.2)",
-  BORDER_SUBTLE: "rgba(255, 255, 255, 0.1)",
+  GOLD: "var(--color-accent)",
+  ORANGE: "var(--color-cta)",
+  DARK_BG: "var(--color-bg-main)",
+  LIGHT_BG: "var(--color-bg-main)",
+  ACCENT_GLOW: "var(--color-accent-glow)",
+  BORDER_SUBTLE: "var(--color-border)",
 } as const;
 
 export const ANIMATION_CONFIG = {

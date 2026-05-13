@@ -3,7 +3,7 @@
 import React, { useState, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Folder, FolderOpen, FileCode, ChevronRight, ChevronDown } from 'lucide-react';
-import { CONTACT_DATA, FileNode } from './contact-data';
+import { CONTACT_DATA, FileNode } from '../../../constants';
 
 /**
  * FileExplorer — Left Sidebar Sidebar.
@@ -31,10 +31,10 @@ export const FileExplorer = memo(() => {
       initial={{ x: -50, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-      className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent select-none font-mono text-[min(12px,0.8vw)] transition-colors duration-300"
+      className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent select-none font-mono text-[min(12px,0.8vw)]"
     >
-      <div className="flex items-center gap-2 mb-8 px-2 transition-colors duration-300">
-        <span className="font-bold bg-gradient-to-r from-[#BF953F] via-[#FCF6BA] to-[#B38728] bg-clip-text text-transparent tracking-tight">
+      <div className="flex items-center gap-2 mb-8 px-2">
+        <span className="font-bold bg-gradient-to-r from-accent to-cta bg-clip-text text-transparent tracking-tight">
           {CONTACT_DATA.branding.name}
         </span>
       </div>

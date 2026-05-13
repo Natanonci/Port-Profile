@@ -3,7 +3,7 @@
 import React, { useState, useEffect, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Terminal, Send } from 'lucide-react';
-import { CONTACT_DATA, ChatMessage } from './contact-data';
+import { CONTACT_DATA, ChatMessage, UI_CONFIG } from '../../../constants';
 
 /**
  * AiAssistant — Right-hand NCBi. Ai widget.
@@ -61,9 +61,9 @@ export const AiAssistant = memo(() => {
       initial={{ x: 50, opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       style={{ willChange: 'transform, opacity', transform: 'translateZ(0)' }}
-      className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent border-none shadow-none p-0 select-none transition-colors duration-300"
+      className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent border-none shadow-none p-0 select-none"
     >
-      <div className="flex items-center gap-3 mb-10 transition-colors duration-300">
+      <div className="flex items-center gap-3 mb-10">
         <div className="w-9 h-9 rounded-lg bg-accent-gold/10 flex items-center justify-center text-accent-gold border border-accent-gold/20 font-bold text-xl font-heading">
           {CONTACT_DATA.branding.name.charAt(0)}
         </div>
@@ -73,7 +73,7 @@ export const AiAssistant = memo(() => {
           </h3>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-[10px] text-text-primary/40 uppercase tracking-widest font-bold">Active System</span>
+            <span className="text-[10px] text-text-primary/40 uppercase tracking-widest font-bold">{UI_CONFIG.CONTACT.STATUS_LABEL}</span>
           </div>
         </div>
       </div>
@@ -124,12 +124,12 @@ export const AiAssistant = memo(() => {
         </AnimatePresence>
       </div>
 
-      <div className="relative pt-8 border-t border-text-primary/10 opacity-40 hover:opacity-100 transition-opacity">
+      <div className="relative pt-8 border-t border-text-primary/10 opacity-40 hover:opacity-100">
         <div className="absolute inset-y-0 left-0 flex items-center text-text-primary/20 pt-8">
           <Terminal size={14} />
         </div>
         <div className="w-full bg-transparent py-2 pl-7 pr-10 text-[11px] font-mono text-text-primary/40 italic font-bold">
-          Query system...
+          {UI_CONFIG.CONTACT.QUERY_HINT}
         </div>
         <div className="absolute inset-y-0 right-0 flex items-center text-accent-gold/40 pt-8">
           <Send size={14} />

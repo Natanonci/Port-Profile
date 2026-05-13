@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Phone, ExternalLink } from "lucide-react";
 import { FaGithub as Github, FaLinkedinIn as Linkedin } from "react-icons/fa6";
 import { VscIssues, VscOutput, VscDebugConsole, VscTerminal } from "react-icons/vsc";
-import { CONTACT_DATA } from "./contact-data";
+import { CONTACT_DATA, UI_CONFIG, PERSONAL } from "../../../constants";
 
 type TokenType = 'keyword' | 'string' | 'function' | 'tag' | 'comment' | 'text' | 'attr';
 
@@ -47,19 +47,19 @@ const CODE_SNIPPET: Token[] = [
   { text: 'a', type: 'tag' },
   { text: ' ', type: 'text' },
   { text: 'href', type: 'attr' },
-  { text: `="mailto:${CONTACT_DATA.terminal.links[0].label}">\n        <`, type: 'string' },
+  { text: `="mailto:${PERSONAL.email}">\n        <`, type: 'string' },
   { text: 'Mail', type: 'tag' },
   { text: ' /> ', type: 'text' },
-  { text: CONTACT_DATA.terminal.links[0].label, type: 'text' },
+  { text: PERSONAL.email, type: 'text' },
   { text: '\n      </', type: 'text' },
   { text: 'a', type: 'tag' },
   { text: '>\n      <', type: 'text' },
   { text: 'a', type: 'tag' },
   { text: ' ', type: 'text' },
   { text: 'href', type: 'attr' },
-  { text: '="tel:+66970791924">\n        <', type: 'string' },
+  { text: `="tel:${PERSONAL.phone.replace(/-/g, '')}">\n        <`, type: 'string' },
   { text: 'Phone', type: 'tag' },
-  { text: ' /> +66 97 079 1924\n      </', type: 'text' },
+  { text: ` /> ${PERSONAL.phone}\n      </`, type: 'text' },
   { text: 'a', type: 'tag' },
   { text: '>\n      <', type: 'text' },
   { text: 'a', type: 'tag' },
@@ -89,7 +89,7 @@ export const CodeWorkspace = memo(() => {
   const [isTypingComplete, setIsTypingComplete] = useState(false);
 
   return (
-    <div className="flex-1 flex flex-col gap-8 relative z-10" style={{ transform: 'translateZ(0)' }}>
+    <div className="flex-1 flex flex-col gap-8 relative z-10 transform-gpu" style={{ transform: 'translateZ(0)' }}>
       {/* Code Area */}
       <div className="font-mono text-[min(11px,0.75vw)] leading-tight tracking-tight text-left select-none">
         <TypewriterCode 
@@ -107,7 +107,7 @@ export const CodeWorkspace = memo(() => {
         animate={isTypingComplete ? { opacity: 0.3 } : { opacity: 0 }}
         className="absolute -bottom-28 left-1/2 -translate-x-1/2 font-mono text-[min(10px,0.7vw)] tracking-[0.8em] uppercase text-text-primary whitespace-nowrap font-bold"
       >
-        &copy; {new Date().getFullYear()} Natanon Chaipromnaruepai
+        {UI_CONFIG.CONTACT.ATTRIBUTION_PREFIX} {new Date().getFullYear()} {PERSONAL.name}
       </motion.div>
     </div>
   );
@@ -208,7 +208,7 @@ const TerminalBlock = memo(({ isVisible }: { isVisible: boolean }) => {
 });
 
 const TerminalTab = memo(({ icon, label, count, active }: { icon?: React.ReactNode, label: string, count?: number, active?: boolean }) => (
-  <div className={`flex items-center gap-1.5 pb-2 transition-all relative cursor-pointer ${active ? 'text-text-primary font-bold border-b-2 border-blue-500' : 'text-text-primary/40 hover:text-text-primary'}`}>
+  <div className={`flex items-center gap-1.5 pb-2 relative cursor-pointer ${active ? 'text-text-primary font-bold border-b-2 border-blue-500' : 'text-text-primary/40 hover:text-text-primary'}`}>
     {icon}
     <span className="text-[11px] uppercase tracking-wider font-bold">{label}</span>
     {count && (
@@ -293,15 +293,15 @@ const TerminalOutputLink = memo(({ href, icon, label, type }: any) => {
       rel="noopener noreferrer"
       whileHover={{ x: 5 }}
       style={{ willChange: 'transform' }}
-      className="group flex items-center gap-4 text-text-primary hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 cursor-pointer"
+      className="group flex items-center gap-4 text-text-primary hover:text-accent cursor-pointer"
     >
-      <span className="transition-all duration-300 group-hover:scale-125 text-[#FFD700] drop-shadow-[0_0_8px_rgba(255,215,0,0.3)]">
+      <span className="group-hover:scale-125 text-accent drop-shadow-[0_0_8px_var(--color-accent-glow)]">
         <Icon size={14} />
       </span>
       <span className="text-[13px] font-mono tracking-tight transition-colors duration-300 font-bold">
         {label}
       </span>
-      <ExternalLink size={12} className="opacity-0 group-hover:opacity-40 transition-opacity duration-300" />
+      <ExternalLink size={12} className="opacity-0 group-hover:opacity-40" />
     </motion.a>
   );
 });
