@@ -36,7 +36,7 @@ export const DisplayHeader = memo(({ hoveredSkill }: DisplayHeaderProps) => (
           >
             {hoveredSkill.name}
           </h3>
-          <p className="text-lg md:text-xl font-medium text-text-muted italic font-serif max-w-2xl uppercase tracking-widest">
+          <p className="text-lg md:text-xl font-medium text-text-secondary italic font-serif max-w-2xl uppercase tracking-widest opacity-60">
             {SKILL_DESCRIPTIONS[hoveredSkill.name] || "Technical infrastructure engineering."}
           </p>
         </motion.div>
@@ -49,10 +49,10 @@ export const DisplayHeader = memo(({ hoveredSkill }: DisplayHeaderProps) => (
           exit="exit"
           className="flex flex-col items-center"
         >
-          <h2 className="text-6xl md:text-8xl font-black tracking-[0.4em] text-text-primary/90 uppercase font-mono leading-none">
+          <h2 className="text-6xl md:text-8xl font-black tracking-[0.4em] text-text-primary uppercase font-mono leading-none">
             {UI_CONFIG.SKILLS.TITLE}
           </h2>
-          <p className="mt-6 text-text-muted font-mono text-[10px] tracking-[0.4em] uppercase animate-pulse">
+          <p className="mt-6 text-text-secondary font-mono text-[10px] tracking-[0.4em] uppercase animate-pulse opacity-50">
             {UI_CONFIG.SKILLS.HINT}
           </p>
         </motion.div>

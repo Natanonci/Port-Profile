@@ -4,12 +4,13 @@
  */
 
 export const THEME_COLORS = {
-  GOLD: "var(--color-accent)",
-  ORANGE: "var(--color-cta)",
-  DARK_BG: "var(--color-bg-main)",
-  LIGHT_BG: "var(--color-bg-main)",
-  ACCENT_GLOW: "var(--color-accent-glow)",
-  BORDER_SUBTLE: "var(--color-border)",
+  BRAND: "var(--brand)",
+  ACCENT: "var(--accent)",
+  BG_APP: "var(--bg-app)",
+  BG_SURFACE: "var(--bg-surface)",
+  TEXT_PRIMARY: "var(--text-primary)",
+  TEXT_SECONDARY: "var(--text-secondary)",
+  BORDER: "var(--border)",
 } as const;
 
 export const ANIMATION_CONFIG = {

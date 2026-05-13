@@ -24,18 +24,18 @@ const Hero = memo(({ show }: { show?: boolean }) => {
           {/* Title Badge */}
           <RevealItem>
             <div className="inline-flex items-center gap-[1.5vw] mb-[4vh]">
-              <span className="w-[4vw] max-w-[48px] h-[1px] bg-accent-gold" aria-hidden="true" />
-              <p className="text-[min(14px,1vw)] font-mono text-accent-gold tracking-[0.3em] uppercase font-bold">
+              <span className="w-[4vw] max-w-[48px] h-[1px] bg-brand" aria-hidden="true" />
+              <p className="text-[min(14px,1vw)] font-sans text-brand tracking-[0.3em] uppercase font-bold">
                 {PERSONAL.title}
               </p>
-              <span className="w-[4vw] max-w-[48px] h-[1px] bg-accent-gold" aria-hidden="true" />
+              <span className="w-[4vw] max-w-[48px] h-[1px] bg-brand" aria-hidden="true" />
             </div>
           </RevealItem>
 
           {/* Main Heading */}
           <RevealItem>
             <h1 className="text-[clamp(2.5rem,8vw,8rem)] font-bold tracking-tighter leading-[1.05] mb-[4vh]">
-              {UI_CONFIG.HERO.HEADING_TOP} <span className="gradient-text">{UI_CONFIG.HERO.HEADING_ACCENT}</span>
+              {UI_CONFIG.HERO.HEADING_TOP} <span className="gradient-text font-script font-medium">{UI_CONFIG.HERO.HEADING_ACCENT}</span>
               <br />
               <span className="italic font-light">{UI_CONFIG.HERO.HEADING_SUB}</span>
             </h1>
@@ -57,13 +57,13 @@ const Hero = memo(({ show }: { show?: boolean }) => {
             <div className="flex flex-wrap justify-center items-center gap-8">
               <a
                 href="#contact"
-                className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-white font-bold hover:scale-105 active:scale-95 text-xl shadow-shadow-gold cursor-pointer"
+                className="inline-flex items-center gap-4 px-12 py-6 rounded-full bg-sunset text-app font-bold hover:scale-105 active:scale-95 text-xl shadow-lg shadow-brand/20 cursor-pointer"
               >
                 {UI_CONFIG.HERO.HIRE_LABEL}
               </a>
               <a
                 href="#projects"
-                className="px-12 py-6 border border-border-subtle rounded-full font-bold text-text-primary hover:border-accent-gold hover:bg-bg-glass text-xl font-mono"
+                className="px-12 py-6 border border-border rounded-full font-bold text-text-primary hover:border-brand hover:bg-surface text-xl font-sans"
               >
                 {UI_CONFIG.HERO.WORK_LABEL}
               </a>

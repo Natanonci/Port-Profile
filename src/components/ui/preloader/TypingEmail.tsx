@@ -39,7 +39,7 @@ export const TypingEmail = memo(({ isComplete, email }: TypingEmailProps) => {
         <motion.span
           animate={{ opacity: [1, 0] }}
           transition={{ duration: 0.8, repeat: Infinity }}
-          className="ml-0.5 text-[#FFD700]"
+          className=" text-[#FFD700]"
         >
           _
         </motion.span>

@@ -59,22 +59,23 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                 <path d="M20 80V20H35L65 65V20H80V80H65L35 35V80H20Z" fill="url(#navbar-logo-grad)" fillOpacity="0.9" />
                 <defs>
                   <linearGradient id="navbar-logo-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                    <stop stopColor={THEME_COLORS.GOLD} />
-                    <stop offset="1" stopColor={THEME_COLORS.ORANGE} />
+                    <stop stopColor={THEME_COLORS.BRAND} />
+                    <stop offset="1" stopColor={THEME_COLORS.ACCENT} />
                   </linearGradient>
                 </defs>
               </svg>
-              <div className="absolute inset-0 bg-accent/20 blur-xl rounded-full opacity-0 group-hover:opacity-100" />
             </div>
           </a>
 
           <motion.div 
             layout 
             initial={false}
-            className="flex items-center gap-4 shrink-0 overflow-hidden whitespace-nowrap transform-gpu"
+            className="flex items-center gap-4 shrink-0 whitespace-nowrap transform-gpu relative z-10"
             style={{ willChange: 'transform, opacity' }}
           >
-            <div className="w-2 h-2 rounded-full bg-accent-gold shadow-[0_0_10px_2px_var(--color-accent-glow)] shrink-0" />
+            <div className="relative z-20 px-4">
+              <div className="w-2 h-2 rounded-full bg-brand shadow-[0_0_15px_4px_var(--brand)] shrink-0" />
+            </div>
             
             <motion.div
               initial={false}
@@ -86,7 +87,7 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
               transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
               className="flex flex-col overflow-hidden origin-left"
             >
-              <span className="text-[min(11px,0.8vw)] font-bold tracking-widest text-[#94A3B8] uppercase leading-tight font-mono">
+              <span className="text-[min(11px,0.8vw)] font-bold tracking-widest text-text-secondary uppercase leading-tight font-mono">
                 {PERSONAL.title}
               </span>
               <span className="text-[min(10px,0.75vw)] font-bold tracking-widest uppercase leading-tight font-mono h-[14px]">
@@ -118,7 +119,7 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
             }}
           >
             <div
-              className="flex items-center bg-bg-card/80 backdrop-blur-md border border-border-subtle rounded-full shadow-2xl"
+              className="flex items-center bg-surface/80 backdrop-blur-md border border-border rounded-full shadow-2xl"
               style={{ padding: '8px 12px', gap: '8px' }}
               onMouseLeave={handleMouseLeave}
               role="menubar"
@@ -136,15 +137,15 @@ const Navbar = memo(({ isLoaded }: { isLoaded: boolean }) => {
                     whileTap={{ scale: ANIMATION_CONFIG.NAVBAR.CLICK_SCALE }}
                     role="menuitem"
                     className={cn(
-                      "relative text-[min(14px,1.1vw)] font-bold z-10 rounded-full cursor-pointer tracking-wider whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform font-mono uppercase",
-                      isIndicator ? "text-bg-primary" : "text-text-secondary hover:text-text-primary"
+                      "relative text-[min(14px,1.1vw)] font-bold z-10 rounded-full cursor-pointer tracking-wider whitespace-nowrap shrink-0 flex items-center justify-center will-change-transform font-sans uppercase",
+                      isIndicator ? "text-app" : "text-text-secondary hover:text-text-primary"
                     )}
                     style={{ padding: '0.8vw 1.8vw' }}
                   >
                     {isIndicator && (
                       <motion.div
                         layoutId="activePill"
-                        className="absolute inset-0 rounded-full bg-text-primary -z-10 shadow-shadow-gold"
+                        className="absolute inset-0 rounded-full bg-text-primary -z-10 shadow-lg shadow-brand/20"
                         transition={ANIMATION_CONFIG.NAVBAR.SCROLL_TRANSITION}
                         style={{ willChange: 'transform, opacity' }}
                       />

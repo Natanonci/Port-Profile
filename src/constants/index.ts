@@ -133,6 +133,28 @@ export const TOOLTIP_DATA: Record<string, { title: string; color: string; desc: 
   }
 };
 
+// ─── Theme Colors (Semantic Palette) ───────────────────
+export const THEME_COLORS = {
+  starryNight: {
+    bgApp: '#0a0e17',      // Deepest Navy-Black
+    bgSurface: '#141c2f',  // Mid-Night Blue
+    textPrimary: '#fbefcb', // Warm Cream-Yellow
+    textSecondary: '#8b9bb4', // Cool Grey-Blue
+    brand: '#ffd700',       // Brilliant Gold-Yellow
+    accent: '#1a5fa1',      // Cobalt Blue
+    border: '#ffffff10',    // White 6% Opacity
+  },
+  daybreak: {
+    bgApp: '#f8fafc',      // Fresh Morning White
+    bgSurface: '#ffffff',  // Pure White
+    textPrimary: '#1e293b', // Crisp readable text
+    textSecondary: '#64748b', // Sub-headings
+    brand: '#f97316',       // Rising Sun Warmth
+    accent: '#0ea5e9',      // Clear Sky Blue
+    border: '#00000010',    // Black 6% Opacity
+  }
+} as const;
+
 // ─── UI Config ─────────────────────────────────────────
 export const UI_CONFIG = {
   NAVBAR: {

@@ -34,7 +34,7 @@ export const FileExplorer = memo(() => {
       className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent select-none font-mono text-[min(12px,0.8vw)]"
     >
       <div className="flex items-center gap-2 mb-8 px-2">
-        <span className="font-bold bg-gradient-to-r from-accent to-cta bg-clip-text text-transparent tracking-tight">
+        <span className="font-bold bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent tracking-tight">
           {CONTACT_DATA.branding.name}
         </span>
       </div>
@@ -57,18 +57,18 @@ const TreeNode = memo(({ node, openFolders, depth }: { node: FileNode, openFolde
       <div 
         className={`flex items-center gap-2 py-1.5 px-2 rounded-md transition-colors cursor-pointer ${
           node.isHighlighted 
-            ? 'bg-blue-500/10 dark:bg-white/5 text-blue-700 dark:text-accent-gold font-bold' 
-            : 'text-text-primary hover:bg-text-primary/5'
+            ? 'bg-brand/10 text-brand font-bold' 
+            : 'text-text-primary hover:bg-surface/5'
         }`}
         style={{ paddingLeft: `${depth * 12 + 8}px` }}
       >
         {isFolder ? (
           <>
             {isOpen ? <ChevronDown size={14} className="text-text-primary" /> : <ChevronRight size={14} className="text-text-primary" />}
-            {isOpen ? <FolderOpen size={18} className="text-blue-600/70 dark:text-accent-gold/60" /> : <Folder size={18} className="text-text-primary/40" />}
+            {isOpen ? <FolderOpen size={18} className="text-brand/60" /> : <Folder size={18} className="text-text-secondary" />}
           </>
         ) : (
-          <FileCode size={18} className={node.isHighlighted ? 'text-blue-700 dark:text-accent-gold' : 'text-text-primary/40'} />
+          <FileCode size={18} className={node.isHighlighted ? 'text-brand' : 'text-text-secondary'} />
         )}
         <span className="truncate">{node.name}</span>
       </div>

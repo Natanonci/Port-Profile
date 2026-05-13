@@ -49,13 +49,13 @@ const ThemeToggle = memo(() => {
   };
 
   if (!mounted) return (
-    <div className="w-10 h-10 rounded-full bg-bg-card/50" />
+    <div className="w-10 h-10 rounded-full bg-surface/50" />
   );
 
   return (
     <button
       onClick={toggleTheme}
-      className="w-10 h-10 flex items-center justify-center rounded-full bg-bg-card/80 backdrop-blur-md border border-border-subtle text-accent-gold hover:opacity-80 active:scale-95 cursor-pointer transition-all duration-300"
+      className="w-10 h-10 flex items-center justify-center rounded-full bg-surface/80 backdrop-blur-md border border-border text-brand hover:opacity-80 active:scale-95 cursor-pointer transition-all duration-300"
       aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
     >
       {isDark ? <FiSun size={20} /> : <FiMoon size={20} />}

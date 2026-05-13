@@ -17,7 +17,7 @@ interface SkillKeyProps {
  * Optimized with will-change and hardware acceleration.
  */
 export const SkillKey = memo(({ skill, isActive, onHover }: SkillKeyProps) => {
-  const brandColor = skill.color || 'var(--color-text-muted)';
+  const brandColor = skill.color || 'var(--text-secondary)';
   const randomDelay = useMemo(() => Math.random() * 0.8, []);
 
   return (
@@ -47,17 +47,17 @@ export const SkillKey = memo(({ skill, isActive, onHover }: SkillKeyProps) => {
         className="relative w-14 h-14 md:w-16 md:h-16 rounded-xl cursor-pointer outline-none will-change-transform"
         style={{ transformStyle: 'preserve-3d', transform: 'translateZ(0)' }}
       >
-        <div className="absolute inset-4 rounded opacity-20" style={{ backgroundColor: 'var(--color-accent-gold)', transform: 'translateZ(-6px)' }} />
+        <div className="absolute inset-4 rounded opacity-20" style={{ backgroundColor: 'var(--brand)', transform: 'translateZ(-6px)' }} />
         <div className={cn("absolute inset-0 blur-2xl", isActive ? "opacity-60" : "opacity-0")}
              style={{ background: `radial-gradient(circle at center, ${brandColor}, transparent 70%)`, transform: 'translateZ(-15px)' }} />
         <div className="absolute inset-0 rounded-xl border-b-[4px] border-r-[4px] border-black/20"
              style={{
-               backgroundColor: 'var(--bg-secondary)',
+               backgroundColor: 'var(--bg-app)',
                transform: `translateZ(-${SKILLS_CONFIG.KEYBOARD.KEY_DEPTH}px)`,
-               boxShadow: isActive ? 'none' : `var(--color-shadow-gold)`,
+               boxShadow: isActive ? 'none' : '0 10px 20px -5px rgba(0,0,0,0.1)',
              }} />
-        <div className="absolute inset-0 rounded-xl flex items-center justify-center border border-border-subtle"
-             style={{ backgroundColor: 'var(--bg-card)' }}>
+        <div className="absolute inset-0 rounded-xl flex items-center justify-center border border-border"
+             style={{ backgroundColor: 'var(--bg-surface)' }}>
           <div className="scale-75 md:scale-90 flex items-center justify-center">
             <SkillIcon icon={skill.icon} size={28} color={brandColor} />
           </div>

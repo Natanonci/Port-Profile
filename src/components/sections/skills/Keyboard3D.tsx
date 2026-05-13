@@ -26,7 +26,7 @@ export const Keyboard3D = memo(({ skills, hoveredSkillName, onHover }: Keyboard3
       onMouseLeave={() => onHover(null)}
     >
       <div 
-        className="flex flex-wrap justify-center items-center gap-x-8 gap-y-12 p-8 md:p-16 bg-bg-card/40 rounded-[3.5rem] border border-border-subtle shadow-2xl backdrop-blur-3xl will-change-transform"
+        className="flex flex-wrap justify-center items-center gap-x-8 gap-y-12 p-8 md:p-16 bg-surface/40 rounded-[3.5rem] border border-border shadow-2xl backdrop-blur-3xl will-change-transform"
         style={{ 
           transformStyle: 'preserve-3d', 
           transform: 'translateZ(0)',
@@ -42,7 +42,7 @@ export const Keyboard3D = memo(({ skills, hoveredSkillName, onHover }: Keyboard3
           />
         ))}
         {/* Glow effect under the keyboard */}
-        <div className="absolute inset-[-10%] z-[-1] bg-accent-gold/5 blur-[120px] rounded-full" />
+        <div className="absolute inset-[-10%] z-[-1] bg-brand/5 blur-[120px] rounded-full" />
       </div>
     </div>
   );

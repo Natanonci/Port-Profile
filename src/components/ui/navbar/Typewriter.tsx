@@ -59,13 +59,13 @@ export const Typewriter = memo(({ phrases, isActive }: TypewriterProps) => {
 
   return (
     <span className="inline-flex items-center">
-      <span className="bg-gradient-to-r from-accent to-cta bg-clip-text text-transparent font-black">
+      <span className="bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent font-black">
         {text}
       </span>
       <motion.span
         animate={CURSOR_ANIMATE}
         transition={CURSOR_TRANSITION}
-        className="w-[2px] h-[10px] bg-accent ml-[2px] shadow-[0_0_8px_var(--color-accent-glow)]"
+        className="w-[2px] h-[10px] bg-brand ml-[2px] shadow-[0_0_8px_var(--brand)]"
       />
     </span>
   );

@@ -64,7 +64,7 @@ export const AiAssistant = memo(() => {
       className="hidden lg:flex flex-col w-[16%] min-w-[180px] max-w-[280px] h-full bg-transparent border-none shadow-none p-0 select-none"
     >
       <div className="flex items-center gap-3 mb-10">
-        <div className="w-9 h-9 rounded-lg bg-accent-gold/10 flex items-center justify-center text-accent-gold border border-accent-gold/20 font-bold text-xl font-heading">
+        <div className="w-9 h-9 rounded-lg bg-brand/10 flex items-center justify-center text-brand border border-brand/20 font-bold text-xl font-heading">
           {CONTACT_DATA.branding.name.charAt(0)}
         </div>
         <div>
@@ -72,8 +72,8 @@ export const AiAssistant = memo(() => {
             {CONTACT_DATA.branding.aiName}
           </h3>
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-[10px] text-text-primary/40 uppercase tracking-widest font-bold">{UI_CONFIG.CONTACT.STATUS_LABEL}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-brand animate-pulse" />
+            <span className="text-[10px] text-text-secondary uppercase tracking-widest font-bold">{UI_CONFIG.CONTACT.STATUS_LABEL}</span>
           </div>
         </div>
       </div>
@@ -100,8 +100,8 @@ export const AiAssistant = memo(() => {
                   <div 
                     className={`max-w-full font-mono text-sm font-medium leading-relaxed ${
                       msg.role === 'user' 
-                        ? 'text-blue-600 dark:text-blue-400 border-r-2 border-blue-500/30 pr-4' 
-                        : 'text-text-primary border-l-2 border-text-primary/10 pl-4'
+                        ? 'text-accent border-r-2 border-accent/30 pr-4' 
+                        : 'text-text-primary border-l-2 border-border pl-4'
                     }`}
                   >
                     {msg.text}
@@ -114,9 +114,9 @@ export const AiAssistant = memo(() => {
                   animate={{ opacity: 1 }}
                   className="flex items-center gap-1.5 pl-4"
                 >
-                  <span className="w-1.5 h-1.5 bg-text-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1.5 h-1.5 bg-text-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1.5 h-1.5 bg-text-primary rounded-full animate-bounce" />
+                  <span className="w-1.5 h-1.5 bg-text-secondary rounded-full animate-bounce [animation-delay:-0.3s]" />
+                  <span className="w-1.5 h-1.5 bg-text-secondary rounded-full animate-bounce [animation-delay:-0.15s]" />
+                  <span className="w-1.5 h-1.5 bg-text-secondary rounded-full animate-bounce" />
                 </motion.div>
               )}
             </motion.div>
@@ -124,14 +124,14 @@ export const AiAssistant = memo(() => {
         </AnimatePresence>
       </div>
 
-      <div className="relative pt-8 border-t border-text-primary/10 opacity-40 hover:opacity-100">
-        <div className="absolute inset-y-0 left-0 flex items-center text-text-primary/20 pt-8">
+      <div className="relative pt-8 border-t border-border opacity-40 hover:opacity-100">
+        <div className="absolute inset-y-0 left-0 flex items-center text-text-secondary pt-8">
           <Terminal size={14} />
         </div>
-        <div className="w-full bg-transparent py-2 pl-7 pr-10 text-[11px] font-mono text-text-primary/40 italic font-bold">
+        <div className="w-full bg-transparent py-2 pl-7 pr-10 text-[11px] font-mono text-text-secondary italic font-bold">
           {UI_CONFIG.CONTACT.QUERY_HINT}
         </div>
-        <div className="absolute inset-y-0 right-0 flex items-center text-accent-gold/40 pt-8">
+        <div className="absolute inset-y-0 right-0 flex items-center text-brand/40 pt-8">
           <Send size={14} />
         </div>
       </div>

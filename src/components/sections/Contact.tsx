@@ -17,7 +17,7 @@ const Contact = memo(() => {
     >
       {/* ── RIGID BOX CONTAINER ── */}
       <div 
-        className="flex flex-row items-start justify-between w-full max-w-[95vw] h-[600px] lg:h-[65vh] gap-[4vw] lg:gap-[6vw] relative -mt-12 lg:-mt-16"
+        className="flex flex-row items-start justify-between w-full max-w-[95vw] h-[600px] lg:h-[65vh] gap-[4vw] lg:gap-[6vw] relative -mt-12 lg:-mt-16 font-mono"
         style={{ willChange: 'transform', transform: 'translateZ(0)' }}
       >
         {/* ── LEFT PANE: Explorer ── */}

@@ -1,18 +1,25 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Outfit, Dancing_Script, Fira_Code } from 'next/font/google';
 import './globals.css';
 import Preloader from '../components/ui/Preloader';
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  variable: '--font-primary',
+  weight: ['300', '400', '500', '700', '900'],
+  variable: '--font-sans',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const dancingScript = Dancing_Script({
   subsets: ['latin'],
   weight: ['400', '700'],
+  variable: '--font-script',
+  display: 'swap',
+});
+
+const firaCode = Fira_Code({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
   variable: '--font-mono',
   display: 'swap',
 });
@@ -41,8 +48,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
-      <body className="antialiased overflow-hidden bg-[var(--color-bg-main)] text-[var(--color-text-secondary)]">
+    <html lang="en" className={`dark ${outfit.variable} ${dancingScript.variable} ${firaCode.variable}`} suppressHydrationWarning>
+      <body className="antialiased overflow-hidden bg-app text-text-secondary transition-colors duration-0">
         <Preloader />
         {children}
       </body>

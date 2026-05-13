@@ -21,8 +21,8 @@ const About = memo(() => {
         <RevealSection stagger className="flex flex-col items-center">
           <RevealItem>
             <div className="inline-flex items-center gap-4 mb-12">
-              <span className="text-sm font-mono text-text-muted tracking-[0.3em]">01</span>
-              <span className="w-16 h-[1px] bg-border-subtle" />
+              <span className="text-sm font-mono text-text-secondary opacity-50 tracking-[0.3em]">01</span>
+              <span className="w-16 h-[1px] bg-border" />
               <span className="text-sm uppercase tracking-[0.3em] text-text-secondary font-bold">
                 About Me
               </span>
@@ -31,7 +31,7 @@ const About = memo(() => {
 
           <RevealItem>
             <h2 className="text-[clamp(2.5rem,7vw,7rem)] font-bold tracking-tight leading-[1.1] mb-[6vh] text-text-primary">
-              Where <span className="gradient-text">Culinary Art</span>
+              Where <span className="gradient-text font-script font-medium">Culinary Art</span>
               <br />
               Meets Code.
             </h2>
@@ -45,13 +45,13 @@ const About = memo(() => {
 
           {/* Stats perfectly centered */}
           <RevealItem>
-            <div className="flex flex-wrap justify-center gap-[6vw] md:gap-[10vw] pt-[6vh] border-t border-border-subtle w-full">
+            <div className="flex flex-wrap justify-center gap-[6vw] md:gap-[10vw] pt-[6vh] border-t border-border w-full">
               {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col items-center">
                   <p className="text-[clamp(2rem,5vw,5rem)] font-bold mb-[1vh] text-text-primary">
                     {stat.value}
                   </p>
-                  <p className="text-[min(12px,0.8vw)] uppercase tracking-[0.3em] font-mono text-accent-gold font-semibold">
+                  <p className="text-[min(12px,0.8vw)] uppercase tracking-[0.3em] font-mono text-brand font-semibold">
                     {stat.label}
                   </p>
                 </div>

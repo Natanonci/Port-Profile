@@ -56,9 +56,9 @@ export const TypingTitle = memo(({ isComplete, fullText }: TypingTitleProps) => 
         <motion.span
           animate={{ opacity: [1, 0] }}
           transition={{ duration: 0.6, repeat: Infinity }}
-          className="ml-1 text-white"
+          className=" text-white"
         >
-          _
+        _
         </motion.span>
       )}
     </h1>

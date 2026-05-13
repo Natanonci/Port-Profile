@@ -143,7 +143,7 @@ const Preloader = memo(() => {
           </motion.div>
 
           {/* Version Identifier */}
-          <div className="absolute bottom-8 left-8 opacity-10 font-mono text-[10px] tracking-widest text-white uppercase">
+          <div className="absolute bottom-8 left-8 opacity-10 font-mono text-[10px] tracking-widest text-text-secondary uppercase">
             [N] v5.2.0
           </div>
           

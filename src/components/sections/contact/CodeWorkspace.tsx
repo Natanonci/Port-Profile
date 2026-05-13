@@ -115,12 +115,12 @@ export const CodeWorkspace = memo(() => {
 
 const getSyntaxClass = (type: TokenType) => {
   switch (type) {
-    case 'keyword': return 'text-blue-600 dark:text-blue-400 font-bold';
-    case 'string': return 'text-green-700 dark:text-green-400';
-    case 'function': return 'text-orange-600 dark:text-yellow-300 font-bold';
-    case 'tag': return 'text-blue-600 dark:text-blue-400';
-    case 'comment': return 'text-text-primary/50 dark:text-text-primary/20 italic';
-    case 'attr': return 'text-orange-600 dark:text-yellow-300';
+    case 'keyword': return 'text-accent font-bold';
+    case 'string': return 'text-brand';
+    case 'function': return 'text-brand font-bold';
+    case 'tag': return 'text-accent';
+    case 'comment': return 'text-text-secondary opacity-40 italic';
+    case 'attr': return 'text-brand';
     case 'text': return 'text-text-primary';
     default: return 'text-text-primary';
   }
@@ -154,14 +154,14 @@ const TerminalBlock = memo(({ isVisible }: { isVisible: boolean }) => {
       style={{ willChange: 'transform, opacity' }}
       className="w-full bg-transparent border-none shadow-none overflow-hidden"
     >
-      <div className="flex items-center justify-between py-2 bg-transparent border-b border-text-primary/10 mb-4">
+      <div className="flex items-center justify-between py-2 bg-transparent border-b border-border mb-4">
         <div className="flex items-center gap-6">
           <TerminalTab icon={<VscIssues />} label="Problems" count={31} />
           <TerminalTab icon={<VscOutput />} label="Output" />
           <TerminalTab icon={<VscDebugConsole />} label="Debug" />
           <TerminalTab label="Terminal" active />
         </div>
-        <div className="hidden sm:flex items-center gap-4 text-text-primary/40 font-bold">
+        <div className="hidden sm:flex items-center gap-4 text-text-secondary font-bold">
           <VscTerminal size={14} />
           <span className="text-[11px] font-mono">node</span>
         </div>
@@ -172,10 +172,10 @@ const TerminalBlock = memo(({ isVisible }: { isVisible: boolean }) => {
           {isVisible && (
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap gap-2">
-                <span className="text-green-700 dark:text-green-400 font-bold">{CONTACT_DATA.branding.terminalPrompt}</span>
-                <span className="text-text-primary/40 font-bold">MINGW64</span>
-                <span className="text-yellow-600 dark:text-yellow-400 font-bold">{CONTACT_DATA.branding.terminalPath}</span>
-                <span className="text-blue-600 dark:text-blue-400 font-bold">{CONTACT_DATA.branding.gitBranch}</span>
+                <span className="text-brand font-bold">{CONTACT_DATA.branding.terminalPrompt}</span>
+                <span className="text-text-secondary font-bold">MINGW64</span>
+                <span className="text-brand font-bold">{CONTACT_DATA.branding.terminalPath}</span>
+                <span className="text-accent font-bold">{CONTACT_DATA.branding.gitBranch}</span>
                 <span className="text-text-primary font-bold">$</span>
                 <span className="ml-1 font-bold">{commandText}</span>
                 {!isCommandDone && (
@@ -208,11 +208,11 @@ const TerminalBlock = memo(({ isVisible }: { isVisible: boolean }) => {
 });
 
 const TerminalTab = memo(({ icon, label, count, active }: { icon?: React.ReactNode, label: string, count?: number, active?: boolean }) => (
-  <div className={`flex items-center gap-1.5 pb-2 relative cursor-pointer ${active ? 'text-text-primary font-bold border-b-2 border-blue-500' : 'text-text-primary/40 hover:text-text-primary'}`}>
+  <div className={`flex items-center gap-1.5 pb-2 relative cursor-pointer ${active ? 'text-text-primary font-bold border-b-2 border-accent' : 'text-text-secondary hover:text-text-primary'}`}>
     {icon}
     <span className="text-[11px] uppercase tracking-wider font-bold">{label}</span>
     {count && (
-      <span className="text-text-primary/30 text-[9px] font-bold">
+      <span className="text-text-secondary opacity-50 text-[9px] font-bold">
         ({count})
       </span>
     )}
@@ -258,7 +258,7 @@ const TypewriterCode = memo(({ tokens, onComplete }: { tokens: Token[], onComple
 
   return (
     <div className="flex gap-6">
-      <div className="flex flex-col text-right select-none opacity-20 pr-4 border-r border-text-primary/10 text-text-primary font-bold">
+      <div className="flex flex-col text-right select-none opacity-20 pr-4 border-r border-border text-text-primary font-bold">
         {lines.map((_, i) => (
           <span key={i} className="min-h-[1.4em]">{i + 1}</span>
         ))}
@@ -295,7 +295,7 @@ const TerminalOutputLink = memo(({ href, icon, label, type }: any) => {
       style={{ willChange: 'transform' }}
       className="group flex items-center gap-4 text-text-primary hover:text-accent cursor-pointer"
     >
-      <span className="group-hover:scale-125 text-accent drop-shadow-[0_0_8px_var(--color-accent-glow)]">
+      <span className="group-hover:scale-125 text-accent drop-shadow-[0_0_8px_var(--accent)]">
         <Icon size={14} />
       </span>
       <span className="text-[13px] font-mono tracking-tight transition-colors duration-300 font-bold">

@@ -42,13 +42,15 @@ const LiquidRippleOverlay = memo(({ children }: { children: React.ReactNode }) =
   };
 
   // Determine ripple color based on TARGET theme
-  const rippleColor = targetTheme === 'light' ? THEME_COLORS.LIGHT_BG : THEME_COLORS.DARK_BG;
+  const rippleColor = targetTheme === 'light' ? THEME_COLORS.BG_APP : THEME_COLORS.BG_APP;
+  // Note: Since both point to var(--bg-app), they will use the correct theme value automatically
+  // if the class is correctly applied to the container.
 
   return (
     <div className="relative w-full h-full min-h-screen bg-[var(--bg-primary)] overflow-hidden">
       {/* Layer 1: Current Theme (Static Bottom - Always Mounted) */}
       <div className={`relative z-0 ${currentTheme} will-change-auto`}>
-        <div className="min-h-screen w-full bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <div className="min-h-screen w-full bg-app text-text-primary">
           {children}
         </div>
       </div>
@@ -73,7 +75,7 @@ const LiquidRippleOverlay = memo(({ children }: { children: React.ReactNode }) =
               backfaceVisibility: 'hidden'
             }}
           >
-             <div className={`min-h-screen w-full ${targetTheme} text-[var(--text-primary)]`}>
+             <div className={`min-h-screen w-full ${targetTheme} text-text-primary`}>
                 {children}
              </div>
           </motion.div>
