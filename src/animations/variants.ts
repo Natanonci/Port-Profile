@@ -2,12 +2,12 @@ import { Variants } from 'framer-motion';
 
 // ─── Global Transitions ─────────────────────────────────
 export const TRANSITIONS = {
-  SMOOTH_EXPONENTIAL: [0.22, 1, 0.36, 1],
-  BUTTERY_FLUID: [0.16, 1, 0.3, 1],
-  SPRING_MECHANICAL: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 1.0 },
-  SPRING_SNAPPY: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 0.8 },
-  SPRING_SOFT: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96], duration: 1.2 },
-};
+  SMOOTH_EXPONENTIAL: [0.22, 1, 0.36, 1] as const,
+  BUTTERY_FLUID: [0.16, 1, 0.3, 1] as const,
+  SPRING_MECHANICAL: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96] as const, duration: 1.0 },
+  SPRING_SNAPPY: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96] as const, duration: 0.8 },
+  SPRING_SOFT: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96] as const, duration: 1.2 },
+} as const;
 
 // ─── Skills Section Variants ────────────────────────────
 export const skillHeaderVariants: Variants = {

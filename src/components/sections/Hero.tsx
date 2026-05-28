@@ -1,7 +1,7 @@
 "use client";
 
 import React, { memo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, Variants } from 'framer-motion';
 
 // Clean, unified configuration schema for easily customizable copy, paths, and timing offsets
 const HERO_CONFIG = {
@@ -36,51 +36,51 @@ const HERO_CONFIG = {
 } as const;
 
 // 60FPS hardware-accelerated draw variants (tweens are highly optimized for path drawing)
-const pathVariants = {
+const pathVariants: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: {
     pathLength: 1,
     opacity: 1,
     transition: {
       pathLength: { 
-        type: "tween", 
+        type: "tween" as const, 
         delay: HERO_CONFIG.SIGNATURE.TIMING.INITIAL_DELAY, 
         duration: HERO_CONFIG.SIGNATURE.TIMING.BODY_DURATION, 
-        ease: [0.43, 0.13, 0.23, 0.96] 
+        ease: [0.43, 0.13, 0.23, 0.96] as const
       },
       opacity: { delay: HERO_CONFIG.SIGNATURE.TIMING.INITIAL_DELAY, duration: 0.01 }
     }
   }
 };
 
-const crossbarVariants = {
+const crossbarVariants: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: {
     pathLength: 1,
     opacity: 1,
     transition: {
       pathLength: { 
-        type: "tween", 
+        type: "tween" as const, 
         delay: HERO_CONFIG.SIGNATURE.TIMING.CROSSBAR_DELAY, 
         duration: HERO_CONFIG.SIGNATURE.TIMING.CROSSBAR_DURATION, 
-        ease: [0.43, 0.13, 0.23, 0.96] 
+        ease: [0.43, 0.13, 0.23, 0.96] as const
       },
       opacity: { delay: HERO_CONFIG.SIGNATURE.TIMING.CROSSBAR_DELAY, duration: 0.01 }
     }
   }
 };
 
-const flourishVariants = {
+const flourishVariants: Variants = {
   hidden: { pathLength: 0, opacity: 0 },
   visible: {
     pathLength: 1,
     opacity: 1,
     transition: {
       pathLength: { 
-        type: "tween", 
+        type: "tween" as const, 
         delay: HERO_CONFIG.SIGNATURE.TIMING.FLOURISH_DELAY, 
         duration: HERO_CONFIG.SIGNATURE.TIMING.FLOURISH_DURATION, 
-        ease: [0.43, 0.13, 0.23, 0.96] 
+        ease: [0.43, 0.13, 0.23, 0.96] as const
       },
       opacity: { delay: HERO_CONFIG.SIGNATURE.TIMING.FLOURISH_DELAY, duration: 0.01 }
     }
@@ -88,7 +88,7 @@ const flourishVariants = {
 };
 
 // Typewriter reveal container orchestrator
-const typewriterContainerVariants = {
+const typewriterContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -99,7 +99,7 @@ const typewriterContainerVariants = {
 };
 
 // Typewriter character reveal
-const characterVariants = {
+const characterVariants: Variants = {
   hidden: { display: "none" },
   visible: { 
     display: "inline-block",
@@ -108,14 +108,14 @@ const characterVariants = {
 };
 
 // Blinking typist cursor (flawless hardware-accelerated opacity pulse)
-const cursorVariants = {
+const cursorVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: [1, 0, 1],
     transition: {
       duration: 0.8,
       repeat: Infinity,
-      ease: "easeInOut"
+      ease: "easeInOut" as const
     }
   }
 };

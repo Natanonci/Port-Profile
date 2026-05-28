@@ -15,7 +15,7 @@ const CURSOR_ANIMATE = { opacity: [1, 0] };
 const CURSOR_TRANSITION = { duration: 0.8, repeat: Infinity };
 
 interface TypewriterProps {
-  phrases: string[];
+  phrases: readonly string[] | string[];
   isActive: boolean;
 }
 
