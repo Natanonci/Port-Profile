@@ -7,7 +7,6 @@ export const TRANSITIONS = {
   SPRING_SNAPPY: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96] as const, duration: 0.8 },
   SPRING_SOFT: { type: "tween", ease: [0.43, 0.13, 0.23, 0.96] as const, duration: 1.2 },
 } as const;
-} as const;
 
 // ─── Skills Section Variants ────────────────────────────
 export const skillHeaderVariants: Variants = {
