@@ -224,10 +224,10 @@ export const PROJECTS: Project[] = [
   {
     id: 'project-2',
     number: '02',
-    title: 'Personal Project',
-    subtitle: 'Store Management Platform',
+    title: 'Pet Lover',
+    subtitle: 'Pet Care & Store Management',
     description:
-      'Designed a scalable RESTful API with Node.js and Prisma ORM, handling 50+ API endpoints for comprehensive store and reservation management.',
+      'A comprehensive pet store and service management platform. Features include appointment scheduling for grooming, inventory tracking for pet products, and a secure customer management system.',
     highlights: [
       '50+ RESTful API endpoints',
       'Prisma ORM for type-safe queries',

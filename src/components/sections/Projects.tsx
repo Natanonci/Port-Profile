@@ -27,10 +27,10 @@ const getProjectAssets = (id: string) => {
     };
   }
   return {
-    liveUrl: 'https://github.com/Natanonci/personal-project-frontend.git',
-    mainImage: '/personal-main.png',
-    floatingImage1: '/personal-map.png',
-    floatingImage2: '/personal-feed.png',
+    liveUrl: 'https://personal-project-frontend.vercel.app/',
+    mainImage: '/Pet1.png',
+    floatingImage1: '/Pet2.png',
+    floatingImage2: '/Pet3.png',
   };
 };
 
@@ -38,7 +38,7 @@ const getProjectDescription = (id: string) => {
   if (id === 'project-1') {
     return "A full-stack, real-time platform connecting music lovers with live events. Features a seamless community feed, live chat powered by Socket.io, and an interactive concert map using Mapbox GL to discover nearby festivals.";
   }
-  return "Designed a scalable RESTful API with Node.js and Prisma ORM, handling 50+ API endpoints for comprehensive store and reservation management.";
+  return "Pet Lover is a comprehensive pet care and store management platform. It streamlines appointment scheduling, inventory tracking, and customer profiles, all built on a robust Node.js and Prisma backend.";
 };
 
 /**
