@@ -218,8 +218,8 @@ export const PROJECTS: Project[] = [
       'Mapbox API integration',
     ],
     tags: ['React.js', 'Socket.io', 'Mapbox', 'TailwindCSS'],
-    githubFrontend: 'https://github.com/phansith222-png/4B1K-frontend.git',
-    githubBackend: 'https://github.com/phansith222-png/4b1k-backend.git',
+    githubFrontend: 'https://github.com/Natanonci/4B1K-Frontend.git',
+    githubBackend: 'https://github.com/Natanonci/4B1K-Backend.git',
   },
   {
     id: 'project-2',
